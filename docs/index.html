@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ thống Ôn tập &amp; Hỏi – Đáp Hóa học (Lớp 6–12)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; }
+    .choice-btn { transition: border-color 0.15s ease, background-color 0.15s ease; }
+    .choice-btn:hover:not(:disabled) { border-color: #1d4ed8; background: #eff6ff; }
+    .choice-correct { background: #ecfdf5 !important; border-color: #059669 !important; color: #064e3b !important; font-weight: 600; }
+    .choice-wrong { background: #fef2f2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; font-weight: 600; }
+    .tab-active { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+    .tab-idle { background: #ffffff; color: #475569; border-color: #e2e8f0; }
+    .tab-idle:hover { background: #eff6ff; color: #1d4ed8; }
+  </style>
+</head>
+<body class="h-screen overflow-hidden flex flex-col antialiased">
+  <!-- Header -->
+  <header class="shrink-0 max-w-6xl w-full mx-auto px-5 pt-4 pb-1 text-center">
+    <h1 class="text-xl md:text-2xl font-bold tracking-tight text-blue-950">
+      Hệ thống Ôn tập &amp; Hỏi – Đáp Hóa học (Lớp 6–12)
+    </h1>
+  </header>
+
+  <!-- Role Navigation -->
+  <div class="shrink-0 max-w-6xl w-full mx-auto px-5 mt-2 flex justify-center">
+    <div class="inline-flex rounded-lg border border-slate-200 bg-white p-1 gap-1">
+      <button id="tab-student" onclick="switchRole('student')" class="tab-active rounded-md px-4 py-1.5 text-sm font-semibold transition">
+        Học sinh
+      </button>
+      <button id="tab-teacher" onclick="switchRole('teacher')" class="tab-idle rounded-md px-4 py-1.5 text-sm font-semibold transition">
+        Giáo viên
+      </button>
+      <button id="tab-admin" onclick="switchRole('admin')" class="tab-idle rounded-md px-4 py-1.5 text-sm font-semibold transition">
+        Quản trị dữ liệu
+      </button>
+    </div>
+  </div>
+
+  <main class="flex-1 min-h-0 max-w-6xl w-full mx-auto px-5 py-3 flex flex-col overflow-hidden">
+    <!-- ======================== 1. STUDENT ======================== -->
+    <section id="panel-student" class="flex-1 min-h-0 flex flex-col gap-3 overflow-hidden">
+      <div class="shrink-0 flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex rounded-md border border-slate-200 bg-white p-1 gap-1">
+          <button id="subtab-quiz" onclick="switchStudentMode('quiz')" class="px-3.5 py-1.5 rounded text-sm font-semibold bg-blue-700 text-white">
+            Trắc nghiệm
+          </button>
+          <button id="subtab-chat" onclick="switchStudentMode('chat')" class="px-3.5 py-1.5 rounded text-sm font-semibold text-slate-600 hover:bg-slate-100">
+            Hỏi – Đáp RAG
+          </button>
+        </div>
+        <div id="quizScoreBox" class="flex items-center gap-2.5 text-xs font-semibold tabular-nums">
+          <span class="px-3 py-1.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">Đúng: <span id="scoreCorrect">0</span></span>
+          <span class="px-3 py-1.5 rounded-md bg-rose-50 text-rose-800 border border-rose-200">Sai: <span id="scoreWrong">0</span></span>
+          <span class="px-3 py-1.5 rounded-md bg-white text-slate-700 border border-slate-200">Tổng: <span id="scoreTotal">0</span></span>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div id="student-quiz-area" class="flex-1 min-h-0 flex flex-col gap-3 overflow-hidden">
+        <div class="shrink-0 bg-white rounded-lg p-3 border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end">
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Lớp</label>
+            <select id="quizGrade" onchange="onQuizGradeChange()" class="w-full px-3 py-1.5 rounded-md border border-slate-300 text-sm bg-white"></select>
+          </div>
+          <div class="md:col-span-3">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Chủ đề</label>
+            <select id="quizTopic" class="w-full px-3 py-1.5 rounded-md border border-slate-300 text-sm bg-white">
+              <option value="">Tất cả</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Số câu</label>
+            <select id="quizLimit" class="w-full px-3 py-1.5 rounded-md border border-slate-300 text-sm bg-white">
+              <option value="5">5 câu</option>
+              <option value="10" selected>10 câu</option>
+              <option value="20">20 câu</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <button onclick="loadQuizQuestions()" class="w-full px-4 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm">
+              Tạo đề
+            </button>
+          </div>
+          <div class="md:col-span-3 flex gap-1.5">
+            <input id="examCodeInput" type="text" placeholder="Mã đề (VD: HOA11-...)" class="w-full px-3 py-1.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            <button onclick="loadExamByCode()" class="px-3.5 py-1.5 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-semibold text-sm whitespace-nowrap">
+              Mở đề
+            </button>
+          </div>
+        </div>
+
+        <div id="quizContainer" class="flex-1 min-h-0 overflow-y-auto space-y-3 pr-1"></div>
+      </div>
+
+      <!-- Chatbot RAG -->
+      <div id="student-chat-area" class="hidden flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 overflow-hidden">
+        <div class="lg:col-span-8 min-h-0 bg-white rounded-xl border border-blue-100 shadow-sm flex flex-col overflow-hidden">
+          <div class="shrink-0 px-4 py-2.5 bg-blue-50 border-b border-blue-100 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+              <h2 class="font-bold text-sm text-blue-950">Trợ lý Ôn tập Hóa học (RAG)</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="chatGrade" class="px-2.5 py-1 rounded-md border border-blue-200 text-xs bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <option value="">Tất cả lớp</option>
+              </select>
+              <button onclick="setUserGeminiKey()" class="px-2.5 py-1 rounded-md text-xs font-medium bg-white border border-blue-200 text-blue-800 hover:bg-blue-100 transition">
+                Gemini Key
+              </button>
+              <button onclick="clearChat()" class="px-2.5 py-1 rounded-md text-xs font-medium text-blue-700 hover:bg-blue-100 transition">
+                Làm mới
+              </button>
+            </div>
+          </div>
+
+          <div id="chatHistory" class="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 bg-slate-50">
+            <div id="chatEmptyState" class="h-full flex flex-col items-center justify-center text-center px-4 space-y-4">
+              <div class="max-w-md space-y-1.5">
+                <div class="text-sm font-semibold text-blue-950">Đặt câu hỏi Hóa học từ lớp 6 đến lớp 12</div>
+                <div class="text-xs text-slate-500">Tìm kiếm trích dẫn SGK trực tiếp; dán Gemini Key ở góc trên nếu muốn AI tổng hợp câu trả lời.</div>
+              </div>
+              <div class="flex flex-wrap justify-center gap-2 max-w-lg">
+                <button onclick="quickAsk('Vàng có những tính chất vật lý đặc trưng nào?', 6)"
+                  class="px-3 py-1.5 rounded-full bg-white hover:bg-blue-50 text-blue-800 border border-blue-200 text-xs font-medium transition">
+                  Tính chất vật lý của vàng (Lớp 6)
+                </button>
+                <button onclick="quickAsk('Liên kết ion là gì? Cho ví dụ minh họa.', 10)"
+                  class="px-3 py-1.5 rounded-full bg-white hover:bg-blue-50 text-blue-800 border border-blue-200 text-xs font-medium transition">
+                  Liên kết ion là gì? (Lớp 10)
+                </button>
+                <button onclick="quickAsk('Ester có tính chất hóa học đặc trưng nào?', 12)"
+                  class="px-3 py-1.5 rounded-full bg-white hover:bg-blue-50 text-blue-800 border border-blue-200 text-xs font-medium transition">
+                  Tính chất hóa học của Ester (Lớp 12)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="shrink-0 p-3 bg-white border-t border-slate-200">
+            <div class="flex gap-2">
+              <input id="chatQuestionInput" type="text" placeholder="Nhập câu hỏi Hóa học cần tra cứu..."
+                onkeydown="if(event.key==='Enter') sendChat()"
+                class="flex-1 px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              <button onclick="sendChat()" class="px-5 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm transition">
+                Gửi câu hỏi
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 min-h-0 flex flex-col overflow-hidden">
+          <div class="flex-1 min-h-0 bg-white rounded-xl p-4 border border-blue-100 shadow-sm flex flex-col overflow-hidden">
+            <h3 class="shrink-0 font-bold text-xs uppercase tracking-wider text-blue-900 border-b border-blue-50 pb-2 mb-2.5">
+              Nguồn SGK đối chiếu
+            </h3>
+            <div id="ragEvidenceBox" class="flex-1 min-h-0 overflow-y-auto space-y-2 text-xs text-slate-600 pr-1">
+              <p class="text-slate-400 italic">Các đoạn sách giáo khoa liên quan sẽ hiển thị tại đây.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 2. TEACHER ======================== -->
+    <section id="panel-teacher" class="hidden flex-1 min-h-0 flex flex-col gap-3 overflow-hidden">
+      <div class="shrink-0 bg-white rounded-lg p-3 border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end">
+        <div class="md:col-span-3">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Tên đề</label>
+          <input id="examTitle" type="text" value="Đề ôn tập Hóa học" class="w-full px-3 py-1.5 rounded-md border border-slate-300 text-sm" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Lớp</label>
+          <select id="teacherGrade" onchange="onTeacherGradeChange()" class="w-full px-3 py-1.5 rounded-md border border-slate-300 text-sm bg-white"></select>
+        </div>
+        <div class="md:col-span-3">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Chủ đề</label>
+          <select id="teacherTopic" class="w-full px-3 py-1.5 rounded-md border border-slate-300 text-sm bg-white">
+            <option value="">Tất cả</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Số câu</label>
+          <input id="teacherCount" type="number" value="10" min="1" max="50" class="w-full px-3 py-1.5 rounded-md border border-slate-300 text-sm" />
+        </div>
+        <div class="md:col-span-2">
+          <button onclick="createExam()" class="w-full px-4 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm">
+            Tạo mã đề
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 overflow-hidden">
+        <div class="lg:col-span-4 min-h-0 bg-white rounded-lg p-4 border border-slate-200 flex flex-col overflow-hidden">
+          <h3 class="shrink-0 font-bold text-xs uppercase tracking-wider text-slate-600 mb-2">Mã đề đã tạo</h3>
+          <div id="examListBox" class="flex-1 min-h-0 overflow-y-auto space-y-2 text-sm pr-1"></div>
+        </div>
+        <div class="lg:col-span-8 min-h-0 bg-white rounded-lg p-4 border border-slate-200 flex flex-col overflow-hidden">
+          <div id="examPreviewBox" class="flex-1 min-h-0 overflow-y-auto text-sm text-slate-400 pr-1">Chọn một mã đề để xem.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 3. ADMIN ======================== -->
+    <section id="panel-admin" class="hidden flex-1 min-h-0 flex flex-col gap-3 overflow-hidden">
+      <div class="shrink-0 bg-white rounded-lg p-3.5 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div id="vectorInfoText" class="text-xs font-medium text-slate-600">Đang tải...</div>
+        <div class="flex gap-2">
+          <button onclick="openAddModal()" class="px-3.5 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold">
+            + Thêm câu hỏi
+          </button>
+          <button onclick="exportQuestionsJson()" class="px-3.5 py-1.5 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-semibold">
+            Xuất JSON
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 min-h-0 bg-white rounded-lg p-4 border border-slate-200 flex flex-col gap-3 overflow-hidden">
+        <div class="shrink-0 flex flex-wrap gap-2">
+          <select id="adminGrade" onchange="loadAdminQuestions(0)" class="px-3 py-1.5 rounded-md border border-slate-300 text-sm bg-white"></select>
+          <input id="adminSearch" type="text" placeholder="Tìm câu hỏi, chủ đề..."
+            onkeydown="if(event.key==='Enter') loadAdminQuestions(0)"
+            class="flex-1 min-w-[200px] px-3 py-1.5 rounded-md border border-slate-300 text-sm" />
+          <button onclick="loadAdminQuestions(0)" class="px-4 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold">Tìm</button>
+        </div>
+        <div class="flex-1 min-h-0 overflow-y-auto">
+          <table class="w-full text-left text-xs md:text-sm border-collapse">
+            <thead class="sticky top-0 bg-slate-100 z-10">
+              <tr class="text-slate-700 border-b border-slate-200">
+                <th class="p-2.5">Mã</th>
+                <th class="p-2.5">Lớp</th>
+                <th class="p-2.5">Câu hỏi</th>
+                <th class="p-2.5">Đáp án</th>
+                <th class="p-2.5">Nguồn trích dẫn</th>
+                <th class="p-2.5 text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+        <div class="shrink-0 flex items-center justify-between text-xs text-slate-500 pt-1">
+          <span id="adminPageInfo"></span>
+          <div class="flex gap-2">
+            <button onclick="prevAdminPage()" class="px-3 py-1 rounded border hover:bg-slate-50">Trước</button>
+            <button onclick="nextAdminPage()" class="px-3 py-1 rounded border hover:bg-slate-50">Sau</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PDF Viewer Modal -->
+  <div id="pdfModal" class="fixed inset-0 bg-black/70 hidden z-50 flex items-center justify-center p-3">
+    <div class="bg-white rounded-lg w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 py-2.5 bg-slate-900 text-white flex items-center justify-between">
+        <div class="text-sm font-semibold" id="pdfModalTitle">Sách giáo khoa</div>
+        <div class="flex items-center gap-3">
+          <a id="pdfNewTabLink" href="#" target="_blank" class="text-xs px-3 py-1 rounded bg-blue-600 hover:bg-blue-500">Mở tab mới</a>
+          <button onclick="closePdfModal()" class="text-slate-300 hover:text-white text-sm font-bold px-2">Đóng</button>
+        </div>
+      </div>
+      <iframe id="pdfIframe" src="" class="w-full flex-1 border-0"></iframe>
+    </div>
+  </div>
+
+  <!-- Add/Edit Modal -->
+  <div id="editModal" class="fixed inset-0 bg-black/60 hidden z-50 flex items-center justify-center p-3">
+    <div class="bg-white rounded-lg w-full max-w-2xl p-5 space-y-3 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 id="editModalTitle" class="font-bold text-base">Thêm câu hỏi</h3>
+        <button onclick="closeEditModal()" class="text-slate-400 hover:text-slate-700 font-bold text-sm">Đóng</button>
+      </div>
+      <input type="hidden" id="editQid" />
+      <div class="grid grid-cols-2 gap-3 text-sm">
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Lớp (6–12)</label>
+          <input id="editGrade" type="number" min="6" max="12" value="10" class="w-full px-3 py-1.5 border rounded-md" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Chủ đề</label>
+          <input id="editTopic" type="text" value="Cấu tạo nguyên tử" class="w-full px-3 py-1.5 border rounded-md" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Sách giáo khoa</label>
+          <input id="editBook" type="text" value="SGK Hóa học 10 Cánh Diều" class="w-full px-3 py-1.5 border rounded-md" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Số trang</label>
+          <input id="editPage" type="text" value="Trang 10" class="w-full px-3 py-1.5 border rounded-md" />
+        </div>
+      </div>
+      <div class="text-sm">
+        <label class="text-xs font-semibold text-slate-600">Link ảnh Drive</label>
+        <input id="editImg" type="text" class="w-full px-3 py-1.5 border rounded-md" />
+      </div>
+      <div class="text-sm">
+        <label class="text-xs font-semibold text-slate-600">Câu hỏi</label>
+        <textarea id="editQuestion" rows="2" class="w-full px-3 py-1.5 border rounded-md"></textarea>
+      </div>
+      <div class="text-sm">
+        <label class="text-xs font-semibold text-slate-600">Các phương án</label>
+        <textarea id="editChoices" rows="4" class="w-full px-3 py-1.5 border rounded-md"></textarea>
+      </div>
+      <div class="grid grid-cols-4 gap-3 text-sm">
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Đáp án</label>
+          <select id="editCorrect" class="w-full px-3 py-1.5 border rounded-md bg-white">
+            <option>A</option><option>B</option><option>C</option><option>D</option>
+          </select>
+        </div>
+        <div class="col-span-3">
+          <label class="text-xs font-semibold text-slate-600">Giải thích</label>
+          <input id="editExplain" type="text" class="w-full px-3 py-1.5 border rounded-md" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeEditModal()" class="px-4 py-2 rounded-md border text-sm">Hủy</button>
+        <button onclick="saveQuestion()" class="px-4 py-2 rounded-md bg-blue-700 text-white text-sm font-semibold">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let QUESTIONS = [];
+    let CHUNKS = [];
+    let TOPICS_BY_GRADE = {};
+    let score = { correct: 0, wrong: 0, total: 0 };
+    let adminOffset = 0;
+    const ADMIN_LIMIT = 12;
+
+    function driveThumb(url) {
+      if (!url) return '';
+      const m = url.match(/\/d\/([^/]+)|[?&]id=([^&]+)/);
+      const fid = m ? (m[1] || m[2]) : '';
+      return fid ? `https://drive.google.com/thumbnail?id=${fid}&sz=w1000` : url;
+    }
+
+    function setUserGeminiKey() {
+      const cur = localStorage.getItem('USER_GEMINI_KEY') || '';
+      const val = prompt('Nhập GEMINI_API_KEY của bạn (chỉ lưu trên trình duyệt của bạn):', cur);
+      if (val !== null) localStorage.setItem('USER_GEMINI_KEY', val.trim());
+    }
+
+    async function init() {
+      const [qRes, cRes] = await Promise.all([fetch('./data/questions.json'), fetch('./data/chunks.json')]);
+      const baseQuestions = await qRes.json();
+      const customRaw = localStorage.getItem('CUSTOM_QUESTIONS_V1');
+      QUESTIONS = customRaw ? JSON.parse(customRaw) : baseQuestions;
+      CHUNKS = await cRes.json();
+
+      rebuildMeta();
+
+      const params = new URLSearchParams(window.location.search);
+      const idsParam = params.get('ids');
+      if (idsParam) {
+        const ids = idsParam.split(',').map(Number);
+        const qMap = new Map(QUESTIONS.map(q => [q.id, q]));
+        const items = ids.map(id => qMap.get(id)).filter(Boolean);
+        renderQuizList(items, params.get('title') || 'Đề kiểm tra');
+      } else {
+        loadQuizQuestions();
+      }
+      loadExamsList();
+      loadAdminQuestions(0);
+    }
+
+    function rebuildMeta() {
+      TOPICS_BY_GRADE = {};
+      const grades = [...new Set(QUESTIONS.map(q => q.grade))].sort((a, b) => a - b);
+      for (const g of grades) {
+        TOPICS_BY_GRADE[g] = [...new Set(QUESTIONS.filter(q => q.grade === g && q.topic).map(q => q.topic))].sort();
+      }
+      document.getElementById('vectorInfoText').textContent =
+        `${QUESTIONS.length} câu hỏi • ${CHUNKS.length} đoạn SGK • GitHub Pages Static`;
+
+      ['quizGrade', 'teacherGrade', 'adminGrade', 'chatGrade'].forEach(id => {
+        const el = document.getElementById(id);
+        el.innerHTML = id === 'quizGrade' ? '' : '<option value="">Tất cả lớp</option>';
+        grades.forEach(g => {
+          const opt = document.createElement('option');
+          opt.value = g; opt.textContent = `Lớp ${g}`;
+          el.appendChild(opt);
+        });
+      });
+      onQuizGradeChange();
+      onTeacherGradeChange();
+    }
+
+    function switchRole(role) {
+      ['student', 'teacher', 'admin'].forEach(r => {
+        document.getElementById(`panel-${r}`).classList.toggle('hidden', r !== role);
+        const tab = document.getElementById(`tab-${r}`);
+        tab.classList.toggle('tab-active', r === role);
+        tab.classList.toggle('tab-idle', r !== role);
+      });
+    }
+
+    function switchStudentMode(mode) {
+      document.getElementById('student-quiz-area').classList.toggle('hidden', mode !== 'quiz');
+      document.getElementById('student-chat-area').classList.toggle('hidden', mode !== 'chat');
+      document.getElementById('quizScoreBox').classList.toggle('hidden', mode !== 'quiz');
+      document.getElementById('subtab-quiz').className = mode === 'quiz'
+        ? 'px-3.5 py-1.5 rounded text-sm font-semibold bg-blue-700 text-white'
+        : 'px-3.5 py-1.5 rounded text-sm font-semibold text-slate-600 hover:bg-slate-100';
+      document.getElementById('subtab-chat').className = mode === 'chat'
+        ? 'px-3.5 py-1.5 rounded text-sm font-semibold bg-blue-700 text-white'
+        : 'px-3.5 py-1.5 rounded text-sm font-semibold text-slate-600 hover:bg-slate-100';
+    }
+
+    function populateTopics(gradeElId, topicElId) {
+      const g = document.getElementById(gradeElId).value;
+      const sel = document.getElementById(topicElId);
+      sel.innerHTML = '<option value="">Tất cả</option>';
+      if (g && TOPICS_BY_GRADE[g]) {
+        TOPICS_BY_GRADE[g].forEach(t => {
+          const opt = document.createElement('option');
+          opt.value = t; opt.textContent = t;
+          sel.appendChild(opt);
+        });
+      }
+    }
+    function onQuizGradeChange() { populateTopics('quizGrade', 'quizTopic'); }
+    function onTeacherGradeChange() { populateTopics('teacherGrade', 'teacherTopic'); }
+
+    function resetScore(total) {
+      score = { correct: 0, wrong: 0, total };
+      document.getElementById('scoreCorrect').textContent = '0';
+      document.getElementById('scoreWrong').textContent = '0';
+      document.getElementById('scoreTotal').textContent = total;
+    }
+
+    function loadQuizQuestions() {
+      const g = document.getElementById('quizGrade').value;
+      const t = document.getElementById('quizTopic').value;
+      const lim = parseInt(document.getElementById('quizLimit').value);
+      let pool = QUESTIONS;
+      if (g) pool = pool.filter(q => q.grade === parseInt(g));
+      if (t) pool = pool.filter(q => q.topic === t);
+      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, lim);
+      renderQuizList(shuffled);
+    }
+
+    function loadExamByCode() {
+      const code = document.getElementById('examCodeInput').value.trim().toUpperCase();
+      const exams = JSON.parse(localStorage.getItem('EXAMS_V1') || '{}');
+      const ex = exams[code];
+      if (!ex) return alert('Không tìm thấy mã đề này trên trình duyệt.');
+      const qMap = new Map(QUESTIONS.map(q => [q.id, q]));
+      renderQuizList(ex.question_ids.map(id => qMap.get(id)).filter(Boolean), `${ex.code} — ${ex.title}`);
+    }
+
+    function renderQuizList(items, headerTitle = null) {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      resetScore(items.length);
+
+      if (headerTitle) {
+        box.innerHTML += `<div class="bg-blue-900 text-white rounded-md px-4 py-2 text-sm font-semibold">${escapeHtml(headerTitle)} (${items.length} câu)</div>`;
+      }
+      if (!items.length) {
+        box.innerHTML += `<div class="bg-white rounded-lg p-6 text-center text-slate-500 border border-slate-200">Không có câu hỏi phù hợp.</div>`;
+        return;
+      }
+
+      items.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-lg p-5 border border-slate-200 space-y-3';
+        const thumb = driveThumb(q.image_url);
+        const imgHtml = thumb
+          ? `<div class="my-2"><img src="${thumb}" alt="Hình minh họa" class="max-h-60 rounded-md border border-slate-200 object-contain bg-slate-50" loading="lazy" /></div>`
+          : '';
+
+        const choicesHtml = q.choices.map(c => `
+          <button onclick="answerOnce(this, ${q.id}, '${c.letter}', '${q.correct_letter}')"
+            data-letter="${c.letter}"
+            class="choice-btn w-full text-left px-4 py-2.5 rounded-md border border-slate-200 bg-slate-50 text-sm flex items-start gap-2.5">
+            <span class="font-bold text-blue-800">${c.letter}.</span>
+            <span>${formatChemLatex(escapeHtml(c.text))}</span>
+          </button>
+        `).join('');
+
+        const pdfBtn = q.pdf_url
+          ? `<button onclick="openPdfModal('${q.pdf_url}', '${escapeAttr(q.source_book)} — ${escapeAttr(q.source_page)}')"
+               class="px-3 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold">
+               Mở trang sách gốc (${escapeHtml(q.source_page)})
+             </button>`
+          : '';
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 border-b border-slate-100 pb-2">
+            <span class="font-semibold text-blue-800">Câu ${idx + 1} • Lớp ${q.grade}</span>
+            <span>${escapeHtml(q.topic)}</span>
+          </div>
+          <div class="font-semibold text-slate-900 text-sm md:text-base leading-relaxed">${formatChemLatex(escapeHtml(q.question))}</div>
+          ${imgHtml}
+          <div class="space-y-2" id="choices-${q.id}">${choicesHtml}</div>
+          <div id="explain-${q.id}" class="hidden rounded-md p-4 bg-slate-50 border-l-4 border-blue-700 border-y border-r border-slate-200 space-y-2.5 text-sm">
+            <div id="verdict-${q.id}" class="font-bold"></div>
+            <div id="explain-body-${q.id}" class="text-slate-800 leading-relaxed space-y-1"></div>
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200">
+              <div class="text-xs text-slate-600">
+                <strong>Nguồn:</strong> ${escapeHtml(q.source_book)} — <span class="font-semibold text-blue-800">${escapeHtml(q.source_page)}</span>
+              </div>
+              <div>${pdfBtn}</div>
+            </div>
+          </div>
+        `;
+        card._qData = q;
+        box.appendChild(card);
+      });
+    }
+
+    function retrieveLocal(query, grade = null, topK = 4) {
+      const toks = new Set((query.toLowerCase().match(/[a-zA-Z0-9À-ỹ]+/g) || []));
+      const scored = CHUNKS.map(c => {
+        const cToks = new Set((c.text.toLowerCase().match(/[a-zA-Z0-9À-ỹ]+/g) || []));
+        let overlap = 0;
+        toks.forEach(t => { if (cToks.has(t)) overlap++; });
+        let score = overlap / Math.max(toks.size, 1);
+        if (grade && c.grade === grade) score += 0.12;
+        return { ...c, score: Number(score.toFixed(4)) };
+      });
+      scored.sort((a, b) => b.score - a.score);
+      return scored.slice(0, topK);
+    }
+
+    function answerOnce(btn, qid, chosen, correct) {
+      const container = document.getElementById(`choices-${qid}`);
+      const buttons = container.querySelectorAll('button');
+      if ([...buttons].some(b => b.disabled)) return;
+
+      buttons.forEach(b => {
+        b.disabled = true;
+        const l = b.getAttribute('data-letter');
+        if (l === correct) b.classList.add('choice-correct');
+        else if (l === chosen && chosen !== correct) b.classList.add('choice-wrong');
+      });
+
+      const verdict = document.getElementById(`verdict-${qid}`);
+      const explainBox = document.getElementById(`explain-${qid}`);
+      const explainBody = document.getElementById(`explain-body-${qid}`);
+      if (chosen === correct) {
+        score.correct += 1;
+        verdict.textContent = `Chính xác — Đáp án ${chosen}`;
+        verdict.className = 'font-bold text-emerald-700';
+        explainBox.classList.remove('border-blue-700', 'border-rose-600');
+        explainBox.classList.add('border-emerald-600');
+      } else {
+        score.wrong += 1;
+        verdict.textContent = `Sai — Đáp án đúng là ${correct}`;
+        verdict.className = 'font-bold text-rose-700';
+        explainBox.classList.remove('border-blue-700', 'border-emerald-600');
+        explainBox.classList.add('border-rose-600');
+      }
+      document.getElementById('scoreCorrect').textContent = score.correct;
+      document.getElementById('scoreWrong').textContent = score.wrong;
+      explainBox.classList.remove('hidden');
+
+      const q = container.closest('.bg-white')._qData;
+      const ctxs = retrieveLocal(q.question, q.grade, 1);
+      const quoteHtml = ctxs.length
+        ? `<blockquote class="border-l-3 border-blue-600 bg-blue-50 px-3 py-2 rounded-r text-slate-700 italic my-1.5">${formatChemLatex(escapeHtml(ctxs[0].text.slice(0, 320)))}...</blockquote>`
+        : '';
+      explainBody.innerHTML =
+        `<p><strong>Theo ${escapeHtml(q.source_book)} (${escapeHtml(q.source_page)}):</strong> ${formatChemLatex(escapeHtml(q.explanation || ''))}</p>${quoteHtml}`;
+    }
+
+    function quickAsk(text, grade) {
+      document.getElementById('chatQuestionInput').value = text;
+      if (grade) document.getElementById('chatGrade').value = String(grade);
+      sendChat();
+    }
+
+    function clearChat() {
+      document.getElementById('chatHistory').innerHTML = '';
+      document.getElementById('ragEvidenceBox').innerHTML = '<p class="text-slate-400 italic">Các đoạn sách giáo khoa liên quan sẽ hiển thị tại đây.</p>';
+    }
+
+    async function sendChat() {
+      const qEl = document.getElementById('chatQuestionInput');
+      const g = document.getElementById('chatGrade').value;
+      const question = qEl.value.trim();
+      if (!question) return;
+
+      const empty = document.getElementById('chatEmptyState');
+      if (empty) empty.remove();
+
+      const hist = document.getElementById('chatHistory');
+      hist.innerHTML += `<div class="ml-auto max-w-[82%] bg-blue-700 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm shadow-sm">${escapeHtml(question)}</div>`;
+      qEl.value = '';
+      hist.scrollTop = hist.scrollHeight;
+
+      const gradeInt = g ? parseInt(g) : null;
+      const ctxs = retrieveLocal(question, gradeInt, 4);
+
+      const evBox = document.getElementById('ragEvidenceBox');
+      evBox.innerHTML = ctxs.map((c, i) => `
+        <div class="p-2.5 rounded bg-slate-50 border border-slate-200 space-y-1">
+          <div class="flex items-center justify-between font-semibold text-slate-800">
+            <span>#${i + 1} • Lớp ${c.grade} • ${escapeHtml(c.book)}</span>
+            <span class="text-blue-700 tabular-nums">${c.score}</span>
+          </div>
+          <div class="text-slate-600 line-clamp-3">${formatChemLatex(escapeHtml(c.text))}</div>
+          ${c.pdf_url ? `<button onclick="openPdfModal('${c.pdf_url}', '${escapeAttr(c.book)}')" class="text-blue-700 hover:underline font-semibold">Mở PDF</button>` : ''}
+        </div>
+      `).join('');
+
+      const userKey = localStorage.getItem('USER_GEMINI_KEY') || '';
+      if (!userKey) {
+        const topSummary = ctxs.slice(0, 2).map(c =>
+          `**${c.book} (${c.title}):**\n> ${c.text.slice(0, 450)}...`
+        ).join('\n\n');
+        hist.innerHTML += `<div class="mr-auto max-w-[90%] bg-white border border-blue-100 shadow-sm rounded-2xl rounded-tl-sm px-4 py-3 text-sm leading-relaxed space-y-1">${renderMarkdown(topSummary || 'Không tìm thấy nội dung phù hợp.')}</div>`;
+        hist.scrollTop = hist.scrollHeight;
+        return;
+      }
+
+      const loadingId = 'chat-loading-' + Date.now();
+      hist.innerHTML += `<div id="${loadingId}" class="mr-auto max-w-[85%] bg-white border border-blue-100 rounded-2xl rounded-tl-sm px-4 py-2.5 text-xs text-slate-500">Đang tổng hợp câu trả lời từ Gemini...</div>`;
+      hist.scrollTop = hist.scrollHeight;
+
+      const contextBlock = ctxs.map((c, i) => `[Nguồn ${i + 1} | Lớp ${c.grade} | ${c.book}]\n${c.text}`).join('\n\n---\n\n');
+      const prompt = `Bạn là trợ lý học tập môn Hóa học (lớp 6-12). Hãy trả lời câu hỏi tự do (không phải trắc nghiệm) dựa trên NGỮ CẢNH SÁCH GIÁO KHOA sau:\n1. **Trả lời:** ngắn gọn, chính xác.\n2. **Căn cứ & Trích dẫn sách giáo khoa:** trích bằng dấu >.\n3. **Giải thích chi tiết.**\n\n### NGỮ CẢNH:\n${contextBlock}\n\n### CÂU HỎI:\n${question}`;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(userKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
+        });
+        const data = await res.json();
+        const ans = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Lỗi gọi Gemini API (kiểm tra lại Key).';
+        document.getElementById(loadingId)?.remove();
+        hist.innerHTML += `<div class="mr-auto max-w-[90%] bg-white border border-blue-100 shadow-sm rounded-2xl rounded-tl-sm px-4 py-3 text-sm leading-relaxed space-y-1">${renderMarkdown(ans)}</div>`;
+      } catch (e) {
+        document.getElementById(loadingId)?.remove();
+        hist.innerHTML += `<div class="mr-auto max-w-[90%] bg-rose-50 border border-rose-200 rounded-2xl px-4 py-2.5 text-xs text-rose-700">Lỗi kết nối Gemini API.</div>`;
+      }
+      hist.scrollTop = hist.scrollHeight;
+    }
+
+    // ======================== TEACHER ========================
+    function createExam() {
+      const title = document.getElementById('examTitle').value.trim() || 'Đề ôn tập Hóa học';
+      const g = document.getElementById('teacherGrade').value;
+      const t = document.getElementById('teacherTopic').value;
+      const n = parseInt(document.getElementById('teacherCount').value) || 10;
+      let pool = QUESTIONS;
+      if (g) pool = pool.filter(q => q.grade === parseInt(g));
+      if (t) pool = pool.filter(q => q.topic === t);
+      if (!pool.length) return alert('Không có câu hỏi phù hợp.');
+
+      const chosen = [...pool].sort(() => Math.random() - 0.5).slice(0, n);
+      const code = `HOA${g || 'X'}-${Math.floor(1000 + Math.random() * 9000)}`;
+      const exams = JSON.parse(localStorage.getItem('EXAMS_V1') || '{}');
+      exams[code] = { code, title, question_ids: chosen.map(q => q.id) };
+      localStorage.setItem('EXAMS_V1', JSON.stringify(exams));
+      loadExamsList();
+      renderExamPreview(exams[code], chosen);
+    }
+
+    function loadExamsList() {
+      const exams = Object.values(JSON.parse(localStorage.getItem('EXAMS_V1') || '{}')).reverse();
+      const box = document.getElementById('examListBox');
+      if (!exams.length) {
+        box.innerHTML = '<p class="text-slate-400 text-xs">Chưa có mã đề.</p>';
+        return;
+      }
+      box.innerHTML = exams.map(ex => `
+        <div onclick="viewExam('${ex.code}')" class="cursor-pointer p-3 rounded-md border border-slate-200 hover:border-blue-500 hover:bg-slate-50">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-blue-800">${ex.code}</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-slate-100">${ex.question_ids.length} câu</span>
+          </div>
+          <div class="text-xs text-slate-600 mt-1">${escapeHtml(ex.title)}</div>
+        </div>
+      `).join('');
+    }
+
+    function viewExam(code) {
+      const exams = JSON.parse(localStorage.getItem('EXAMS_V1') || '{}');
+      const ex = exams[code];
+      if (!ex) return;
+      const qMap = new Map(QUESTIONS.map(q => [q.id, q]));
+      renderExamPreview(ex, ex.question_ids.map(id => qMap.get(id)).filter(Boolean));
+    }
+
+    function renderExamPreview(exam, questions) {
+      const shareUrl = `${window.location.origin}${window.location.pathname}?ids=${exam.question_ids.join(',')}&title=${encodeURIComponent(exam.title)}`;
+      document.getElementById('examPreviewBox').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b mb-4">
+          <h3 class="font-bold text-base text-slate-900">${exam.code} — ${escapeHtml(exam.title)}</h3>
+          <button onclick="navigator.clipboard.writeText('${shareUrl}'); alert('Đã sao chép link làm bài!')"
+            class="px-3 py-1.5 rounded-md bg-blue-700 text-white text-xs font-semibold">Sao chép link đề</button>
+        </div>
+        <div class="space-y-3">
+          ${questions.map((q, i) => `
+            <div class="p-3 rounded-md border border-slate-200 bg-slate-50 space-y-1">
+              <div class="font-semibold text-slate-900">Câu ${i + 1} (Lớp ${q.grade}): ${formatChemLatex(escapeHtml(q.question))}</div>
+              <div class="text-xs text-slate-600 whitespace-pre-line">${formatChemLatex(escapeHtml(q.choices_raw))}</div>
+              <div class="text-xs text-emerald-700 font-bold">Đáp án: ${q.correct_letter}</div>
+              <div class="text-xs text-slate-600">${escapeHtml(q.source_book)} (${escapeHtml(q.source_page)})
+                ${q.pdf_url ? `<button onclick="openPdfModal('${q.pdf_url}', '${escapeAttr(q.source_book)}')" class="ml-2 text-blue-700 underline">Mở sách</button>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // ======================== ADMIN ========================
+    function loadAdminQuestions(offset = 0) {
+      adminOffset = Math.max(0, offset);
+      const g = document.getElementById('adminGrade').value;
+      const s = document.getElementById('adminSearch').value.trim().toLowerCase();
+      let filtered = QUESTIONS;
+      if (g) filtered = filtered.filter(q => q.grade === parseInt(g));
+      if (s) filtered = filtered.filter(q =>
+        q.question.toLowerCase().includes(s) || q.topic.toLowerCase().includes(s) || q.source_book.toLowerCase().includes(s)
+      );
+      const items = filtered.slice(adminOffset, adminOffset + ADMIN_LIMIT);
+      document.getElementById('adminTableBody').innerHTML = items.map(q => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-2.5 font-mono text-xs">${q.id}</td>
+          <td class="p-2.5 font-semibold whitespace-nowrap">Lớp ${q.grade}</td>
+          <td class="p-2.5 max-w-md">${escapeHtml(q.question)}</td>
+          <td class="p-2.5 font-bold text-emerald-700">${q.correct_letter}</td>
+          <td class="p-2.5 text-xs">
+            ${escapeHtml(q.source_book)} (${escapeHtml(q.source_page)})
+            ${q.pdf_url ? `<br><button onclick="openPdfModal('${q.pdf_url}', '${escapeAttr(q.source_book)}')" class="text-blue-700 hover:underline">Mở PDF</button>` : ''}
+          </td>
+          <td class="p-2.5 text-right whitespace-nowrap space-x-1">
+            <button onclick='openEditModal(${JSON.stringify(q).replace(/'/g, "&#39;")})' class="px-2.5 py-1 rounded border border-slate-300 hover:bg-slate-100 text-xs">Sửa</button>
+            <button onclick="deleteQuestion(${q.id})" class="px-2.5 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs">Xóa</button>
+          </td>
+        </tr>
+      `).join('');
+      document.getElementById('adminPageInfo').textContent = `${adminOffset + 1}–${Math.min(adminOffset + ADMIN_LIMIT, filtered.length)} / ${filtered.length}`;
+    }
+    function nextAdminPage() { loadAdminQuestions(adminOffset + ADMIN_LIMIT); }
+    function prevAdminPage() { loadAdminQuestions(adminOffset - ADMIN_LIMIT); }
+
+    function openAddModal() {
+      document.getElementById('editModalTitle').textContent = 'Thêm câu hỏi';
+      document.getElementById('editQid').value = '';
+      document.getElementById('editQuestion').value = '';
+      document.getElementById('editChoices').value = '';
+      document.getElementById('editExplain').value = '';
+      document.getElementById('editImg').value = '';
+      document.getElementById('editModal').classList.remove('hidden');
+    }
+    function openEditModal(q) {
+      document.getElementById('editModalTitle').textContent = `Sửa câu #${q.id}`;
+      document.getElementById('editQid').value = q.id;
+      document.getElementById('editGrade').value = q.grade;
+      document.getElementById('editTopic').value = q.topic;
+      document.getElementById('editBook').value = q.source_book;
+      document.getElementById('editPage').value = q.source_page;
+      document.getElementById('editImg').value = q.image_url || '';
+      document.getElementById('editQuestion').value = q.question;
+      document.getElementById('editChoices').value = q.choices_raw;
+      document.getElementById('editCorrect').value = q.correct_letter;
+      document.getElementById('editExplain').value = q.explanation;
+      document.getElementById('editModal').classList.remove('hidden');
+    }
+    function closeEditModal() { document.getElementById('editModal').classList.add('hidden'); }
+
+    function saveQuestion() {
+      const qid = document.getElementById('editQid').value;
+      const choicesRaw = document.getElementById('editChoices').value.trim();
+      const parsedChoices = choicesRaw.split('\n').filter(Boolean).map(ln => {
+        const m = ln.trim().match(/^([ABCD])[\.\)\:]\s*(.+)$/i);
+        return m ? { letter: m[1].toUpperCase(), text: m[2].trim() } : { letter: 'A', text: ln.trim() };
+      });
+      const rec = {
+        id: qid ? parseInt(qid) : (Math.max(0, ...QUESTIONS.map(q => q.id)) + 1),
+        grade: parseInt(document.getElementById('editGrade').value),
+        topic: document.getElementById('editTopic').value.trim(),
+        source_book: document.getElementById('editBook').value.trim(),
+        source_page: document.getElementById('editPage').value.trim(),
+        pdf_url: '',
+        image_url: document.getElementById('editImg').value.trim(),
+        question: document.getElementById('editQuestion').value.trim(),
+        choices_raw: choicesRaw,
+        choices: parsedChoices,
+        correct_letter: document.getElementById('editCorrect').value,
+        explanation: document.getElementById('editExplain').value.trim(),
+      };
+      if (qid) {
+        const idx = QUESTIONS.findIndex(q => q.id === rec.id);
+        if (idx >= 0) { rec.pdf_url = QUESTIONS[idx].pdf_url; QUESTIONS[idx] = rec; }
+      } else {
+        QUESTIONS.unshift(rec);
+      }
+      localStorage.setItem('CUSTOM_QUESTIONS_V1', JSON.stringify(QUESTIONS));
+      closeEditModal();
+      rebuildMeta();
+      loadAdminQuestions(adminOffset);
+    }
+
+    function deleteQuestion(qid) {
+      if (!confirm(`Xóa câu #${qid}?`)) return;
+      QUESTIONS = QUESTIONS.filter(q => q.id !== qid);
+      localStorage.setItem('CUSTOM_QUESTIONS_V1', JSON.stringify(QUESTIONS));
+      rebuildMeta();
+      loadAdminQuestions(adminOffset);
+    }
+
+    function exportQuestionsJson() {
+      const blob = new Blob([JSON.stringify(QUESTIONS, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'questions_export.json';
+      a.click();
+    }
+
+    function openPdfModal(url, title) {
+      document.getElementById('pdfModalTitle').textContent = title;
+      document.getElementById('pdfIframe').src = url;
+      document.getElementById('pdfNewTabLink').href = url;
+      document.getElementById('pdfModal').classList.remove('hidden');
+    }
+    function closePdfModal() {
+      document.getElementById('pdfModal').classList.add('hidden');
+      document.getElementById('pdfIframe').src = '';
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function escapeAttr(s) {
+      return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n');
+    }
+    function formatChemLatex(expr) {
+      return expr
+        .replace(/\$\$/g, '').replace(/\$/g, '')
+        .replace(/\\(?:text|mathrm)\{([^}]*)\}/g, '$1')
+        .replace(/\\rightarrow|\\to/g, ' → ')
+        .replace(/\\rightleftharpoons|\\leftrightarrow/g, ' ⇌ ')
+        .replace(/\\\s*\^\\circ|\\circ/g, '°')
+        .replace(/\\uparrow/g, '↑').replace(/\\downarrow/g, '↓')
+        .replace(/\\Delta/g, 'Δ').replace(/\\cdot/g, '·')
+        .replace(/\\[,;! ]+/g, ' ')
+        .replace(/([A-Za-z0-9\)\]])_\{([^}]+)\}/g, '$1<sub>$2</sub>')
+        .replace(/([A-Za-z\)\]])_([0-9]+)/g, '$1<sub>$2</sub>')
+        .replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>')
+        .replace(/\^([0-9+\-]+)/g, '<sup>$1</sup>')
+        .replace(/([A-Z][a-z]?|\))(\d+)/g, '$1<sub>$2</sub>');
+    }
+    function renderMarkdown(md) {
+      const lines = escapeHtml(md).split('\n');
+      const out = [];
+      let inList = false;
+      for (const raw of lines) {
+        const line = raw.trim();
+        const fmt = (s) => formatChemLatex(s)
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.+?)\*/g, '<em>$1</em>')
+          .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-slate-100 text-slate-900 font-mono text-xs">$1</code>');
+        if (!line) { if (inList) { out.push('</ul>'); inList = false; } continue; }
+        if (line.startsWith('&gt; ')) {
+          if (inList) { out.push('</ul>'); inList = false; }
+          out.push(`<blockquote class="border-l-3 border-blue-600 bg-blue-50 px-3 py-2 rounded-r text-slate-700 italic my-1.5">${fmt(line.slice(5))}</blockquote>`);
+        } else if (line.startsWith('- ') || line.startsWith('* ')) {
+          if (!inList) { out.push('<ul class="list-disc pl-5 space-y-1 my-1">'); inList = true; }
+          out.push(`<li>${fmt(line.slice(2))}</li>`);
+        } else if (/^#{1,3}\s+/.test(line)) {
+          if (inList) { out.push('</ul>'); inList = false; }
+          out.push(`<div class="font-bold text-slate-900 mt-2">${fmt(line.replace(/^#{1,3}\s+/, ''))}</div>`);
+        } else {
+          if (inList) { out.push('</ul>'); inList = false; }
+          out.push(`<p class="my-1">${fmt(line)}</p>`);
+        }
+      }
+      if (inList) out.push('</ul>');
+      return out.join('');
+    }
+
+    init();
+  </script>
+</body>
+</html>

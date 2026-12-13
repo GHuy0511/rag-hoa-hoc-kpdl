@@ -1,0 +1,7 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+data/images_cache/
+eval_results.csv
+.DS_Store
