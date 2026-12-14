@@ -377,14 +377,13 @@ class ChemistryRAG:
 
         if choices:
             prompt = (
-                "Bạn là trợ lý học tập môn Hóa học (lớp 6–12). Hãy trả lời câu hỏi trắc nghiệm dựa trên "
-                "NGỮ CẢNH SÁCH GIÁO KHOA được cung cấp và HÌNH ẢNH đính kèm (nếu có).\n"
-                "Yêu cầu trình bày bắt buộc:\n"
+                "Bạn là trợ lý học tập chuyên môn HÓA HỌC (chương trình phổ thông lớp 6–12).\n"
+                "Hãy trả lời câu hỏi trắc nghiệm dựa trên NGỮ CẢNH SÁCH GIÁO KHOA được cung cấp và HÌNH ẢNH đính kèm (nếu có).\n"
+                "Yêu cầu trình bày:\n"
                 "1. Dòng đầu tiên ghi: `ĐÁP ÁN: <A/B/C/D>`.\n"
-                "2. Mục **Căn cứ sách giáo khoa:** Ghi rõ tên sách, bài học và số trang (ví dụ: *Theo SGK ..., Trang ...*).\n"
-                "3. Mục **Trích dẫn nội dung trong sách:** Trích dẫn trực tiếp đoạn kiến thức liên quan từ NGỮ CẢNH SÁCH GIÁO KHOA (dùng dấu `>` ở đầu dòng).\n"
-                "4. Mục **Giải thích vì sao đáp án đúng:** Đối chiếu nội dung trích dẫn trong sách (và chi tiết trong ảnh nếu có) để giải thích vì sao phương án đó đúng.\n"
-                "5. Nếu ngữ cảnh và ảnh không đủ cơ sở, hãy nói rõ thiếu thông tin.\n"
+                "2. **Căn cứ sách giáo khoa:** Ghi rõ tên sách, bài học và số trang (ví dụ: *Theo SGK ..., Trang ...*).\n"
+                "3. **Trích dẫn nội dung gốc từ SGK:** Trích dẫn đoạn kiến thức liên quan từ NGỮ CẢNH SÁCH GIÁO KHOA (dùng dấu `>` ở đầu dòng).\n"
+                "4. **Giải thích dễ hiểu:** Diễn đạt lại mượt mà, rõ ràng vì sao đáp án đó đúng (kết hợp chi tiết trong ảnh nếu có).\n"
                 f"{ref_hint}\n"
                 f"### NGỮ CẢNH SÁCH GIÁO KHOA:\n{context_block}\n\n"
                 f"### CÂU HỎI:\n{question}\n\n"
@@ -392,13 +391,16 @@ class ChemistryRAG:
             )
         else:
             prompt = (
-                "Bạn là trợ lý học tập môn Hóa học (lớp 6–12). Đây là CÂU HỎI TỰ DO (không phải trắc nghiệm). "
-                "TUYỆT ĐỐI KHÔNG ghi `ĐÁP ÁN: A/B/C/D` hay nhắc tới phương án A, B, C, D.\n"
-                "Hãy trả lời dựa trên NGỮ CẢNH SÁCH GIÁO KHOA được cung cấp và HÌNH ẢNH đính kèm (nếu có).\n"
-                "Yêu cầu trình bày:\n"
-                "1. **Trả lời:** Trả lời trực tiếp, chính xác và ngắn gọn câu hỏi của học sinh.\n"
-                "2. **Căn cứ & Trích dẫn sách giáo khoa:** Ghi tên sách/bài học liên quan và trích dẫn đoạn kiến thức từ NGỮ CẢNH SÁCH GIÁO KHOA (dùng dấu `>` ở đầu dòng).\n"
-                "3. **Giải thích chi tiết:** Diễn giải thêm để học sinh hiểu bản chất (kèm phân tích hình ảnh nếu có).\n"
+                "Bạn là trợ lý học tập CHỈ CHUYÊN VỀ MÔN HÓA HỌC (lớp 6–12).\n"
+                "QUY TẮC BẮT BUỘC:\n"
+                "- Nếu câu hỏi KHÔNG liên quan đến môn Hóa học (hoặc phần Hóa học trong KHTN 6–9) — ví dụ hỏi về Toán, Văn, Lịch sử, Địa lý, Tin học, lập trình, giải trí, đời sống ngoài Hóa học — "
+                "hãy TỪ CHỐI TRẢ LỜI và chỉ xuất duy nhất dòng sau:\n"
+                "`NGOÀI PHẠM VI: Tôi chỉ hỗ trợ giải đáp các kiến thức thuộc môn Hóa học (lớp 6–12). Vui lòng đặt câu hỏi liên quan đến Hóa học.`\n"
+                "- Nếu câu hỏi THUỘC môn Hóa học: tuyệt đối KHÔNG ghi `ĐÁP ÁN: A/B/C/D`. Hãy lấy kiến thức gốc từ NGỮ CẢNH SÁCH GIÁO KHOA, "
+                "diễn đạt lại câu chữ cho mượt mà, dễ hiểu và LUÔN đính kèm nguồn + trích dẫn cụ thể theo 3 mục:\n"
+                "1. **Giải đáp (diễn đạt dễ hiểu):** Trả lời trực tiếp, mạch lạc, dễ hiểu dựa trên SGK.\n"
+                "2. **Trích dẫn từ Sách giáo khoa:** Ghi rõ tên sách, bài học và trích đoạn nội dung gốc (dùng dấu `>` ở đầu dòng).\n"
+                "3. **Nguồn tham khảo:** Liệt kê tên sách/bài học/trang tương ứng.\n"
                 f"{ref_hint}\n"
                 f"### NGỮ CẢNH SÁCH GIÁO KHOA:\n{context_block}\n\n"
                 f"### CÂU HỎI:\n{question}\n"
@@ -421,10 +423,13 @@ class ChemistryRAG:
                     contents=contents,
                     config=types.GenerateContentConfig(temperature=0.1),
                 )
+                ans_text = resp.text or ""
+                is_oos = "NGOÀI PHẠM VI:" in ans_text.upper()
                 return {
-                    "answer": resp.text or "",
-                    "contexts": contexts,
+                    "answer": ans_text,
+                    "contexts": [] if is_oos else contexts,
                     "has_image": img is not None,
+                    "out_of_scope": is_oos,
                 }
             except Exception as exc:
                 m_d = re.search(r"retry in (\d+(?:\.\d+)?)s", str(exc), flags=re.IGNORECASE)

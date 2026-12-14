@@ -307,8 +307,14 @@ def get_meta() -> dict[str, Any]:
     questions = load_questions_db()
     grades = sorted({q["grade"] for q in questions})
     topics_by_grade: dict[int, list[str]] = {}
+    topic_counts_by_grade: dict[int, list[dict[str, Any]]] = {}
     for g in grades:
-        topics_by_grade[g] = sorted({q["topic"] for q in questions if q["grade"] == g and q["topic"]})
+        g_qs = [q for q in questions if q["grade"] == g and q["topic"]]
+        counts: dict[str, int] = {}
+        for q in g_qs:
+            counts[q["topic"]] = counts.get(q["topic"], 0) + 1
+        topics_by_grade[g] = sorted(counts.keys())
+        topic_counts_by_grade[g] = [{"topic": t, "count": counts[t]} for t in sorted(counts.keys())]
 
     has_index = CHUNKS_PATH.exists() and EMBEDDINGS_PATH.exists()
     chunk_count = 0
@@ -323,6 +329,7 @@ def get_meta() -> dict[str, Any]:
         "total_questions": len(questions),
         "grades": grades,
         "topics_by_grade": topics_by_grade,
+        "topic_counts_by_grade": topic_counts_by_grade,
         "books": list(BOOK_TO_PDF.keys()),
         "pdfs_available": pdfs,
         "has_index": has_index,
@@ -538,6 +545,7 @@ def ask_rag_endpoint(payload: AskRagIn) -> dict[str, Any]:
         "mode": "gemini_multimodal_rag",
         "answer": res["answer"],
         "has_image": res["has_image"],
+        "out_of_scope": res.get("out_of_scope", False),
         "contexts": contexts_with_links,
         "pipeline_steps": [
             f"1. Tạo truy vấn: '{payload.question[:70]}...'",
