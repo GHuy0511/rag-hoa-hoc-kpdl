@@ -364,9 +364,17 @@ class ChemistryRAG:
         grade: int | None = None,
         source_book: str | None = None,
         source_page: str | None = None,
+        history: list[dict[str, str]] | None = None,
         top_k: int = 5,
     ) -> dict[str, Any]:
-        contexts = self.retrieve(question, top_k=top_k, grade=grade)
+        # Nếu có lịch sử hội thoại, ghép thêm ngữ cảnh câu trước để truy xuất chính xác câu hỏi nối tiếp
+        retrieval_query = question
+        if history and not choices:
+            recent_user_turns = [h["text"] for h in history[-4:] if h.get("role") == "user"]
+            if recent_user_turns:
+                retrieval_query = " ".join(recent_user_turns[-2:]) + " " + question
+
+        contexts = self.retrieve(retrieval_query, top_k=top_k, grade=grade)
         context_block = "\n\n---\n\n".join(
             f"[Nguồn {i + 1} | Lớp {c['grade']} | {c['book']} | {c['title']}]\n{c['text']}"
             for i, c in enumerate(contexts)
@@ -390,20 +398,25 @@ class ChemistryRAG:
                 f"### CÁC PHƯƠNG ÁN:\n{choices}\n"
             )
         else:
+            hist_block = ""
+            if history:
+                lines = []
+                for h in history[-6:]:
+                    role_label = "Học sinh" if h.get("role") == "user" else "Trợ lý"
+                    lines.append(f"- {role_label}: {h.get('text', '')[:400]}")
+                hist_block = "\n### LỊCH SỬ TRÒ CHUYỆN GẦN ĐÂY:\n" + "\n".join(lines) + "\n"
+
             prompt = (
-                "Bạn là trợ lý học tập CHỈ CHUYÊN VỀ MÔN HÓA HỌC (lớp 6–12).\n"
-                "QUY TẮC BẮT BUỘC:\n"
-                "- Nếu câu hỏi KHÔNG liên quan đến môn Hóa học (hoặc phần Hóa học trong KHTN 6–9) — ví dụ hỏi về Toán, Văn, Lịch sử, Địa lý, Tin học, lập trình, giải trí, đời sống ngoài Hóa học — "
-                "hãy TỪ CHỐI TRẢ LỜI và chỉ xuất duy nhất dòng sau:\n"
-                "`NGOÀI PHẠM VI: Tôi chỉ hỗ trợ giải đáp các kiến thức thuộc môn Hóa học (lớp 6–12). Vui lòng đặt câu hỏi liên quan đến Hóa học.`\n"
-                "- Nếu câu hỏi THUỘC môn Hóa học: tuyệt đối KHÔNG ghi `ĐÁP ÁN: A/B/C/D`. Hãy lấy kiến thức gốc từ NGỮ CẢNH SÁCH GIÁO KHOA, "
-                "diễn đạt lại câu chữ cho mượt mà, dễ hiểu và LUÔN đính kèm nguồn + trích dẫn cụ thể theo 3 mục:\n"
-                "1. **Giải đáp (diễn đạt dễ hiểu):** Trả lời trực tiếp, mạch lạc, dễ hiểu dựa trên SGK.\n"
-                "2. **Trích dẫn từ Sách giáo khoa:** Ghi rõ tên sách, bài học và trích đoạn nội dung gốc (dùng dấu `>` ở đầu dòng).\n"
-                "3. **Nguồn tham khảo:** Liệt kê tên sách/bài học/trang tương ứng.\n"
-                f"{ref_hint}\n"
+                "Bạn là một gia sư AI thông minh, thân thiện và tự nhiên như Gemini, CHỈ CHUYÊN VỀ MÔN HÓA HỌC (lớp 6–12).\n"
+                "Nguyên tắc trò chuyện:\n"
+                "- Trả lời tự nhiên, mạch lạc, linh hoạt theo đúng ngữ cảnh câu hỏi (KHÔNG rập khuôn đánh số 1-2-3 máy móc).\n"
+                "- Nếu học sinh hỏi nối tiếp (ví dụ: 'tại sao vậy?', 'cho ví dụ đi', 'viết phương trình đó'), hãy nối tiếp tự nhiên dựa trên LỊCH SỬ TRÒ CHUYỆN.\n"
+                "- Nếu câu hỏi hoàn toàn KHÔNG thuộc môn Hóa học (toán, văn, sử, địa, lập trình, giải trí...) thì từ chối lịch sự bằng dòng:\n"
+                "`NGOÀI PHẠM VI: Mình chỉ hỗ trợ các câu hỏi liên quan đến môn Hóa học (lớp 6–12). Bạn hãy hỏi về Hóa học nhé!`\n"
+                "- Với câu hỏi Hóa học: diễn đạt mượt mà, dễ hiểu dựa trên NGỮ CẢNH SÁCH GIÁO KHOA bên dưới; khi nêu kiến thức lý thuyết, hãy lồng ghép tự nhiên tên sách/bài học trích dẫn (và trích 1 câu ngắn từ sách nếu cần) để học sinh đối chiếu.\n"
+                f"{ref_hint}{hist_block}\n"
                 f"### NGỮ CẢNH SÁCH GIÁO KHOA:\n{context_block}\n\n"
-                f"### CÂU HỎI:\n{question}\n"
+                f"### CÂU HỎI HIỆN TẠI:\n{question}\n"
             )
 
         contents: list[Any] = [prompt]

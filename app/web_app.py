@@ -257,6 +257,7 @@ class AskRagIn(BaseModel):
     grade: int | None = None
     source_book: str | None = None
     source_page: str | None = None
+    history: list[dict[str, str]] | None = None
     api_key: str | None = None
 
 
@@ -534,6 +535,7 @@ def ask_rag_endpoint(payload: AskRagIn) -> dict[str, Any]:
         grade=payload.grade,
         source_book=payload.source_book,
         source_page=payload.source_page,
+        history=payload.history,
         top_k=4,
     )
     contexts_with_links = []

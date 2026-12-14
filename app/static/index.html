@@ -174,6 +174,7 @@
     let currentGrade = 6;
     let activeTopic = '';
     let score = { correct: 0, wrong: 0, total: 0 };
+    let chatHistoryList = [];
 
     async function init() {
       const res = await fetch('/api/meta');
@@ -437,6 +438,7 @@
     }
 
     function clearChat() {
+      chatHistoryList = [];
       document.getElementById('chatHistory').innerHTML = '';
       document.getElementById('ragEvidenceBox').innerHTML = '<p class="text-slate-400 italic">Các đoạn sách giáo khoa liên quan sẽ hiển thị tại đây.</p>';
     }
@@ -455,7 +457,7 @@
       hist.innerHTML += `<div class="ml-auto max-w-[82%] bg-blue-700 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm shadow-sm">${escapeHtml(question)}</div>`;
       qEl.value = '';
       const loadingId = 'chat-loading-' + Date.now();
-      hist.innerHTML += `<div id="${loadingId}" class="mr-auto max-w-[85%] bg-white border border-blue-100 rounded-2xl rounded-tl-sm px-4 py-2.5 text-xs text-slate-500">Đang kiểm tra phạm vi và truy xuất SGK...</div>`;
+      hist.innerHTML += `<div id="${loadingId}" class="mr-auto max-w-[85%] bg-white border border-blue-100 rounded-2xl rounded-tl-sm px-4 py-2.5 text-xs text-slate-500">Đang suy nghĩ...</div>`;
       hist.scrollTop = hist.scrollHeight;
 
       const res = await fetch('/api/rag/ask', {
@@ -465,6 +467,7 @@
           question,
           image_url: imgEl.value.trim() || null,
           grade: g ? parseInt(g) : null,
+          history: chatHistoryList.slice(-6),
         }),
       });
       const data = await res.json();
@@ -474,6 +477,8 @@
         hist.innerHTML += `<div class="mr-auto max-w-[90%] bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl rounded-tl-sm px-4 py-3 text-sm font-medium">${escapeHtml(data.answer.replace('NGOÀI PHẠM VI:', '').trim())}</div>`;
         document.getElementById('ragEvidenceBox').innerHTML = '<p class="text-slate-400 italic">Câu hỏi ngoài phạm vi môn Hóa học.</p>';
       } else {
+        chatHistoryList.push({ role: 'user', text: question });
+        chatHistoryList.push({ role: 'assistant', text: data.answer });
         const linksHtml = (data.contexts && data.contexts.length)
           ? `<div class="pt-2 mt-2 border-t border-slate-100 flex flex-wrap gap-1.5">${data.contexts.filter(c => c.pdf_url).slice(0, 3).map(c => `<button onclick="openPdfModal('${c.pdf_url}', '${escapeAttr(c.book)}')" class="px-2.5 py-1 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-semibold">Mở ${escapeHtml(c.book)}</button>`).join('')}</div>`
           : '';

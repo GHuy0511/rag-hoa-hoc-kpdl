@@ -176,6 +176,7 @@
     let currentGrade = 6;
     let activeTopic = '';
     let score = { correct: 0, wrong: 0, total: 0 };
+    let chatHistoryList = [];
 
     function driveThumb(url) {
       if (!url) return '';
@@ -433,6 +434,7 @@
     }
 
     function clearChat() {
+      chatHistoryList = [];
       document.getElementById('chatHistory').innerHTML = '';
       document.getElementById('ragEvidenceBox').innerHTML = '<p class="text-slate-400 italic">Các đoạn sách giáo khoa liên quan sẽ hiển thị tại đây.</p>';
     }
@@ -487,8 +489,11 @@
       hist.innerHTML += `<div id="${loadingId}" class="mr-auto max-w-[85%] bg-white border border-blue-100 rounded-2xl rounded-tl-sm px-4 py-2.5 text-xs text-slate-500">Đang kiểm tra phạm vi và truy xuất SGK...</div>`;
       hist.scrollTop = hist.scrollHeight;
 
+      const histBlock = chatHistoryList.length
+        ? '\n### LỊCH SỬ TRÒ CHUYỆN:\n' + chatHistoryList.slice(-6).map(h => `- ${h.role === 'user' ? 'Học sinh' : 'Trợ lý'}: ${h.text.slice(0, 400)}`).join('\n') + '\n'
+        : '';
       const contextBlock = ctxs.map((c, i) => `[Nguồn ${i + 1} | Lớp ${c.grade} | ${c.book} | ${c.title}]\n${c.text}`).join('\n\n---\n\n');
-      const prompt = `Bạn là trợ lý học tập CHỈ CHUYÊN VỀ MÔN HÓA HỌC (lớp 6-12).\nQUY TẮC BẮT BUỘC:\n- Nếu câu hỏi KHÔNG liên quan đến môn Hóa học (toán, văn, sử, địa, lập trình, giải trí...), hãy từ chối và chỉ trả lời đúng dòng: NGOÀI PHẠM VI: Tôi chỉ hỗ trợ giải đáp các kiến thức thuộc môn Hóa học (lớp 6–12). Vui lòng đặt câu hỏi liên quan đến Hóa học.\n- Nếu THUỘC môn Hóa học: tuyệt đối không ghi ĐÁP ÁN A/B/C/D. Lấy kiến thức gốc từ NGỮ CẢNH SÁCH GIÁO KHOA, diễn đạt lại câu chữ cho mượt mà, dễ hiểu và luôn đính kèm nguồn + trích dẫn:\n1. **Giải đáp (diễn đạt dễ hiểu)**\n2. **Trích dẫn từ Sách giáo khoa** (dùng dấu >)\n3. **Nguồn tham khảo**\n\n### NGỮ CẢNH:\n${contextBlock}\n\n### CÂU HỎI:\n${question}`;
+      const prompt = `Bạn là một gia sư AI thông minh, thân thiện và tự nhiên như Gemini, CHỈ CHUYÊN VỀ MÔN HÓA HỌC (lớp 6-12).\nNguyên tắc:\n- Trả lời tự nhiên, mạch lạc, linh hoạt (không rập khuôn đánh số 1-2-3 máy móc); nối tiếp tự nhiên nếu học sinh hỏi tiếp dựa trên lịch sử trò chuyện.\n- Nếu câu hỏi hoàn toàn KHÔNG thuộc môn Hóa học (toán, văn, sử, địa, lập trình, giải trí...), từ chối lịch sự bằng đúng dòng: NGOÀI PHẠM VI: Mình chỉ hỗ trợ các câu hỏi liên quan đến môn Hóa học (lớp 6–12). Bạn hãy hỏi về Hóa học nhé!\n- Với câu hỏi Hóa học: diễn đạt mượt mà dựa trên NGỮ CẢNH SÁCH GIÁO KHOA, lồng ghép tự nhiên tên sách/bài học trích dẫn.${histBlock}\n### NGỮ CẢNH:\n${contextBlock}\n\n### CÂU HỎI HIỆN TẠI:\n${question}`;
 
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(userKey)}`, {
@@ -504,6 +509,8 @@
           hist.innerHTML += `<div class="mr-auto max-w-[90%] bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl rounded-tl-sm px-4 py-3 text-sm font-medium">${escapeHtml(ans.replace(/NGOÀI PHẠM VI:/i, '').trim())}</div>`;
           document.getElementById('ragEvidenceBox').innerHTML = '<p class="text-slate-400 italic">Câu hỏi ngoài phạm vi môn Hóa học.</p>';
         } else {
+          chatHistoryList.push({ role: 'user', text: question });
+          chatHistoryList.push({ role: 'assistant', text: ans });
           const linksHtml = `<div class="pt-2 mt-2 border-t border-slate-100 flex flex-wrap gap-1.5">${ctxs.filter(c => c.pdf_url).slice(0, 3).map(c => `<button onclick="openPdfModal('${c.pdf_url}', '${escapeAttr(c.book)}')" class="px-2.5 py-1 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-semibold">Mở ${escapeHtml(c.book)}</button>`).join('')}</div>`;
           hist.innerHTML += `<div class="mr-auto max-w-[90%] bg-white border border-blue-100 shadow-sm rounded-2xl rounded-tl-sm px-4 py-3 text-sm leading-relaxed space-y-1">${renderMarkdown(ans)}${linksHtml}</div>`;
           document.getElementById('ragEvidenceBox').innerHTML = ctxs.map((c, i) => `
