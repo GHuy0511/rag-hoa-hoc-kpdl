@@ -142,9 +142,17 @@
         </div>
       </div>
 
-      <div class="lg:col-span-4 min-h-0 flex flex-col overflow-hidden">
-        <div class="flex-1 min-h-0 bg-white rounded-xl p-4 border border-blue-100 shadow-sm flex flex-col overflow-hidden">
-          <h3 class="shrink-0 font-bold text-xs uppercase tracking-wider text-blue-900 border-b border-blue-50 pb-2 mb-2.5">
+      <div class="lg:col-span-4 min-h-0 flex flex-col gap-3 overflow-hidden">
+        <div class="h-44 shrink-0 bg-white rounded-xl p-3.5 border border-blue-100 shadow-sm flex flex-col overflow-hidden">
+          <div class="shrink-0 flex items-center justify-between border-b border-blue-50 pb-1.5 mb-2">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-blue-900">Lịch sử trò chuyện</h3>
+            <button onclick="startNewChat()" class="text-xs font-semibold text-blue-700 hover:underline">+ Cuộc trò chuyện mới</button>
+          </div>
+          <div id="chatSessionsBox" class="flex-1 min-h-0 overflow-y-auto space-y-1.5 text-xs pr-1"></div>
+        </div>
+
+        <div class="flex-1 min-h-0 bg-white rounded-xl p-3.5 border border-blue-100 shadow-sm flex flex-col overflow-hidden">
+          <h3 class="shrink-0 font-bold text-xs uppercase tracking-wider text-blue-900 border-b border-blue-50 pb-1.5 mb-2">
             Nguồn SGK đối chiếu
           </h3>
           <div id="ragEvidenceBox" class="flex-1 min-h-0 overflow-y-auto space-y-2 text-xs text-slate-600 pr-1">
@@ -177,6 +185,8 @@
     let activeTopic = '';
     let score = { correct: 0, wrong: 0, total: 0 };
     let chatHistoryList = [];
+    let chatSessions = JSON.parse(localStorage.getItem('CHEM_CHAT_SESSIONS_V1') || '[]');
+    let activeSessionId = null;
 
     function driveThumb(url) {
       if (!url) return '';
@@ -218,6 +228,8 @@
       });
 
       renderTopicGrid(currentGrade);
+      renderChatSessions();
+      if (chatSessions.length) openChatSession(chatSessions[0].id);
     }
 
     function switchMode(mode) {
@@ -433,11 +445,66 @@
       sendChat();
     }
 
-    function clearChat() {
-      chatHistoryList = [];
-      document.getElementById('chatHistory').innerHTML = '';
-      document.getElementById('ragEvidenceBox').innerHTML = '<p class="text-slate-400 italic">Các đoạn sách giáo khoa liên quan sẽ hiển thị tại đây.</p>';
+    function saveChatSessions() {
+      localStorage.setItem('CHEM_CHAT_SESSIONS_V1', JSON.stringify(chatSessions.slice(0, 30)));
+      renderChatSessions();
     }
+
+    function renderChatSessions() {
+      const box = document.getElementById('chatSessionsBox');
+      if (!box) return;
+      if (!chatSessions.length) {
+        box.innerHTML = '<p class="text-slate-400 italic">Chưa có lịch sử trò chuyện.</p>';
+        return;
+      }
+      box.innerHTML = chatSessions.map(s => `
+        <div class="flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-md border cursor-pointer transition ${s.id === activeSessionId ? 'bg-blue-50 border-blue-300 text-blue-900 font-semibold' : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-blue-50/50'}">
+          <div onclick="openChatSession('${s.id}')" class="truncate flex-1">${escapeHtml(s.title)}</div>
+          <button onclick="deleteChatSession('${s.id}', event)" class="text-slate-400 hover:text-rose-600 px-1 font-bold" title="Xóa">×</button>
+        </div>
+      `).join('');
+    }
+
+    function openChatSession(id) {
+      const s = chatSessions.find(x => x.id === id);
+      if (!s) return;
+      activeSessionId = s.id;
+      chatHistoryList = [...s.messages];
+      const hist = document.getElementById('chatHistory');
+      hist.innerHTML = '';
+      s.messages.forEach(m => {
+        if (m.role === 'user') {
+          hist.innerHTML += `<div class="ml-auto max-w-[82%] bg-blue-700 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm shadow-sm">${escapeHtml(m.text)}</div>`;
+        } else {
+          hist.innerHTML += `<div class="mr-auto max-w-[90%] bg-white border border-blue-100 shadow-sm rounded-2xl rounded-tl-sm px-4 py-3 text-sm leading-relaxed space-y-1">${renderMarkdown(m.text)}</div>`;
+        }
+      });
+      hist.scrollTop = hist.scrollHeight;
+      renderChatSessions();
+    }
+
+    function deleteChatSession(id, ev) {
+      ev.stopPropagation();
+      chatSessions = chatSessions.filter(x => x.id !== id);
+      if (activeSessionId === id) startNewChat();
+      saveChatSessions();
+    }
+
+    function startNewChat() {
+      activeSessionId = null;
+      chatHistoryList = [];
+      document.getElementById('chatHistory').innerHTML = `
+        <div id="chatEmptyState" class="h-full flex flex-col items-center justify-center text-center px-4 space-y-4">
+          <div class="max-w-md space-y-1.5">
+            <div class="text-sm font-semibold text-blue-950">Đặt câu hỏi Hóa học từ lớp 6 đến lớp 12</div>
+            <div class="text-xs text-slate-500">Câu trả lời được diễn đạt từ Sách giáo khoa kèm trích dẫn và đường dẫn mở trang sách gốc.</div>
+          </div>
+        </div>`;
+      document.getElementById('ragEvidenceBox').innerHTML = '<p class="text-slate-400 italic">Các đoạn sách giáo khoa liên quan sẽ hiển thị tại đây.</p>';
+      renderChatSessions();
+    }
+
+    function clearChat() { startNewChat(); }
 
     async function sendChat() {
       const qEl = document.getElementById('chatQuestionInput');
@@ -452,6 +519,21 @@
       hist.innerHTML += `<div class="ml-auto max-w-[82%] bg-blue-700 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm shadow-sm">${escapeHtml(question)}</div>`;
       qEl.value = '';
       hist.scrollTop = hist.scrollHeight;
+
+      const qClean = question.toLowerCase().replace(/[^\wÀ-ỹ\s]/g, '').trim();
+      if (['xin chào', 'chào', 'chào bạn', 'hello', 'hi', 'hey', 'alo'].includes(qClean)) {
+        const reply = 'Chào bạn! Mình là trợ lý ôn tập môn Hóa học (lớp 6–12). Bạn đang cần hỏi về bài học hay phản ứng Hóa học nào?';
+        hist.innerHTML += `<div class="mr-auto max-w-[90%] bg-white border border-blue-100 shadow-sm rounded-2xl rounded-tl-sm px-4 py-3 text-sm leading-relaxed">${reply}</div>`;
+        document.getElementById('ragEvidenceBox').innerHTML = '<p class="text-slate-400 italic">Các đoạn sách giáo khoa liên quan sẽ hiển thị tại đây.</p>';
+        hist.scrollTop = hist.scrollHeight;
+        return;
+      }
+      if (['cảm ơn', 'cảm ơn bạn', 'thank', 'thanks', 'ok', 'oke'].includes(qClean)) {
+        const reply = 'Không có chi! Nếu cần hỏi thêm kiến thức Hóa học lớp 6–12 thì cứ nhắn mình nhé.';
+        hist.innerHTML += `<div class="mr-auto max-w-[90%] bg-white border border-blue-100 shadow-sm rounded-2xl rounded-tl-sm px-4 py-3 text-sm leading-relaxed">${reply}</div>`;
+        hist.scrollTop = hist.scrollHeight;
+        return;
+      }
 
       const gradeInt = g ? parseInt(g) : null;
       const ctxs = retrieveLocal(question, gradeInt, 4);
@@ -511,6 +593,14 @@
         } else {
           chatHistoryList.push({ role: 'user', text: question });
           chatHistoryList.push({ role: 'assistant', text: ans });
+          if (!activeSessionId) {
+            activeSessionId = 's_' + Date.now();
+            chatSessions.unshift({ id: activeSessionId, title: question.slice(0, 48), messages: [...chatHistoryList] });
+          } else {
+            const cur = chatSessions.find(x => x.id === activeSessionId);
+            if (cur) cur.messages = [...chatHistoryList];
+          }
+          saveChatSessions();
           const linksHtml = `<div class="pt-2 mt-2 border-t border-slate-100 flex flex-wrap gap-1.5">${ctxs.filter(c => c.pdf_url).slice(0, 3).map(c => `<button onclick="openPdfModal('${c.pdf_url}', '${escapeAttr(c.book)}')" class="px-2.5 py-1 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-semibold">Mở ${escapeHtml(c.book)}</button>`).join('')}</div>`;
           hist.innerHTML += `<div class="mr-auto max-w-[90%] bg-white border border-blue-100 shadow-sm rounded-2xl rounded-tl-sm px-4 py-3 text-sm leading-relaxed space-y-1">${renderMarkdown(ans)}${linksHtml}</div>`;
           document.getElementById('ragEvidenceBox').innerHTML = ctxs.map((c, i) => `

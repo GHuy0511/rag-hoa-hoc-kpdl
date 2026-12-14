@@ -367,6 +367,25 @@ class ChemistryRAG:
         history: list[dict[str, str]] | None = None,
         top_k: int = 5,
     ) -> dict[str, Any]:
+        if not choices and not image_source:
+            q_clean = re.sub(r"[^\wÀ-ỹ\s]", "", question.lower()).strip()
+            greetings = {"xin chao", "xin chào", "chao", "chào", "chao ban", "chào bạn", "hello", "hi", "hey", "alo"}
+            thanks = {"cam on", "cảm ơn", "thank", "thanks", "ok", "oke", "cam on ban", "cảm ơn bạn"}
+            if q_clean in greetings:
+                return {
+                    "answer": "Chào bạn! Mình là trợ lý ôn tập môn Hóa học (lớp 6–12). Bạn muốn hỏi về bài học, phản ứng hay công thức Hóa học nào hôm nay?",
+                    "contexts": [],
+                    "has_image": False,
+                    "out_of_scope": False,
+                }
+            if q_clean in thanks:
+                return {
+                    "answer": "Không có chi! Nếu bạn cần giải đáp thêm kiến thức Hóa học lớp 6–12 thì cứ nhắn mình nhé.",
+                    "contexts": [],
+                    "has_image": False,
+                    "out_of_scope": False,
+                }
+
         # Nếu có lịch sử hội thoại, ghép thêm ngữ cảnh câu trước để truy xuất chính xác câu hỏi nối tiếp
         retrieval_query = question
         if history and not choices:
