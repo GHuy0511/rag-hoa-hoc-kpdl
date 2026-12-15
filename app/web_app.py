@@ -83,6 +83,16 @@ def parse_page_number(page_str: str) -> int:
     return int(m.group(0)) if m else 1
 
 
+def classify_difficulty(question: str, explanation: str = "") -> str:
+    """Phân loại mức độ câu hỏi: Nhận biết, Thông hiểu, Vận dụng."""
+    txt = f"{question} {explanation}".lower()
+    if any(k in txt for k in ("tính ", "bao nhiêu gam", "bao nhiêu mol", "nồng độ", "hiệu suất", "thể tích", "ml ", "gam ")):
+        return "Vận dụng"
+    if any(k in txt for k in ("vì sao", "tại sao", "giải thích", "hiện tượng", "so sánh", "nhận xét", "kết luận")):
+        return "Thông hiểu"
+    return "Nhận biết"
+
+
 def load_pdf_offsets() -> dict[str, int]:
     if PDF_OFFSETS_PATH.exists():
         return json.loads(PDF_OFFSETS_PATH.read_text(encoding="utf-8"))
@@ -247,7 +257,27 @@ class ExamCreateIn(BaseModel):
     title: str = "Đề ôn tập Hóa học"
     grade: int | None = None
     topic: str | None = None
+    difficulty: str | None = None
     num_questions: int = 10
+
+
+class ExamUpdateIn(BaseModel):
+    title: str
+    question_ids: list[int]
+
+
+class GenerateQuestionsIn(BaseModel):
+    grade: int = 10
+    topic: str = ""
+    difficulty: str = "Thông hiểu"
+    num_questions: int = 3
+
+
+class FeedbackIn(BaseModel):
+    question: str
+    answer: str
+    rating: str  # "up" | "down"
+    comment: str = ""
 
 
 class AskRagIn(BaseModel):
@@ -343,6 +373,7 @@ def get_meta() -> dict[str, Any]:
 def list_questions(
     grade: int | None = None,
     topic: str | None = None,
+    difficulty: str | None = None,
     search: str | None = None,
     limit: int = 10,
     offset: int = 0,
@@ -354,6 +385,11 @@ def list_questions(
         filtered = [q for q in filtered if q["grade"] == grade]
     if topic:
         filtered = [q for q in filtered if q["topic"].lower() == topic.lower()]
+    if difficulty:
+        filtered = [
+            q for q in filtered
+            if q.get("difficulty", classify_difficulty(q["question"], q.get("explanation", ""))) == difficulty
+        ]
     if search:
         kw = search.lower()
         filtered = [
@@ -376,6 +412,7 @@ def list_questions(
     for q in items:
         item = dict(q)
         item["choices"] = parse_choices(q["choices_raw"])
+        item["difficulty"] = q.get("difficulty") or classify_difficulty(q["question"], q.get("explanation", ""))
         pdf_info = resolve_pdf_link(q["source_book"], q["grade"], q["source_page"])
         item["pdf_url"] = pdf_info["pdf_url"]
         item["pdf_page"] = pdf_info["page_num"]
@@ -454,6 +491,11 @@ def create_exam(payload: ExamCreateIn) -> dict[str, Any]:
         pool = [q for q in pool if q["grade"] == payload.grade]
     if payload.topic:
         pool = [q for q in pool if q["topic"].lower() == payload.topic.lower()]
+    if payload.difficulty:
+        pool = [
+            q for q in pool
+            if (q.get("difficulty") or classify_difficulty(q["question"], q.get("explanation", ""))) == payload.difficulty
+        ]
     if not pool:
         raise HTTPException(status_code=400, detail="Không có câu hỏi phù hợp bộ lọc để tạo đề")
 
@@ -507,6 +549,82 @@ def get_exam(code: str) -> dict[str, Any]:
     return {"exam": exam, "questions": items}
 
 
+@app.put("/api/exams/{code}")
+def update_exam(code: str, payload: ExamUpdateIn) -> dict[str, Any]:
+    exams = load_exams()
+    key = code.strip().upper()
+    if key not in exams:
+        raise HTTPException(status_code=404, detail="Không tìm thấy mã đề")
+    exams[key]["title"] = payload.title.strip() or exams[key]["title"]
+    exams[key]["question_ids"] = payload.question_ids
+    save_exams(exams)
+    return {"status": "ok", "exam": exams[key]}
+
+
+@app.get("/api/exams/{code}/export/{fmt}")
+def export_exam(code: str, fmt: str) -> Response:
+    data = get_exam(code)
+    exam = data["exam"]
+    questions = data["questions"]
+
+    import html as html_lib
+
+    body_q = []
+    body_a = []
+    for i, q in enumerate(questions, 1):
+        body_q.append(
+            f"<p><b>Câu {i} (Lớp {q['grade']}):</b> {html_lib.escape(q['question'])}</p>"
+            f"<p style='margin-left:14px;white-space:pre-line'>{html_lib.escape(q['choices_raw'])}</p>"
+        )
+        body_a.append(
+            f"<tr><td>Câu {i}</td><td><b>{q['correct_letter']}</b></td>"
+            f"<td>{html_lib.escape(q['source_book'])} ({html_lib.escape(q['source_page'])})</td>"
+            f"<td>{html_lib.escape(q.get('explanation', ''))}</td></tr>"
+        )
+
+    html_doc = (
+        "<!DOCTYPE html><html><head><meta charset='utf-8'>"
+        "<style>body{font-family:Arial,sans-serif;font-size:11pt;line-height:1.45}"
+        "table{border-collapse:collapse;width:100%;margin-top:10px}"
+        "th,td{border:1px solid #cbd5e1;padding:6px;text-align:left;font-size:10pt}"
+        "th{background:#f1f5f9}</style></head><body>"
+        f"<h2>{html_lib.escape(exam['title'])} — Mã đề: {exam['code']}</h2>"
+        f"<p>Tổng số câu: {len(questions)}</p><hr/>"
+        f"{''.join(body_q)}"
+        "<hr/><h3>BẢNG ĐÁP ÁN &amp; NGUỒN TRÍCH DẪN</h3>"
+        "<table><tr><th>Câu</th><th>Đáp án</th><th>Nguồn SGK</th><th>Giải thích</th></tr>"
+        f"{''.join(body_a)}</table></body></html>"
+    )
+
+    if fmt.lower() == "word":
+        return Response(
+            content=html_doc.encode("utf-8"),
+            media_type="application/msword",
+            headers={"Content-Disposition": f'attachment; filename="{exam["code"]}.doc"'},
+        )
+    if fmt.lower() == "pdf":
+        import pymupdf
+
+        story = pymupdf.Story(html=html_doc, archive=pymupdf.Archive("C:/Windows/Fonts"))
+        buf = io.BytesIO()
+        writer = pymupdf.DocumentWriter(buf)
+        mediabox = pymupdf.paper_rect("a4")
+        where = mediabox + (36, 36, -36, -36)
+        more = True
+        while more:
+            dev = writer.begin_page(mediabox)
+            more, _ = story.place(where)
+            story.draw(dev, None)
+            writer.end_page()
+        writer.close()
+        return Response(
+            content=buf.getvalue(),
+            media_type="application/pdf",
+            headers={"Content-Disposition": f'attachment; filename="{exam["code"]}.pdf"'},
+        )
+    raise HTTPException(status_code=400, detail="Định dạng hỗ trợ: word hoặc pdf")
+
+
 @app.post("/api/rag/ask")
 def ask_rag_endpoint(payload: AskRagIn) -> dict[str, Any]:
     rag = get_rag_instance(payload.api_key)
@@ -548,6 +666,7 @@ def ask_rag_endpoint(payload: AskRagIn) -> dict[str, Any]:
         "answer": res["answer"],
         "has_image": res["has_image"],
         "out_of_scope": res.get("out_of_scope", False),
+        "follow_ups": res.get("follow_ups", []),
         "contexts": contexts_with_links,
         "pipeline_steps": [
             f"1. Tạo truy vấn: '{payload.question[:70]}...'",
@@ -557,6 +676,39 @@ def ask_rag_endpoint(payload: AskRagIn) -> dict[str, Any]:
             "5. LLM sinh câu trả lời có dẫn nguồn: Gemini 2.5 Flash",
         ],
     }
+
+
+@app.post("/api/rag/generate-questions")
+def generate_questions_endpoint(payload: GenerateQuestionsIn) -> dict[str, Any]:
+    rag = get_rag_instance()
+    if rag is None:
+        raise HTTPException(status_code=400, detail="Chưa cấu hình GEMINI_API_KEY hoặc Vector Index.")
+    items = rag.generate_questions(
+        grade=payload.grade,
+        topic=payload.topic,
+        difficulty=payload.difficulty,
+        num_questions=payload.num_questions,
+    )
+    for q in items:
+        pdf_info = resolve_pdf_link(q["source_book"], q["grade"], q["source_page"])
+        q["pdf_url"] = pdf_info["pdf_url"]
+    return {"items": items}
+
+
+@app.post("/api/rag/feedback")
+def save_feedback_endpoint(payload: FeedbackIn) -> dict[str, Any]:
+    fb_path = BASE_DIR / "data" / "feedback.jsonl"
+    fb_path.parent.mkdir(parents=True, exist_ok=True)
+    record = {
+        "timestamp": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
+        "rating": payload.rating,
+        "comment": payload.comment,
+        "question": payload.question[:300],
+        "answer": payload.answer[:500],
+    }
+    with fb_path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    return {"status": "ok"}
 
 
 @app.post("/api/index/rebuild")

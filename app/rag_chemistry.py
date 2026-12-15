@@ -432,7 +432,9 @@ class ChemistryRAG:
                 "- Nếu học sinh hỏi nối tiếp (ví dụ: 'tại sao vậy?', 'cho ví dụ đi', 'viết phương trình đó'), hãy nối tiếp tự nhiên dựa trên LỊCH SỬ TRÒ CHUYỆN.\n"
                 "- Nếu câu hỏi hoàn toàn KHÔNG thuộc môn Hóa học (toán, văn, sử, địa, lập trình, giải trí...) thì từ chối lịch sự bằng dòng:\n"
                 "`NGOÀI PHẠM VI: Mình chỉ hỗ trợ các câu hỏi liên quan đến môn Hóa học (lớp 6–12). Bạn hãy hỏi về Hóa học nhé!`\n"
-                "- Với câu hỏi Hóa học: diễn đạt mượt mà, dễ hiểu dựa trên NGỮ CẢNH SÁCH GIÁO KHOA bên dưới; khi nêu kiến thức lý thuyết, hãy lồng ghép tự nhiên tên sách/bài học trích dẫn (và trích 1 câu ngắn từ sách nếu cần) để học sinh đối chiếu.\n"
+                "- Với câu hỏi Hóa học: diễn đạt mượt mà, dễ hiểu dựa trên NGỮ CẢNH SÁCH GIÁO KHOA bên dưới; khi nêu kiến thức lý thuyết, "
+                "hãy lồng ghép tự nhiên tên sách/bài học/trang trích dẫn (và trích 1 câu ngắn từ sách nếu cần) để học sinh đối chiếu.\n"
+                "- Ở cuối câu trả lời Hóa học hợp lệ, thêm đúng 1 dòng bắt đầu bằng `GOI_Y:` chứa 3 câu hỏi tiếp theo ngắn gọn (cách nhau bằng dấu `|`) để học sinh có thể bấm hỏi tiếp.\n"
                 f"{ref_hint}{hist_block}\n"
                 f"### NGỮ CẢNH SÁCH GIÁO KHOA:\n{context_block}\n\n"
                 f"### CÂU HỎI HIỆN TẠI:\n{question}\n"
@@ -457,11 +459,18 @@ class ChemistryRAG:
                 )
                 ans_text = resp.text or ""
                 is_oos = "NGOÀI PHẠM VI:" in ans_text.upper()
+                follow_ups: list[str] = []
+                if not is_oos and not choices:
+                    m_fu = re.search(r"(?:^|\n)GOI_Y\s*:\s*(.+)$", ans_text, flags=re.IGNORECASE)
+                    if m_fu:
+                        follow_ups = [x.strip() for x in m_fu.group(1).split("|") if x.strip()][:3]
+                        ans_text = ans_text[: m_fu.start()].strip()
                 return {
                     "answer": ans_text,
                     "contexts": [] if is_oos else contexts,
                     "has_image": img is not None,
                     "out_of_scope": is_oos,
+                    "follow_ups": follow_ups,
                 }
             except Exception as exc:
                 m_d = re.search(r"retry in (\d+(?:\.\d+)?)s", str(exc), flags=re.IGNORECASE)
@@ -469,6 +478,75 @@ class ChemistryRAG:
                 print(f"[Retry {attempt + 1}/6] Lỗi Gemini ({exc}), đợi {wait}s...")
                 time.sleep(wait)
         raise RuntimeError("Gọi Gemini API thất bại sau 6 lần thử.")
+
+    def generate_questions(
+        self,
+        grade: int,
+        topic: str = "",
+        difficulty: str = "Thông hiểu",
+        num_questions: int = 3,
+    ) -> list[dict[str, Any]]:
+        """Sinh bộ câu hỏi trắc nghiệm ôn tập mới bằng RAG + Gemini từ đúng ngữ cảnh SGK."""
+        query = f"Lớp {grade} {topic or 'Hóa học'} lý thuyết trọng tâm"
+        contexts = self.retrieve(query, top_k=5, grade=grade)
+        context_block = "\n\n---\n\n".join(
+            f"[Nguồn | Lớp {c['grade']} | {c['book']} | {c['title']}]\n{c['text']}"
+            for c in contexts
+        )
+        num_questions = max(1, min(5, int(num_questions)))
+        prompt = (
+            f"Bạn là giáo viên Hóa học. Dựa CHẶT CHẼ vào NGỮ CẢNH SÁCH GIÁO KHOA bên dưới, hãy tạo {num_questions} câu hỏi trắc nghiệm "
+            f"cho Lớp {grade}, chủ đề '{topic or 'Tổng hợp'}', mức độ '{difficulty}'.\n"
+            "Yêu cầu:\n"
+            "- Mỗi câu có đúng 4 phương án A, B, C, D rõ ràng và chỉ 1 đáp án đúng.\n"
+            "- Đáp án và giải thích phải chính xác 100% theo SGK, ghi rõ tên sách và bài học.\n"
+            "- Trả về DUY NHẤT một mảng JSON hợp lệ (không bọc ```json hay chữ thừa) theo cấu trúc:\n"
+            '[{"question":"...","choices":["A. ...","B. ...","C. ...","D. ..."],"correct_letter":"A","explanation":"...","source_book":"...","source_page":"Trang ..."}]\n\n'
+            f"### NGỮ CẢNH SÁCH GIÁO KHOA:\n{context_block}"
+        )
+        for attempt in range(4):
+            try:
+                resp = self.client.models.generate_content(
+                    model=GEN_MODEL,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(temperature=0.2),
+                )
+                raw = (resp.text or "").strip()
+                m = re.search(r"\[.*\]", raw, flags=re.DOTALL)
+                items = json.loads(m.group(0)) if m else []
+                cleaned: list[dict[str, Any]] = []
+                for idx, it in enumerate(items[:num_questions]):
+                    ch_list = it.get("choices") or []
+                    parsed_choices = []
+                    for c_str in ch_list:
+                        mc = re.match(r"^([ABCD])[\.\)\:]\s*(.+)$", str(c_str).strip(), flags=re.I)
+                        if mc:
+                            parsed_choices.append({"letter": mc.group(1).upper(), "text": mc.group(2).strip()})
+                    if len(parsed_choices) < 2:
+                        continue
+                    cleaned.append(
+                        {
+                            "id": 900000 + int(time.time() * 10) % 90000 + idx,
+                            "grade": grade,
+                            "topic": topic or "Tổng hợp",
+                            "difficulty": difficulty,
+                            "source_book": str(it.get("source_book") or (contexts[0]["book"] if contexts else f"SGK Hóa học {grade}")),
+                            "source_page": str(it.get("source_page") or "Trang 1"),
+                            "image_url": "",
+                            "question": str(it.get("question", "")).strip(),
+                            "choices_raw": "\n".join(str(x) for x in ch_list),
+                            "choices": parsed_choices,
+                            "correct_letter": str(it.get("correct_letter", "A")).strip().upper()[:1],
+                            "explanation": str(it.get("explanation", "")).strip(),
+                            "generated_by_rag": True,
+                        }
+                    )
+                return cleaned
+            except Exception as exc:
+                wait = min(30, 5 * (attempt + 1))
+                print(f"[Retry {attempt + 1}/4] Sinh câu hỏi lỗi ({exc}), đợi {wait}s...")
+                time.sleep(wait)
+        raise RuntimeError("Không thể sinh câu hỏi bằng RAG lúc này.")
 
 
 def extract_choice_letter(text: str) -> str:
