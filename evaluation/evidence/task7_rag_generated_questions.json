@@ -1,0 +1,81 @@
+{
+  "task": "Nhiệm vụ 7: Tạo câu hỏi ôn tập bằng RAG/LLM đúng bài, đúng dạng, đúng mức độ",
+  "passed": true,
+  "requested": {
+    "grade": 11,
+    "topic": "Alkane",
+    "question_type": "Trắc nghiệm lý thuyết",
+    "difficulty": "Thông hiểu",
+    "num_questions": 2
+  },
+  "generated_questions": [
+    {
+      "id": 947484,
+      "grade": 11,
+      "topic": "Alkane",
+      "question_type": "Trắc nghiệm lý thuyết",
+      "difficulty": "Thông hiểu",
+      "source_book": "SGK Hóa học 11 Chân trời sáng tạo",
+      "source_page": "Trang 82",
+      "image_url": "",
+      "question": "Khi thực hiện phản ứng thế halogen (như chlorine dưới ánh sáng) với các alkane, phát biểu nào sau đây đúng về khả năng phản ứng của nguyên tử hydrogen?",
+      "choices_raw": "A. Nguyên tử hydrogen liên kết với carbon bậc cao dễ bị thế hơn so với carbon bậc thấp.\nB. Tất cả các nguyên tử hydrogen trong phân tử alkane đều có khả năng bị thế với tốc độ như nhau.\nC. Nguyên tử hydrogen liên kết với carbon bậc 1 luôn dễ bị thế hơn các carbon bậc cao hơn.\nD. Nguyên tử hydrogen liên kết với carbon bậc thấp dễ bị thế hơn so với carbon bậc cao.",
+      "choices": [
+        {
+          "letter": "A",
+          "text": "Nguyên tử hydrogen liên kết với carbon bậc cao dễ bị thế hơn so với carbon bậc thấp."
+        },
+        {
+          "letter": "B",
+          "text": "Tất cả các nguyên tử hydrogen trong phân tử alkane đều có khả năng bị thế với tốc độ như nhau."
+        },
+        {
+          "letter": "C",
+          "text": "Nguyên tử hydrogen liên kết với carbon bậc 1 luôn dễ bị thế hơn các carbon bậc cao hơn."
+        },
+        {
+          "letter": "D",
+          "text": "Nguyên tử hydrogen liên kết với carbon bậc thấp dễ bị thế hơn so với carbon bậc cao."
+        }
+      ],
+      "correct_letter": "A",
+      "explanation": "Theo SGK, trong phản ứng thế halogen, nguyên tử hydrogen liên kết với nguyên tử carbon bậc cao dễ bị thế bởi nguyên tử halogen hơn so với nguyên tử hydrogen liên kết với nguyên tử carbon bậc thấp hơn.",
+      "generated_by_rag": true,
+      "pdf_url": "/pdfs/SGK_Hoa_hoc_11_Canh_dieu.pdf#page=83"
+    },
+    {
+      "id": 947485,
+      "grade": 11,
+      "topic": "Alkane",
+      "question_type": "Trắc nghiệm lý thuyết",
+      "difficulty": "Thông hiểu",
+      "source_book": "SGK Hóa học 11 Chân trời sáng tạo",
+      "source_page": "Trang 82",
+      "image_url": "",
+      "question": "Phát biểu nào sau đây diễn tả đúng về đặc điểm liên kết và tính chất hóa học của các alkane?",
+      "choices_raw": "A. Alkane chứa cả liên kết đơn và liên kết đôi nên tham gia rất nhiều phản ứng cộng.\nB. Trong phân tử alkane chỉ chứa liên kết σ bền, không phân cực nên alkane tương đối trơ về mặt hoá học.\nC. Alkane dễ dàng làm mất màu dung dịch KMnO4 ở điều kiện thường.\nD. Do phân tử chứa liên kết kém bền nên alkane rất dễ tham gia phản ứng trùng hợp.",
+      "choices": [
+        {
+          "letter": "A",
+          "text": "Alkane chứa cả liên kết đơn và liên kết đôi nên tham gia rất nhiều phản ứng cộng."
+        },
+        {
+          "letter": "B",
+          "text": "Trong phân tử alkane chỉ chứa liên kết σ bền, không phân cực nên alkane tương đối trơ về mặt hoá học."
+        },
+        {
+          "letter": "C",
+          "text": "Alkane dễ dàng làm mất màu dung dịch KMnO4 ở điều kiện thường."
+        },
+        {
+          "letter": "D",
+          "text": "Do phân tử chứa liên kết kém bền nên alkane rất dễ tham gia phản ứng trùng hợp."
+        }
+      ],
+      "correct_letter": "B",
+      "explanation": "Theo SGK, trong phân tử alkane chỉ chứa liên kết σ bền, không phân cực nên alkane tương đối trơ về mặt hoá học (không làm mất màu dung dịch KMnO4 và không tham gia phản ứng cộng).",
+      "generated_by_rag": true,
+      "pdf_url": "/pdfs/SGK_Hoa_hoc_11_Canh_dieu.pdf#page=83"
+    }
+  ]
+}

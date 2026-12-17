@@ -1,0 +1,40 @@
+{
+  "task": "Nhiệm vụ 1: Chia chunk theo cấu trúc SGK và gắn đầy đủ metadata",
+  "passed": true,
+  "total_chunks": 2402,
+  "theory_chunks": 1131,
+  "quiz_chunks": 1271,
+  "missing_metadata_count": 0,
+  "non_nfc_count": 0,
+  "chunks_with_direct_image_file": 1264,
+  "missing_image_files_count": 0,
+  "chunks_with_valid_page_number": 2402,
+  "sample_theory_chunk": {
+    "id": "sgk_15",
+    "text": "[SGK Khoa học tự nhiên 6 Cánh diều | Lớp 6 | Lý thuyết Sự đa dạng của chất (KHTN 6 Cánh diều Bài 5) | I. Chất ở xung quanh ta]\nI. Chất ở xung quanh ta\n- Quan sát xung quanh ta, tất cả những gì thấy được, kể cả bản thân chúng ta, là vật thể.\n- Vật thể được chia thành: vật thể tự nhiên và vật thể nhân tạo.\n+ Vật thể tự nhiên: là những vật thể có sẵn trong tự nhiên như đất, nước, cỏ cây, con người\n+ Vật thể nhân tạo: là những vật thể do con người tạo ra như quần áo, sách vở, xe đạp …\n- Mọi vật thể đều do chất tạo nên, ở đâu có vật thể ở đó có chất.\nVí dụ: Thân bút chì làm bằng gỗ (chứa chất cellulose là chính); ruột bút chì làm từ than chì (carbon)\n- Một vật thể có thể do nhiều chất tạo nên.\nVí dụ: Trong hạt gạo có chứa một số chất như tinh bột, chất đạm, nước…\n- Mặt khác, một chất có thể có trong nhiều vật thể khác nhau.\nVí dụ: Nước có trong đất, trong động vật, thực vật …\nII – Ba thể của chất và đặc điểm của chúng\n- Chất có thể tồn tại ở thể rắn, lỏng, hoặc khí.\n- Người ta có thể phân loại chất dựa vào thể của nó.\n1. Chất rắn\n- Ở điều kiện nhiệt độ phòng, chất ở thể rắn được gọi là chất rắn.\nVí dụ: Một số chất rắn:\n- Đặc điểm của chất rắn: chất rắn có khối lượng, hình dạng và thể tích xác định.\n2. Chất lỏng\n- Đặc điểm của chất lỏng:\n+ Chất lỏng có khối lượng và thể tích xác định.\n+ Chất lỏng không có hình dạng xác định mà có hình dạng của vật chứa nó.\n+ Chất lỏng dễ chảy.\n3. Chất khí\n- Đặc điểm của chất khí:\n+ Chất khí có khối lượng xác định nhưng không có kích thước và hình dạng xác định.\n+ Chất khí có thể lan tỏa theo mọi hướng và chiếm toàn bộ thể tích bất kì vật nào chứa đó.",
+    "mon": "Khoa học tự nhiên",
+    "bo_sach": "Cánh diều",
+    "ten_sach": "SGK Khoa học tự nhiên 6 Cánh diều",
+    "lop": 6,
+    "chuong": "Lý thuyết Sự đa dạng của chất (KHTN 6 Cánh diều Bài 5)",
+    "bai": "Lý thuyết Sự đa dạng của chất (KHTN 6 Cánh diều Bài 5)",
+    "trang": "Trang 31",
+    "dang_cau_hoi": "Lý thuyết SGK",
+    "muc_do": "Lý thuyết",
+    "image_path": ""
+  },
+  "sample_quiz_chunk_with_image": {
+    "id": "q_1",
+    "text": "[SGK Khoa học tự nhiên 6 Cánh diều | Lớp 6 | Sự đa dạng của chất | Trang 31]\nCâu hỏi: Quan sát hình ảnh thỏi vàng tinh khiết phát biểu nào sau đây đúng khi nói về vàng?\nĐáp án: C. Vàng là một đơn chất kim loại, có ánh kim, dẫn điện, dẫn nhiệt tốt và bền vững về mặt hóa học.\nGiải thích: Vàng do một nguyên tố hóa học (Au) tạo nên nên được gọi là đơn chất.Vàng có các tính chất vật lý đặc trưng của đơn chất kim loại như: thể rắn ở nhiệt độ phòng, có ánh kim, dẫn điện, dẫn nhiệt tốt.",
+    "mon": "Khoa học tự nhiên",
+    "bo_sach": "Cánh diều",
+    "ten_sach": "SGK Khoa học tự nhiên 6 Cánh diều",
+    "lop": 6,
+    "chuong": "Sự đa dạng của chất",
+    "bai": "Sự đa dạng của chất",
+    "trang": "Trang 31",
+    "dang_cau_hoi": "Trắc nghiệm",
+    "muc_do": "Vận dụng",
+    "image_path": "data/images/1h6URqntD7w444Ip7RfRvolfYzJJM5JnG.png"
+  }
+}

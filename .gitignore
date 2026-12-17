@@ -1,7 +1,10 @@
 .venv/
 .env
+web/.env
 __pycache__/
 *.pyc
 data/images_cache/
+web/data/images_cache/
 eval_results.csv
+evaluation/eval_results.csv
 .DS_Store

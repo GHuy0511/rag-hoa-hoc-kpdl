@@ -1,0 +1,48 @@
+{
+  "task": "Nhiệm vụ 4: Làm trắc nghiệm tương tác (lớp, bài, mức độ, số câu, chấm điểm, giải thích, gợi ý ôn bài)",
+  "passed": true,
+  "query_endpoint": "/api/questions?grade=10&topic=Li%C3%AAn%20K%E1%BA%BFt%20H%C3%B3a%20H%E1%BB%8Dc&difficulty=Th%C3%B4ng%20hi%E1%BB%83u&limit=5&shuffle=true",
+  "returned_count": 5,
+  "sample_question": {
+    "id": 616,
+    "subject": "Hóa Học",
+    "grade": 10,
+    "topic": "Liên Kết Hóa Học",
+    "source_book": "SGK Hóa học 10 Cánh Diều",
+    "source_page": "Trang 67",
+    "pdf_url": "/pdfs/SGK_Hoa_hoc_10_Canh_dieu.pdf#page=67",
+    "pdf_page": 67,
+    "image_url": "https://drive.google.com/file/d/1Wivfdi5AYiH7MYTowKzeQxxTTh8kgW3y/view?usp=drive_link",
+    "question": "Dựa vào kiến thức về liên kết và tương tác liên phân tử, hiện tượng con tắc kè có thể bám và di chuyển dễ dàng trên mặt kính thẳng đứng, trơn nhẵn được giải thích chủ yếu bởi yếu tố nào sau đây?",
+    "choices_raw": "A. Do bàn chân tắc kè có các sợi lông cực nhỏ tạo ra lực tương tác Van der Waals rất lớn với bề mặt kính, giúp chúng bám chắc.   \nB. Do bàn chân tắc kè tiết ra chất keo dán hóa học có bản chất là nhựa tổng hợp kết dính tuyệt đối.   \nC. Do giữa bàn chân tắc kè và mặt kính hình thành mạng lưới liên kết cộng hóa trị bền vững.   \nD. Do sự hình thành các liên kết ion tĩnh điện mạnh giữa các ion kim loại ở chân tắc kè và bề mặt kính.",
+    "correct_letter": "A",
+    "correct_text": "A. Do bàn chân tắc kè có các sợi lông cực nhỏ tạo ra lực tương tác Van der Waals rất lớn với bề mặt kính, giúp chúng bám chắc",
+    "explanation": "Dưới bàn chân của con tắc kè có hàng triệu sợi lông cực nhỏ (setae), giúp tăng tối đa diện tích tiếp xúc với bề mặt kính. Khi các phân tử ở bề mặt lông tiếp xúc sát với mặt kính, lực tương tác hút tĩnh điện yếu giữa các phân tử (được gọi là lực tương tác Van der Waals) tổng hợp lại tạo thành một lực bám đủ lớn, giúp con tắc kè có thể di chuyển vững vàng trên các bề mặt nhẵn thẳng đứng mà không bị rơi.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Do bàn chân tắc kè có các sợi lông cực nhỏ tạo ra lực tương tác Van der Waals rất lớn với bề mặt kính, giúp chúng bám chắc."
+      },
+      {
+        "letter": "B",
+        "text": "Do bàn chân tắc kè tiết ra chất keo dán hóa học có bản chất là nhựa tổng hợp kết dính tuyệt đối."
+      },
+      {
+        "letter": "C",
+        "text": "Do giữa bàn chân tắc kè và mặt kính hình thành mạng lưới liên kết cộng hóa trị bền vững."
+      },
+      {
+        "letter": "D",
+        "text": "Do sự hình thành các liên kết ion tĩnh điện mạnh giữa các ion kim loại ở chân tắc kè và bề mặt kính."
+      }
+    ],
+    "difficulty": "Thông hiểu"
+  },
+  "ui_instant_feedback_features": [
+    "answerOnce()",
+    "scoreCorrect / scoreWrong",
+    "explain-body",
+    "reviewSuggestBox (Gợi ý bài cần ôn lại)",
+    "fireFireworks()"
+  ]
+}

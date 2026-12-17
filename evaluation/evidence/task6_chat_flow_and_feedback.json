@@ -1,0 +1,45 @@
+{
+  "task": "Nhiệm vụ 6: Luồng Hỏi – Đáp (khung chat, lịch sử hội thoại, gợi ý câu tiếp theo, nguồn & ảnh, đánh giá/báo lỗi)",
+  "passed": true,
+  "turn1_answer": "Chào bạn! Liên kết ion là loại liên kết hóa học được hình thành nhờ lực hút tĩnh điện giữa các ion mang điện tích trái dấu (cation mang điện tích dương và anion mang điện tích âm). Loại liên kết này thường được tạo thành giữa các nguyên tử kim loại điển hình và phi kim điển hình. \n\nVí dụ kinh điển nhất là muối ăn ($\\text{NaCl}$), trong đó nguyên tử sodium ($\\text{Na}$) nhường electron để thành ion dương $\\text{Na}^+$ còn nguyên tử chlorine ($\\text{Cl}$) nhận electron để thành ion âm $\\text{Cl}^-$, sau đó chúng hút nhau tạo thành hợp chất.\n\n*Theo SGK Hóa học 10 Cánh diều — Bài 10: Liên kết ion, Trang 63*",
+  "turn1_follow_ups": [
+    "Lấy ví dụ khác về liên kết ion đi!",
+    "Tại sao hợp chất ion lại có nhiệt độ nóng chảy rất cao?",
+    "Sự hình thành liên kết ion diễn ra qua mấy giai đoạn?"
+  ],
+  "turn1_sources": [
+    {
+      "book": "SGK Hóa học 10 Cánh diều",
+      "bai": "Lý thuyết Liên kết ion (Hóa 10 Cánh diều Bài 10)",
+      "trang": "Trang 63",
+      "pdf_url": "/pdfs/SGK_Hoa_hoc_10_Canh_dieu.pdf#page=63",
+      "image_path": ""
+    },
+    {
+      "book": "SGK Hóa học 10 Cánh diều",
+      "bai": "Lý thuyết Liên kết ion (Hóa 10 Cánh diều Bài 10)",
+      "trang": "Trang 63",
+      "pdf_url": "/pdfs/SGK_Hoa_hoc_10_Canh_dieu.pdf#page=63",
+      "image_path": ""
+    },
+    {
+      "book": "SGK Hóa học 10 Cánh diều",
+      "bai": "Lý thuyết Liên kết ion (Hóa 10 Cánh diều Bài 10)",
+      "trang": "Trang 63",
+      "pdf_url": "/pdfs/SGK_Hoa_hoc_10_Canh_dieu.pdf#page=63",
+      "image_path": ""
+    },
+    {
+      "book": "SGK Hóa học 10 Cánh Diều",
+      "bai": "Liên Kết Hóa Học",
+      "trang": "Trang 59",
+      "pdf_url": "/pdfs/SGK_Hoa_hoc_10_Canh_dieu.pdf#page=59",
+      "image_path": "data/images/1FamZKHPEvvRCmrO0nl_HIusXr-nzLMpQ.png"
+    }
+  ],
+  "turn2_contextual_followup_answer": "Quá trình hình thành liên kết ion trong phân tử $\\text{NaCl}$ diễn ra qua hai giai đoạn rất rõ ràng dựa trên xu hướng đạt cấu hình electron bền vững của khí hiếm.\n\nĐầu tiên, nguyên tử sodium ($\\text{Na}$) là một kim loại điển hình, có $1$ electron ở lớp ngoài cùng nên sẽ nhường đi $1$ electron này để biến thành cation dương $\\text{Na}^+$:\n$$\\text{Na} \\rightarrow \\text{Na}^+ + 1\\text{e}$$\n\nNgược lại, nguyên tử chlorine ($\\text{Cl}$) là phi kim điển hình với $7$ electron ở lớp ngoài cùng, sẽ nhận ngay $1$ electron vừa nhường để trở thành anion âm $\\text{Cl}^-$:\n$$\\text{Cl} + 1\\text{e} \\rightarrow \\text{Cl}^-$$\n\nSau khi các ion trái dấu được tạo thành, giai đoạn thứ hai diễn ra là chúng sẽ hút nhau mạnh mẽ bằng lực hút tĩnh điện để tạo nên hợp chất $\\text{NaCl}$:\n$$\\text{Na}^+ + \\text{Cl}^- \\rightarrow \\text{NaCl}$$\n\n*Theo SGK Hóa học 10 Cánh diều — Bài 10: Liên kết ion, Trang 63*",
+  "feedback_api_response": {
+    "status": "ok"
+  },
+  "feedback_persisted_path": "web\\data\\feedback.jsonl"
+}

@@ -1,0 +1,19 @@
+{
+  "task": "Nhiệm vụ 9: Bộ 60 truy vấn kiểm thử, Hit Rate@5, MRR & tối ưu sau phân tích lỗi sai",
+  "passed": true,
+  "num_benchmark_queries": 60,
+  "unfiltered_global": {
+    "baseline_hit_rate@5": 0.8,
+    "optimized_hit_rate@5": 0.9333,
+    "baseline_mrr": 0.6575,
+    "optimized_mrr": 0.8325
+  },
+  "grade_filtered": {
+    "baseline_hit_rate@5": 0.9167,
+    "optimized_hit_rate@5": 1.0,
+    "baseline_mrr": 0.74,
+    "optimized_mrr": 0.9006
+  },
+  "comparison_csv": "evaluation\\retrieval_eval_comparison.csv",
+  "detailed_report_md": "evaluation/REPORT_EVAL_RETRIEVAL.md"
+}

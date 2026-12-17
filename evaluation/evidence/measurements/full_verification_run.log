@@ -1,0 +1,31 @@
+================================================================================
+NHẬT KÝ GHI ĐO THỰC NGHIỆM & KIỂM ĐỊNH HỆ THỐNG RAG HÓA HỌC (LỚP 6–12)
+================================================================================
+Thời gian ghi đo (ISO-8601) : 2026-12-17T13:12:12
+Hệ điều hành / Nền tảng     : Windows-11-10.0.26300-SP0
+Phiên bản Python            : 3.13.12
+Mô hình Embedding Tiếng Việt: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+Vector Database             : ChromaDB (hoa_hoc_6_12, 2402 vectors)
+
+--- 1. THỐNG KÊ ĐỘ TRỄ TRUY HỒI (60 TRUY VẤN CHUẨN) ---
+Toàn cục (2.402 chunks)     : Mean = 254.64 ms | Median = 237.92 ms | P95 = 502.36 ms
+Có bộ lọc Lớp (grade 6-12)  : Mean = 241.13 ms | Median = 216.11 ms | P95 = 505.86 ms
+Kiểm thử 14 bộ lọc Metadata : 14/14 phép thử ĐẠT 100%
+
+--- 2. ĐỐI CHIẾU ĐỊNH LƯỢNG TRƯỚC & SAU TỐI ƯU (N = 60) ---
+Toàn cục Hit Rate@5         : 80.00% -> 93.33% (+13.33 điểm %)
+Toàn cục MRR                : 0.6575 -> 0.8325 (+0.1750)
+Có lọc Lớp Hit Rate@5       : 91.67% -> 100.00% (+8.33 điểm %)
+Có lọc Lớp MRR              : 0.7400 -> 0.9006 (+0.1606)
+
+--- 3. CHỮ KÝ SỐ SHA-256 & DUNG LƯỢNG CÁC TỆP BẰNG CHỨNG ---
+  web\data\processed\questions_clean.jsonl                   |  1,768,094 bytes | sha256:87de18e5367aa9a5
+  web\data\processed\chunks_structured.jsonl                 |  3,116,731 bytes | sha256:60ab2b19ef1a731b
+  web\index\chunks.jsonl                                     |  3,441,559 bytes | sha256:c114fa2dc8e819bd
+  evaluation\retrieval_benchmark_60.jsonl                    |     15,537 bytes | sha256:6c1781da63f1ff8e
+  evaluation\evidence\measurements\benchmark_60_queries_measured.csv |     13,757 bytes | sha256:3b0dd2a526fb5855
+  evaluation\evidence\measurements\vector_filter_measurements.csv |      1,803 bytes | sha256:3e9fcecdf92fb980
+  evaluation\evidence\measurements\dataset_chunks_by_grade.csv |        353 bytes | sha256:cb639837fa956d57
+  evaluation\evidence\verification_summary_9_tasks.json      |      1,098 bytes | sha256:1d50ae3ae63ee608
+  evaluation\evidence\sample_exam_HOA10-5954.pdf             |    432,012 bytes | sha256:6ef303c359f1256f
+================================================================================

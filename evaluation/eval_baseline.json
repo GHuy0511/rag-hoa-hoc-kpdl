@@ -1,0 +1,3444 @@
+{
+  "tag": "baseline",
+  "num_queries": 60,
+  "unfiltered_global": {
+    "overall": {
+      "count": 60,
+      "hit_rate@1": 0.5667,
+      "hit_rate@3": 0.7667,
+      "hit_rate@5": 0.8,
+      "mrr@5": 0.6575
+    },
+    "avg_latency_ms": 265.26,
+    "by_category": {
+      "cong_thuc_phuong_trinh": {
+        "count": 12,
+        "hit_rate@1": 0.6667,
+        "hit_rate@3": 0.8333,
+        "hit_rate@5": 0.8333,
+        "mrr@5": 0.7361
+      },
+      "danh_phap_viet_iupac": {
+        "count": 12,
+        "hit_rate@1": 0.5,
+        "hit_rate@3": 0.5833,
+        "hit_rate@5": 0.5833,
+        "mrr@5": 0.5278
+      },
+      "ly_thuyet_khai_niem": {
+        "count": 12,
+        "hit_rate@1": 0.6667,
+        "hit_rate@3": 0.75,
+        "hit_rate@5": 0.8333,
+        "mrr@5": 0.7153
+      },
+      "thi_nghiem_hien_tuong": {
+        "count": 12,
+        "hit_rate@1": 0.75,
+        "hit_rate@3": 0.9167,
+        "hit_rate@5": 1.0,
+        "mrr@5": 0.85
+      },
+      "ung_dung_thuc_tien": {
+        "count": 12,
+        "hit_rate@1": 0.25,
+        "hit_rate@3": 0.75,
+        "hit_rate@5": 0.75,
+        "mrr@5": 0.4583
+      }
+    },
+    "by_grade": {
+      "6": {
+        "count": 5,
+        "hit_rate@1": 0.8,
+        "hit_rate@3": 0.8,
+        "hit_rate@5": 0.8,
+        "mrr@5": 0.8
+      },
+      "7": {
+        "count": 3,
+        "hit_rate@1": 0.3333,
+        "hit_rate@3": 0.3333,
+        "hit_rate@5": 0.6667,
+        "mrr@5": 0.4167
+      },
+      "8": {
+        "count": 7,
+        "hit_rate@1": 0.7143,
+        "hit_rate@3": 1.0,
+        "hit_rate@5": 1.0,
+        "mrr@5": 0.8333
+      },
+      "9": {
+        "count": 5,
+        "hit_rate@1": 0.2,
+        "hit_rate@3": 0.4,
+        "hit_rate@5": 0.4,
+        "mrr@5": 0.3
+      },
+      "10": {
+        "count": 6,
+        "hit_rate@1": 0.8333,
+        "hit_rate@3": 1.0,
+        "hit_rate@5": 1.0,
+        "mrr@5": 0.8889
+      },
+      "11": {
+        "count": 17,
+        "hit_rate@1": 0.4706,
+        "hit_rate@3": 0.7059,
+        "hit_rate@5": 0.7647,
+        "mrr@5": 0.5902
+      },
+      "12": {
+        "count": 17,
+        "hit_rate@1": 0.5882,
+        "hit_rate@3": 0.8235,
+        "hit_rate@5": 0.8235,
+        "mrr@5": 0.6765
+      }
+    },
+    "details": [
+      {
+        "id": "Q01",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 6,
+        "query": "Sự nóng chảy và sự đông đặc của chất khác nhau như thế nào?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_47",
+          "sgk_357",
+          "q_46",
+          "q_352",
+          "sgk_356"
+        ],
+        "top1_bai": "Tính chất và sự chuyển thể của chất",
+        "top1_lop": 6,
+        "top_bais": [
+          "L6:Tính chất và sự chuyển thể của chất",
+          "L8:Lý thuyết Sự nở vì nhiệt (KHTN 8 Cánh diều Bài 26)",
+          "L6:Tính chất và sự chuyển thể của chất",
+          "L9:Kim Loại",
+          "L8:Lý thuyết Sự nở vì nhiệt (KHTN 8 Cánh diều Bài 26)"
+        ]
+      },
+      {
+        "id": "Q02",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 6,
+        "query": "Thế nào là dung môi, chất tan và dung dịch đồng nhất?",
+        "first_rank": null,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "rr": 0.0,
+        "retrieved_ids": [
+          "sgk_280",
+          "q_720",
+          "q_923",
+          "sgk_918",
+          "sgk_818"
+        ],
+        "top1_bai": "Lý thuyết Nồng độ dung dịch (KHTN 8 Cánh diều Bài 6)",
+        "top1_lop": 8,
+        "top_bais": [
+          "L8:Lý thuyết Nồng độ dung dịch (KHTN 8 Cánh diều Bài 6)",
+          "L11:Đọc hiểu sơ đồ tiến trình sắc kí cột phân tách hỗn hợp màu.",
+          "L11:Các sản phẩm chất tẩy rửa và vệ sinh gia dụng",
+          "L12:Lý thuyết Xà phòng và chất giặt rửa tổng hợp (Hóa 12 Cánh diều Bài 2)",
+          "L11:Lý thuyết Arene (Hydrocarbon thơm) (Hóa 11 Cánh diều Bài 14)"
+        ]
+      },
+      {
+        "id": "Q03",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 7,
+        "query": "Hạt nhân nguyên tử được cấu tạo bởi những loại hạt nào và mang điện tích gì?",
+        "first_rank": 4,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "rr": 0.25,
+        "retrieved_ids": [
+          "q_521",
+          "q_105",
+          "q_522",
+          "q_512",
+          "q_511"
+        ],
+        "top1_bai": "Cấu Tạo Nguyên Tử",
+        "top1_lop": 10,
+        "top_bais": [
+          "L10:Cấu Tạo Nguyên Tử",
+          "L7:Chất và sự biến đổi của chất",
+          "L10:Cấu Tạo Nguyên Tử",
+          "L10:Cấu Tạo Nguyên Tử",
+          "L10:Cấu Tạo Nguyên Tử"
+        ]
+      },
+      {
+        "id": "Q04",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 7,
+        "query": "Quy tắc hóa trị dùng để lập công thức hóa học của hợp chất hai nguyên tố được phát biểu ra sao?",
+        "first_rank": null,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "rr": 0.0,
+        "retrieved_ids": [
+          "sgk_143",
+          "sgk_267",
+          "q_240",
+          "sgk_802",
+          "sgk_145"
+        ],
+        "top1_bai": "Lý thuyết Hóa trị, công thức hóa học (KHTN 7 Cánh diều Bài 6)",
+        "top1_lop": 7,
+        "top_bais": [
+          "L7:Lý thuyết Hóa trị, công thức hóa học (KHTN 7 Cánh diều Bài 6)",
+          "L8:Lý thuyết Định luật bảo toàn khối lượng. Phương trình hóa học (KHTN 8 Cánh diều Bài 3)",
+          "L8:Định luật bảo toàn khối lượng, phương trình hóa học",
+          "L11:Lý thuyết Cấu tạo hoá học của hợp chất hữu cơ (Hóa 11 Cánh diều Bài 11)",
+          "L7:Lý thuyết Hóa trị, công thức hóa học (KHTN 7 Cánh diều Bài 6)"
+        ]
+      },
+      {
+        "id": "Q05",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 8,
+        "query": "Phát biểu nội dung định luật bảo toàn khối lượng trong phản ứng hóa học",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_265",
+          "sgk_266",
+          "q_236",
+          "sgk_267",
+          "sgk_740"
+        ],
+        "top1_bai": "Lý thuyết Định luật bảo toàn khối lượng. Phương trình hóa học (KHTN 8 Cánh diều Bài 3)",
+        "top1_lop": 8,
+        "top_bais": [
+          "L8:Lý thuyết Định luật bảo toàn khối lượng. Phương trình hóa học (KHTN 8 Cánh diều Bài 3)",
+          "L8:Lý thuyết Định luật bảo toàn khối lượng. Phương trình hóa học (KHTN 8 Cánh diều Bài 3)",
+          "L8:Định luật bảo toàn khối lượng, phương trình hóa học",
+          "L8:Lý thuyết Định luật bảo toàn khối lượng. Phương trình hóa học (KHTN 8 Cánh diều Bài 3)",
+          "L10:Lý thuyết Tốc độ phản ứng hóa học (Hóa 10 Cánh diều Bài 16)"
+        ]
+      },
+      {
+        "id": "Q06",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 8,
+        "query": "Công thức tính nồng độ phần trăm và nồng độ mol của dung dịch là gì?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_281",
+          "q_248",
+          "q_636",
+          "q_251",
+          "sgk_145"
+        ],
+        "top1_bai": "Lý thuyết Nồng độ dung dịch (KHTN 8 Cánh diều Bài 6)",
+        "top1_lop": 8,
+        "top_bais": [
+          "L8:Lý thuyết Nồng độ dung dịch (KHTN 8 Cánh diều Bài 6)",
+          "L8:Nồng độ dung dịch",
+          "L10:Tốc Độ Phản Ứng Hóa Học",
+          "L8:Nồng độ dung dịch",
+          "L7:Lý thuyết Hóa trị, công thức hóa học (KHTN 7 Cánh diều Bài 6)"
+        ]
+      },
+      {
+        "id": "Q07",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 10,
+        "query": "Tại sao các nguyên tử lại có xu hướng nhường, nhận hoặc góp chung electron theo quy tắc octet?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_708",
+          "sgk_709",
+          "sgk_707",
+          "q_584",
+          "sgk_717"
+        ],
+        "top1_bai": "Lý thuyết Quy tắc octet (Hóa 10 Cánh diều Bài 9)",
+        "top1_lop": 10,
+        "top_bais": [
+          "L10:Lý thuyết Quy tắc octet (Hóa 10 Cánh diều Bài 9)",
+          "L10:Lý thuyết Quy tắc octet (Hóa 10 Cánh diều Bài 9)",
+          "L10:Lý thuyết Quy tắc octet (Hóa 10 Cánh diều Bài 9)",
+          "L10:Liên Kết Hóa Học",
+          "L10:Lý thuyết Liên kết cộng hóa trị (Hóa 10 Cánh diều Bài 11)"
+        ]
+      },
+      {
+        "id": "Q08",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 10,
+        "query": "Orbital nguyên tử AO là gì và hình dạng của orbital s, p khác nhau thế nào?",
+        "first_rank": 3,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.333333,
+        "retrieved_ids": [
+          "q_595",
+          "q_594",
+          "q_544",
+          "sgk_684",
+          "q_545"
+        ],
+        "top1_bai": "Liên Kết Hóa Học",
+        "top1_lop": 10,
+        "top_bais": [
+          "L10:Liên Kết Hóa Học",
+          "L10:Liên Kết Hóa Học",
+          "L10:Cấu Tạo Nguyên Tử",
+          "L10:Lý thuyết Mô hình nguyên tử và orbital nguyên tử (Hóa 10 Cánh diều Bài 4)",
+          "L10:Cấu Tạo Nguyên Tử"
+        ]
+      },
+      {
+        "id": "Q09",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 10,
+        "query": "Phản ứng tỏa nhiệt và phản ứng thu nhiệt có dấu của biến thiên enthalpy chuẩn như thế nào?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_733",
+          "sgk_735",
+          "q_626",
+          "sgk_731",
+          "sgk_732"
+        ],
+        "top1_bai": "Lý thuyết Phản ứng hóa học và enthalpy (Hóa 10 Cánh diều Bài 14)",
+        "top1_lop": 10,
+        "top_bais": [
+          "L10:Lý thuyết Phản ứng hóa học và enthalpy (Hóa 10 Cánh diều Bài 14)",
+          "L10:Lý thuyết Ý nghĩa và cách tính biến thiên enthalpy phản ứng hóa học (Hóa 10 Cánh diều Bài 15)",
+          "L10:Phản Ứng Oxi Hóa - Khử",
+          "L10:Lý thuyết Phản ứng hóa học và enthalpy (Hóa 10 Cánh diều Bài 14)",
+          "L10:Lý thuyết Phản ứng hóa học và enthalpy (Hóa 10 Cánh diều Bài 14)"
+        ]
+      },
+      {
+        "id": "Q10",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 11,
+        "query": "Nguyên lí chuyển dịch cân bằng Le Chatelier khi thay đổi nhiệt độ, nồng độ, áp suất",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_758",
+          "sgk_404",
+          "q_972",
+          "sgk_20",
+          "q_44"
+        ],
+        "top1_bai": "Lý thuyết Mở đầu về cân bằng hoá học (Hóa 11 Cánh diều Bài 1)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết Mở đầu về cân bằng hoá học (Hóa 11 Cánh diều Bài 1)",
+          "L8:Lý thuyết Da và điều hòa thân nhiệt ở người (KHTN 8 Cánh diều Bài 36)",
+          "L12:Ester - Lipid",
+          "L6:Lý thuyết Tính chất và sự chuyển thể của chất (KHTN 6 Cánh diều Bài 6)",
+          "L6:Tính chất và sự chuyển thể của chất"
+        ]
+      },
+      {
+        "id": "Q11",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 11,
+        "query": "Theo thuyết Bronsted - Lowry thì chất như thế nào được gọi là acid và base?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_761",
+          "sgk_762",
+          "sgk_766",
+          "sgk_548",
+          "q_677"
+        ],
+        "top1_bai": "Lý thuyết Sự điện li trong dung dịch nước. Thuyết Br∅nsted – Lowry về acid - base (Hóa 11 Cánh diều Bài 2)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết Sự điện li trong dung dịch nước. Thuyết Br∅nsted – Lowry về acid - base (Hóa 11 Cánh diều Bài 2)",
+          "L11:Lý thuyết Sự điện li trong dung dịch nước. Thuyết Br∅nsted – Lowry về acid - base (Hóa 11 Cánh diều Bài 2)",
+          "L11:Lý thuyết pH của dung dịch. Chuẩn độ acid – base (Hóa 11 Cánh diều Bài 3)",
+          "L9:Lý thuyết Acetic acid (KHTN 9 Cánh diều Bài 24)",
+          "L11:Khái niệm acid – base theo Brønsted – Lowry"
+        ]
+      },
+      {
+        "id": "Q12",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 12,
+        "query": "Phân biệt phản ứng trùng hợp và phản ứng trùng ngưng khi điều chế polymer",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_952",
+          "q_1041",
+          "sgk_951",
+          "sgk_1065",
+          "q_1040"
+        ],
+        "top1_bai": "Lý thuyết Đại cương về polymer (Hóa 12 Cánh diều Bài 8)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Đại cương về polymer (Hóa 12 Cánh diều Bài 8)",
+          "L12:Vật liệu polymer",
+          "L12:Lý thuyết Đại cương về polymer (Hóa 12 Cánh diều Bài 8)",
+          "L12:Lý thuyết Đại cương về polymer (Hóa 12 Chân trời sáng tạo Bài 9)",
+          "L12:Vật liệu polymer"
+        ]
+      },
+      {
+        "id": "Q13",
+        "category": "danh_phap_viet_iupac",
+        "grade": 6,
+        "query": "Khí oxi chiếm khoảng bao nhiêu phần trăm thể tích không khí và có tính chất gì?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_56",
+          "q_58",
+          "q_57",
+          "sgk_23",
+          "sgk_186"
+        ],
+        "top1_bai": "Oxygen và không khí",
+        "top1_lop": 6,
+        "top_bais": [
+          "L6:Oxygen và không khí",
+          "L6:Oxygen và không khí",
+          "L6:Oxygen và không khí",
+          "L6:Lý thuyết Oxygen và không khí (KHTN 6 Cánh diều Bài 7)",
+          "L7:Lý thuyết Hô hấp tế bào (KHTN 7 Cánh diều Bài 21)"
+        ]
+      },
+      {
+        "id": "Q14",
+        "category": "danh_phap_viet_iupac",
+        "grade": 8,
+        "query": "Dung dịch bazơ kiềm làm đổi màu giấy quỳ tím và dung dịch phenolphthalein sang màu gì?",
+        "first_rank": 3,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.333333,
+        "retrieved_ids": [
+          "q_788",
+          "q_789",
+          "sgk_293",
+          "q_272",
+          "q_790"
+        ],
+        "top1_bai": "Sự đổi màu của chất chỉ thị phenolphthalein",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Sự đổi màu của chất chỉ thị phenolphthalein",
+          "L11:Sự đổi màu của chất chỉ thị phenolphthalein",
+          "L8:Lý thuyết Base (KHTN 8 Cánh diều Bài 9)",
+          "L8:Base",
+          "L11:Thí nghiệm đổi màu quỳ tím ở các khoảng pH"
+        ]
+      },
+      {
+        "id": "Q15",
+        "category": "danh_phap_viet_iupac",
+        "grade": 8,
+        "query": "Phân loại các oxit axit, oxit bazơ, oxit lưỡng tính và oxit trung tính",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_287",
+          "sgk_299",
+          "sgk_764",
+          "q_410",
+          "q_976"
+        ],
+        "top1_bai": "Oxide",
+        "top1_lop": 8,
+        "top_bais": [
+          "L8:Oxide",
+          "L8:Lý thuyết Oxide (KHTN 8 Cánh diều Bài 11)",
+          "L11:Lý thuyết pH của dung dịch. Chuẩn độ acid – base (Hóa 11 Cánh diều Bài 3)",
+          "L9:Ethylic Alcohol và Acetic Acid",
+          "L12:Ester - Lipid"
+        ]
+      },
+      {
+        "id": "Q16",
+        "category": "danh_phap_viet_iupac",
+        "grade": 9,
+        "query": "Rượu etylic có công thức cấu tạo, độ cồn và phản ứng cháy như thế nào?",
+        "first_rank": null,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "rr": 0.0,
+        "retrieved_ids": [
+          "q_408",
+          "sgk_543",
+          "sgk_545",
+          "sgk_541",
+          "q_969"
+        ],
+        "top1_bai": "Ethylic Alcohol và Acetic Acid",
+        "top1_lop": 9,
+        "top_bais": [
+          "L9:Ethylic Alcohol và Acetic Acid",
+          "L9:Lý thuyết Ethylic alcohol (KHTN 9 Cánh diều Bài 23)",
+          "L9:Lý thuyết Ethylic alcohol (KHTN 9 Cánh diều Bài 23)",
+          "L9:Lý thuyết Ethylic alcohol (KHTN 9 Cánh diều Bài 23)",
+          "L11:Bình rượu ngâm sâm"
+        ]
+      },
+      {
+        "id": "Q17",
+        "category": "danh_phap_viet_iupac",
+        "grade": 9,
+        "query": "Tính chất hóa học của axit axetic và phản ứng este hóa với rượu etylic",
+        "first_rank": null,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "rr": 0.0,
+        "retrieved_ids": [
+          "q_400",
+          "sgk_543",
+          "sgk_541",
+          "sgk_892",
+          "q_969"
+        ],
+        "top1_bai": "Ethylic Alcohol và Acetic Acid",
+        "top1_lop": 9,
+        "top_bais": [
+          "L9:Ethylic Alcohol và Acetic Acid",
+          "L9:Lý thuyết Ethylic alcohol (KHTN 9 Cánh diều Bài 23)",
+          "L9:Lý thuyết Ethylic alcohol (KHTN 9 Cánh diều Bài 23)",
+          "L11:Lý thuyết Alcohol (Hóa 11 Chân trời sáng tạo Bài 16)",
+          "L11:Bình rượu ngâm sâm"
+        ]
+      },
+      {
+        "id": "Q18",
+        "category": "danh_phap_viet_iupac",
+        "grade": 11,
+        "query": "Cấu tạo phân tử khí amoniac và tính bazơ yếu của amoniac trong nước",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_772",
+          "q_1002",
+          "q_687",
+          "sgk_854",
+          "sgk_938"
+        ],
+        "top1_bai": "Lý thuyết Một số hợp chất quan trọng của nitrogen (Hóa 11 Cánh diều Bài 5)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết Một số hợp chất quan trọng của nitrogen (Hóa 11 Cánh diều Bài 5)",
+          "L12:Hợp chất chứa Nitrogen",
+          "L11:độ tan lớn và tính base yếu của NH3",
+          "L11:Lý thuyết Ammonia và một số hợp chất ammonium (Hóa 11 Chân trời sáng tạo Bài 4)",
+          "L12:Lý thuyết Amine (Hóa 12 Cánh diều Bài 5)"
+        ]
+      },
+      {
+        "id": "Q19",
+        "category": "danh_phap_viet_iupac",
+        "grade": 11,
+        "query": "Cách pha loãng axit sunfuric đặc an toàn và tính háo nước của axit sunfuric đặc",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_706",
+          "q_705",
+          "q_916",
+          "q_889",
+          "q_933"
+        ],
+        "top1_bai": "Quy tắc pha loãng sulfuric acid an toàn",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Quy tắc pha loãng sulfuric acid an toàn",
+          "L11:Quy tắc an toàn khi sử dụng và pha loãng sulfuric acid đặc.",
+          "L11:Lọ đựng hóa chất sulfuric acid trong phòng thí nghiệm",
+          "L11:Đĩa chứa bột sulfur màu vàng tinh khiết",
+          "L11:Thao tác pha loãng acid đặc đúng và sai cách"
+        ]
+      },
+      {
+        "id": "Q20",
+        "category": "danh_phap_viet_iupac",
+        "grade": 11,
+        "query": "Phản ứng thế halogen của ankan và quy tắc cộng Markovnikov vào anken",
+        "first_rank": null,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "rr": 0.0,
+        "retrieved_ids": [
+          "sgk_824",
+          "sgk_746",
+          "sgk_886",
+          "sgk_745",
+          "q_656"
+        ],
+        "top1_bai": "Lý thuyết Dẫn xuất halogen (Hóa 11 Cánh diều Bài 15)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết Dẫn xuất halogen (Hóa 11 Cánh diều Bài 15)",
+          "L10:Lý thuyết Nguyên tố và đơn chất halogen (Hóa 10 Cánh diều Bài 17)",
+          "L11:Lý thuyết Dẫn xuất halogen (Hóa 11 Chân trời sáng tạo Bài 15)",
+          "L10:Lý thuyết Nguyên tố và đơn chất halogen (Hóa 10 Cánh diều Bài 17)",
+          "L10:Nhóm Halogen"
+        ]
+      },
+      {
+        "id": "Q21",
+        "category": "danh_phap_viet_iupac",
+        "grade": 11,
+        "query": "Anđehit và xeton thuộc hợp chất cacbonyl có đặc điểm nhóm chức gì?",
+        "first_rank": null,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "rr": 0.0,
+        "retrieved_ids": [
+          "q_400",
+          "q_1008",
+          "sgk_534",
+          "q_1003",
+          "q_1006"
+        ],
+        "top1_bai": "Ethylic Alcohol và Acetic Acid",
+        "top1_lop": 9,
+        "top_bais": [
+          "L9:Ethylic Alcohol và Acetic Acid",
+          "L12:Hợp chất chứa Nitrogen",
+          "L9:Lý thuyết Alkene (KHTN 9 Cánh diều Bài 21)",
+          "L12:Hợp chất chứa Nitrogen",
+          "L12:Hợp chất chứa Nitrogen"
+        ]
+      },
+      {
+        "id": "Q22",
+        "category": "danh_phap_viet_iupac",
+        "grade": 12,
+        "query": "Phản ứng thủy phân este trong môi trường kiềm (phản ứng xà phòng hóa) tạo ra sản phẩm gì?",
+        "first_rank": null,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "rr": 0.0,
+        "retrieved_ids": [
+          "sgk_999",
+          "sgk_920",
+          "q_866",
+          "sgk_1030",
+          "q_696"
+        ],
+        "top1_bai": "Lý thuyết Nguyên tố nhóm IA (Hóa 12 Cánh diều Bài 17)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Nguyên tố nhóm IA (Hóa 12 Cánh diều Bài 17)",
+          "L12:Lý thuyết Xà phòng và chất giặt rửa tổng hợp (Hóa 12 Cánh diều Bài 2)",
+          "L11:Kênh nước bị ô nhiễm thực vật phủ kín",
+          "L12:Lý thuyết Xà phòng và chất giặt rửa (Hóa 12 Chân trời sáng tạo Bài 2)",
+          "L11:Hiện tượng phú dưỡng do dư thừa đạm ("
+        ]
+      },
+      {
+        "id": "Q23",
+        "category": "danh_phap_viet_iupac",
+        "grade": 12,
+        "query": "Glucozơ và saccarozơ có công thức phân tử và tính chất hóa học đặc trưng nào?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_557",
+          "q_940",
+          "q_983",
+          "sgk_1035",
+          "q_939"
+        ],
+        "top1_bai": "Lý thuyết Glucose và saccharose (KHTN 9 Cánh diều Bài 26)",
+        "top1_lop": 9,
+        "top_bais": [
+          "L9:Lý thuyết Glucose và saccharose (KHTN 9 Cánh diều Bài 26)",
+          "L11:Bát đựng đường kính trắng (saccharose)",
+          "L12:Carbohydrate",
+          "L12:Lý thuyết Glucose và fructose (Hóa 12 Chân trời sáng tạo Bài 3)",
+          "L11:Bát đựng đường kính trắng (saccharose)"
+        ]
+      },
+      {
+        "id": "Q24",
+        "category": "danh_phap_viet_iupac",
+        "grade": 12,
+        "query": "Vì sao các amino axit có tính chất lưỡng tính và tồn tại ở dạng ion lưỡng cực?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_1053",
+          "sgk_1054",
+          "sgk_713",
+          "q_1017",
+          "sgk_942"
+        ],
+        "top1_bai": "Lý thuyết Amino acid và peptide (Hóa 12 Chân trời sáng tạo Bài 7)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Amino acid và peptide (Hóa 12 Chân trời sáng tạo Bài 7)",
+          "L12:Lý thuyết Amino acid và peptide (Hóa 12 Chân trời sáng tạo Bài 7)",
+          "L10:Lý thuyết Liên kết ion (Hóa 10 Cánh diều Bài 10)",
+          "L12:Hợp chất chứa Nitrogen",
+          "L12:Lý thuyết Amino acid (Hóa 12 Cánh diều Bài 6)"
+        ]
+      },
+      {
+        "id": "Q25",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 7,
+        "query": "Liên kết ion trong phân tử NaCl hoặc MgO được hình thành bằng cách nào?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_176",
+          "sgk_138",
+          "sgk_711",
+          "q_169",
+          "q_175"
+        ],
+        "top1_bai": "Giới thiệu về liên kết hóa học",
+        "top1_lop": 7,
+        "top_bais": [
+          "L7:Giới thiệu về liên kết hóa học",
+          "L7:Lý thuyết Giới thiệu về liên kết hóa học (KHTN 7 Cánh diều Bài 5)",
+          "L10:Lý thuyết Liên kết ion (Hóa 10 Cánh diều Bài 10)",
+          "L7:Giới thiệu về liên kết hóa học",
+          "L7:Giới thiệu về liên kết hóa học"
+        ]
+      },
+      {
+        "id": "Q26",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 8,
+        "query": "Dung dịch có pH < 7, pH = 7 và pH > 7 tương ứng với môi trường gì?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_295",
+          "q_279",
+          "q_282",
+          "q_276",
+          "sgk_296"
+        ],
+        "top1_bai": "Lý thuyết Thang pH (KHTN 8 Cánh diều Bài 10)",
+        "top1_lop": 8,
+        "top_bais": [
+          "L8:Lý thuyết Thang pH (KHTN 8 Cánh diều Bài 10)",
+          "L8:Thang pH",
+          "L8:Thang pH",
+          "L8:Thang pH",
+          "L8:Lý thuyết Thang pH (KHTN 8 Cánh diều Bài 10)"
+        ]
+      },
+      {
+        "id": "Q27",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 9,
+        "query": "Dãy hoạt động hóa học của kim loại K, Na, Mg, Al, Zn, Fe, Cu, Ag có ý nghĩa gì?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_323",
+          "q_1129",
+          "q_325",
+          "q_320",
+          "sgk_1091"
+        ],
+        "top1_bai": "Kim Loại",
+        "top1_lop": 9,
+        "top_bais": [
+          "L9:Kim Loại",
+          "L12:Đại cương về kim loại",
+          "L9:Kim Loại",
+          "L9:Kim Loại",
+          "L12:Lý thuyết Đặc điểm cấu tạo và liên kết kin loại. Tính chất kim loại (Hóa 12 Chân trời sáng tạo Bài 14)"
+        ]
+      },
+      {
+        "id": "Q28",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 9,
+        "query": "Khí ethylene CH2=CH2 làm mất màu dung dịch nước bromine Br2 theo phản ứng nào?",
+        "first_rank": null,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "rr": 0.0,
+        "retrieved_ids": [
+          "q_392",
+          "q_662",
+          "q_658",
+          "q_730",
+          "sgk_748"
+        ],
+        "top1_bai": "Chất Hữu Cơ, Hydrocarbon và Nguồn Nhiên Liệu",
+        "top1_lop": 9,
+        "top_bais": [
+          "L9:Chất Hữu Cơ, Hydrocarbon và Nguồn Nhiên Liệu",
+          "L10:Nhóm Halogen",
+          "L10:Nhóm Halogen",
+          "L11:sự thay đổi màu sắc giữa 2 ống nghiệm và bản chất của phản ứng oxy hóa - khử.",
+          "L10:Lý thuyết Nguyên tố và đơn chất halogen (Hóa 10 Cánh diều Bài 17)"
+        ]
+      },
+      {
+        "id": "Q29",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 10,
+        "query": "So sánh tính axit và tính khử trong dãy HF, HCl, HBr, HI của nhóm halogen",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_751",
+          "sgk_750",
+          "q_665",
+          "sgk_747",
+          "q_656"
+        ],
+        "top1_bai": "Lý thuyết Hydrogen halide và hydrohalic acid (Hóa 10 Cánh diều Bài 18)",
+        "top1_lop": 10,
+        "top_bais": [
+          "L10:Lý thuyết Hydrogen halide và hydrohalic acid (Hóa 10 Cánh diều Bài 18)",
+          "L10:Lý thuyết Hydrogen halide và hydrohalic acid (Hóa 10 Cánh diều Bài 18)",
+          "L10:Nhóm Halogen",
+          "L10:Lý thuyết Nguyên tố và đơn chất halogen (Hóa 10 Cánh diều Bài 17)",
+          "L10:Nhóm Halogen"
+        ]
+      },
+      {
+        "id": "Q30",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 10,
+        "query": "Nước Javel (NaClO) và clorua vôi được điều chế từ khí Cl2 như thế nào?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_663",
+          "q_1172",
+          "q_1085",
+          "q_1091",
+          "q_1208"
+        ],
+        "top1_bai": "Nhóm Halogen",
+        "top1_lop": 10,
+        "top_bais": [
+          "L10:Nhóm Halogen",
+          "L12:Nguyên tố nhóm IA và nhóm IIA",
+          "L12:Pin điện và Điện phân",
+          "L12:Pin điện và Điện phân",
+          "L12:Hợp chất của Calcium"
+        ]
+      },
+      {
+        "id": "Q31",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 11,
+        "query": "Vì sao phân tử N2 có liên kết ba bền vững nên trơ về mặt hóa học ở nhiệt độ thường?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_769",
+          "sgk_1047",
+          "sgk_803",
+          "q_608",
+          "sgk_140"
+        ],
+        "top1_bai": "Lý thuyết Đơn chất nitrogen (Hóa 11 Cánh diều Bài 4)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết Đơn chất nitrogen (Hóa 11 Cánh diều Bài 4)",
+          "L12:Lý thuyết Amine (Hóa 12 Chân trời sáng tạo Bài 6)",
+          "L11:Lý thuyết Cấu tạo hoá học của hợp chất hữu cơ (Hóa 11 Cánh diều Bài 11)",
+          "L10:Liên Kết Hóa Học",
+          "L7:Lý thuyết Giới thiệu về liên kết hóa học (KHTN 7 Cánh diều Bài 5)"
+        ]
+      },
+      {
+        "id": "Q32",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 11,
+        "query": "Khí SO2 vừa thể hiện tính khử vừa thể hiện tính oxi hóa trong những phản ứng nào?",
+        "first_rank": null,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "rr": 0.0,
+        "retrieved_ids": [
+          "sgk_727",
+          "sgk_748",
+          "q_733",
+          "q_621",
+          "q_245"
+        ],
+        "top1_bai": "Lý thuyết Phản ứng oxi hóa khử (Hóa 10 Cánh diều Bài 13)",
+        "top1_lop": 10,
+        "top_bais": [
+          "L10:Lý thuyết Phản ứng oxi hóa khử (Hóa 10 Cánh diều Bài 13)",
+          "L10:Lý thuyết Nguyên tố và đơn chất halogen (Hóa 10 Cánh diều Bài 17)",
+          "L11:phần bông tẩm dung dịch $\\text{NaOH}$ đặc.",
+          "L10:Phản Ứng Oxi Hóa - Khử",
+          "L8:Tính theo phương trình hóa học"
+        ]
+      },
+      {
+        "id": "Q33",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 11,
+        "query": "Phenol C6H5OH phản ứng với NaOH và tạo kết tủa trắng với nước Br2 ra sao?",
+        "first_rank": 3,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.333333,
+        "retrieved_ids": [
+          "sgk_897",
+          "sgk_939",
+          "sgk_834",
+          "q_727",
+          "q_669"
+        ],
+        "top1_bai": "Lý thuyết Phenol (Hóa 11 Chân trời sáng tạo Bài 17)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết Phenol (Hóa 11 Chân trời sáng tạo Bài 17)",
+          "L12:Lý thuyết Amine (Hóa 12 Cánh diều Bài 5)",
+          "L11:Lý thuyết Phenol (Hóa 11 Cánh diều Bài 17)",
+          "L11:Phản ứng nhận biết alkene bằng nước bromine.",
+          "L10:Nhóm Halogen"
+        ]
+      },
+      {
+        "id": "Q34",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 12,
+        "query": "Aniline C6H5NH2 tác dụng với nước bromine tạo kết tủa màu gì?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_939",
+          "q_662",
+          "q_392",
+          "q_727",
+          "sgk_293"
+        ],
+        "top1_bai": "Lý thuyết Amine (Hóa 12 Cánh diều Bài 5)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Amine (Hóa 12 Cánh diều Bài 5)",
+          "L10:Nhóm Halogen",
+          "L9:Chất Hữu Cơ, Hydrocarbon và Nguồn Nhiên Liệu",
+          "L11:Phản ứng nhận biết alkene bằng nước bromine.",
+          "L8:Lý thuyết Base (KHTN 8 Cánh diều Bài 9)"
+        ]
+      },
+      {
+        "id": "Q35",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 12,
+        "query": "Ứng dụng và phản ứng nhiệt phân của baking soda NaHCO3 và soda Na2CO3",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_1173",
+          "q_1175",
+          "sgk_1000",
+          "q_954",
+          "sgk_774"
+        ],
+        "top1_bai": "Nguyên tố nhóm IA và nhóm IIA",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Nguyên tố nhóm IA và nhóm IIA",
+          "L12:Nguyên tố nhóm IA và nhóm IIA",
+          "L12:Lý thuyết Nguyên tố nhóm IA (Hóa 12 Cánh diều Bài 17)",
+          "L11:Hũ đựng bột baking soda trên bàn gỗ",
+          "L11:Lý thuyết Một số hợp chất quan trọng của nitrogen (Hóa 11 Cánh diều Bài 5)"
+        ]
+      },
+      {
+        "id": "Q36",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 12,
+        "query": "Sự hình thành phức chất [Cu(NH3)4]2+ hoặc [Cu(H2O)6]2+ của ion kim loại chuyển tiếp",
+        "first_rank": 2,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.5,
+        "retrieved_ids": [
+          "sgk_1023",
+          "sgk_1021",
+          "sgk_1129",
+          "sgk_1130",
+          "sgk_1024"
+        ],
+        "top1_bai": "Lý thuyết Sơ lược về sự hình thành phức chất của ion kim loại chuyển tiếp trong dung dịch (Hóa 12 Cánh diều Bài 22)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Sơ lược về sự hình thành phức chất của ion kim loại chuyển tiếp trong dung dịch (Hóa 12 Cánh diều Bài 22)",
+          "L12:Lý thuyết Sơ lược về sự hình thành phức chất của ion kim loại chuyển tiếp trong dung dịch (Hóa 12 Cánh diều Bài 22)",
+          "L12:Lý thuyết Sơ lược về phức chất và sự hình thành phức chất của ion kim loại chuyển tiếp trong dung dịch (Hóa 12 Chân trời sáng tạo Bài 20)",
+          "L12:Lý thuyết Sơ lược về phức chất và sự hình thành phức chất của ion kim loại chuyển tiếp trong dung dịch (Hóa 12 Chân trời sáng tạo Bài 20)",
+          "L12:Lý thuyết Sơ lược về sự hình thành phức chất của ion kim loại chuyển tiếp trong dung dịch (Hóa 12 Cánh diều Bài 22)"
+        ]
+      },
+      {
+        "id": "Q37",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 6,
+        "query": "Khi nào dùng phương pháp lọc, cô cạn và chiết để tách các chất ra khỏi hỗn hợp?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_43",
+          "sgk_44",
+          "q_715",
+          "sgk_796",
+          "sgk_795"
+        ],
+        "top1_bai": "Lý thuyết Tách chất ra khỏi hỗn hợp (KHTN 6 Cánh diều Bài 11)",
+        "top1_lop": 6,
+        "top_bais": [
+          "L6:Lý thuyết Tách chất ra khỏi hỗn hợp (KHTN 6 Cánh diều Bài 11)",
+          "L6:Lý thuyết Tách chất ra khỏi hỗn hợp (KHTN 6 Cánh diều Bài 11)",
+          "L11:Phương pháp tách biệt và tinh chế hợp chất hữu cơ",
+          "L11:Lý thuyết Phương pháp tách biệt và tinh chế hợp chất hữu cơ (Hóa 11 Cánh diều Bài 9)",
+          "L11:Lý thuyết Phương pháp tách biệt và tinh chế hợp chất hữu cơ (Hóa 11 Cánh diều Bài 9)"
+        ]
+      },
+      {
+        "id": "Q38",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 6,
+        "query": "Các quy định an toàn khi làm thí nghiệm với hóa chất trong phòng thực hành KHTN",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_254",
+          "sgk_7",
+          "sgk_6",
+          "q_209",
+          "q_820"
+        ],
+        "top1_bai": "Lý thuyết KHTN 8 Cánh diều Bài mở đầu: Làm quen với bộ dụng cụ, thiết bị thực hành môn KHTN 8",
+        "top1_lop": 8,
+        "top_bais": [
+          "L8:Lý thuyết KHTN 8 Cánh diều Bài mở đầu: Làm quen với bộ dụng cụ, thiết bị thực hành môn KHTN 8",
+          "L6:Lý thuyết Một số dụng cụ đo và quy định an toàn trong phòng thực hành (KHTN 6 Cánh diều Bài 2)",
+          "L6:Lý thuyết Một số dụng cụ đo và quy định an toàn trong phòng thực hành (KHTN 6 Cánh diều Bài 2)",
+          "L8:Làm quen với bộ dụng cụ, thiết bị thực hành môn KHTN",
+          "L11:Thí nghiệm đun nóng chất trong ống nghiệm"
+        ]
+      },
+      {
+        "id": "Q39",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 8,
+        "query": "Những yếu tố nào ảnh hưởng đến tốc độ phản ứng hóa học như nhiệt độ, nồng độ, diện tích bề mặt và chất xúc tác?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_284",
+          "sgk_741",
+          "sgk_742",
+          "q_648",
+          "sgk_758"
+        ],
+        "top1_bai": "Lý thuyết Tốc độ phản ứng và chất xúc tác (KHTN 8 Cánh diều Bài 7)",
+        "top1_lop": 8,
+        "top_bais": [
+          "L8:Lý thuyết Tốc độ phản ứng và chất xúc tác (KHTN 8 Cánh diều Bài 7)",
+          "L10:Lý thuyết Tốc độ phản ứng hóa học (Hóa 10 Cánh diều Bài 16)",
+          "L10:Lý thuyết Tốc độ phản ứng hóa học (Hóa 10 Cánh diều Bài 16)",
+          "L10:Tốc Độ Phản Ứng Hóa Học",
+          "L11:Lý thuyết Mở đầu về cân bằng hoá học (Hóa 11 Cánh diều Bài 1)"
+        ]
+      },
+      {
+        "id": "Q40",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 10,
+        "query": "Cách nhận biết các ion halide Cl-, Br-, I- bằng dung dịch bạc nitrat AgNO3",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_754",
+          "q_671",
+          "sgk_752",
+          "q_669",
+          "q_670"
+        ],
+        "top1_bai": "Lý thuyết Hydrogen halide và hydrohalic acid (Hóa 10 Cánh diều Bài 18)",
+        "top1_lop": 10,
+        "top_bais": [
+          "L10:Lý thuyết Hydrogen halide và hydrohalic acid (Hóa 10 Cánh diều Bài 18)",
+          "L10:Nhóm Halogen",
+          "L10:Lý thuyết Hydrogen halide và hydrohalic acid (Hóa 10 Cánh diều Bài 18)",
+          "L10:Nhóm Halogen",
+          "L10:Nhóm Halogen"
+        ]
+      },
+      {
+        "id": "Q41",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 11,
+        "query": "Nhận biết ion sulfate SO4 2- bằng thuốc thử BaCl2 hoặc Ba(NO3)2 có hiện tượng gì?",
+        "first_rank": 2,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.5,
+        "retrieved_ids": [
+          "q_1215",
+          "q_918",
+          "q_937",
+          "sgk_786",
+          "q_917"
+        ],
+        "top1_bai": "Nhận biết ion nhóm IIA",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Nhận biết ion nhóm IIA",
+          "L11:Thí nghiệm nhận biết ion sulfate trong ống nghiệm",
+          "L11:Phản ứng tạo kết tủa trắng của dung dịch muối barium",
+          "L11:Lý thuyết Sulfuric acid và muối sulfate (Hóa 11 Cánh diều Bài 7)",
+          "L11:Thí nghiệm nhận biết ion sulfate trong ống nghiệm"
+        ]
+      },
+      {
+        "id": "Q42",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 11,
+        "query": "Nguyên tắc của phương pháp chưng cất dựa trên sự khác nhau về nhiệt độ sôi để tách chất lỏng hữu cơ",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_795",
+          "q_716",
+          "q_967",
+          "q_689",
+          "q_715"
+        ],
+        "top1_bai": "Lý thuyết Phương pháp tách biệt và tinh chế hợp chất hữu cơ (Hóa 11 Cánh diều Bài 9)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết Phương pháp tách biệt và tinh chế hợp chất hữu cơ (Hóa 11 Cánh diều Bài 9)",
+          "L11:Phương pháp chiết lỏng – lỏng; Dụng cụ phễu chiết quả lê",
+          "L11:Sơ đồ thiết bị chưng cất dung dịch trong phòng thí nghiệm",
+          "L11:Tính chất vật lí và phương pháp tách chất.",
+          "L11:Phương pháp tách biệt và tinh chế hợp chất hữu cơ"
+        ]
+      },
+      {
+        "id": "Q43",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 11,
+        "query": "Phân biệt glycerol (alcohol đa chức) và ethanol bằng Cu(OH)2 ở nhiệt độ thường",
+        "first_rank": 5,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "rr": 0.2,
+        "retrieved_ids": [
+          "sgk_930",
+          "sgk_828",
+          "sgk_543",
+          "sgk_891",
+          "sgk_829"
+        ],
+        "top1_bai": "Lý thuyết Tính chất hoá học của carbohydrate (Hóa 12 Cánh diều Bài 4)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Tính chất hoá học của carbohydrate (Hóa 12 Cánh diều Bài 4)",
+          "L11:Lý thuyết Alcohol (Hóa 11 Cánh diều Bài 16)",
+          "L9:Lý thuyết Ethylic alcohol (KHTN 9 Cánh diều Bài 23)",
+          "L11:Lý thuyết Alcohol (Hóa 11 Chân trời sáng tạo Bài 16)",
+          "L11:Lý thuyết Alcohol (Hóa 11 Cánh diều Bài 16)"
+        ]
+      },
+      {
+        "id": "Q44",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 11,
+        "query": "Phản ứng tráng bạc của aldehyde với thuốc thử Tollens và phản ứng tạo kết tủa đỏ gạch với Cu(OH)2/OH-",
+        "first_rank": 2,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.5,
+        "retrieved_ids": [
+          "q_1265",
+          "sgk_839",
+          "sgk_903",
+          "q_763",
+          "q_671"
+        ],
+        "top1_bai": "Sơ lược về phức chất",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Sơ lược về phức chất",
+          "L11:Lý thuyết Hợp chất carbonyl (Hóa 11 Cánh diều Bài 18)",
+          "L11:Lý thuyết Hợp chất carbonyl (Hóa 11 Chân trời sáng tạo Bài 18)",
+          "L11:Hai ống nghiệm phản ứng màu",
+          "L10:Nhóm Halogen"
+        ]
+      },
+      {
+        "id": "Q45",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 12,
+        "query": "Hiện tượng khi nhỏ dung dịch iodine I2 vào hồ tinh bột và khi đun nóng rồi để nguội",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_562",
+          "q_135",
+          "q_134",
+          "q_1000",
+          "q_1169"
+        ],
+        "top1_bai": "Lý thuyết Tinh bột và cellulose (KHTN 9 Cánh diều Bài 27)",
+        "top1_lop": 9,
+        "top_bais": [
+          "L9:Lý thuyết Tinh bột và cellulose (KHTN 9 Cánh diều Bài 27)",
+          "L7:Phân tử, đơn chất, hợp chất",
+          "L7:Phân tử, đơn chất, hợp chất",
+          "L12:Carbohydrate",
+          "L12:Nguyên tố nhóm IA và nhóm IIA"
+        ]
+      },
+      {
+        "id": "Q46",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 12,
+        "query": "Phản ứng màu biuret dùng để nhận biết peptide và protein có từ mấy liên kết peptide trở lên?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_946",
+          "sgk_1057",
+          "sgk_945",
+          "sgk_944",
+          "q_1026"
+        ],
+        "top1_bai": "Lý thuyết Peptide, protein và enzyme (Hóa 12 Cánh diều Bài 7)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Peptide, protein và enzyme (Hóa 12 Cánh diều Bài 7)",
+          "L12:Lý thuyết Amino acid và peptide (Hóa 12 Chân trời sáng tạo Bài 7)",
+          "L12:Lý thuyết Peptide, protein và enzyme (Hóa 12 Cánh diều Bài 7)",
+          "L12:Lý thuyết Peptide, protein và enzyme (Hóa 12 Cánh diều Bài 7)",
+          "L12:Hợp chất chứa Nitrogen"
+        ]
+      },
+      {
+        "id": "Q47",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 12,
+        "query": "Màu ngọn lửa đặc trưng khi đốt muối của các kim loại kiềm Li+, Na+, K+ là màu gì?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_1171",
+          "q_1180",
+          "sgk_1108",
+          "q_1234",
+          "sgk_1001"
+        ],
+        "top1_bai": "Nguyên tố nhóm IA và nhóm IIA",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Nguyên tố nhóm IA và nhóm IIA",
+          "L12:Nguyên tố nhóm IA và nhóm IIA",
+          "L12:Lý thuyết Nguyên tố nhóm IA (Hóa 12 Chân trời sáng tạo Bài 17)",
+          "L12:Kim loại chuyển tiếp dãy thứ nhất",
+          "L12:Lý thuyết Nguyên tố nhóm IA (Hóa 12 Cánh diều Bài 17)"
+        ]
+      },
+      {
+        "id": "Q48",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 11,
+        "query": "Cách tiến hành chuẩn độ acid - base và xác định điểm tương đương bằng chất chỉ thị",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_766",
+          "sgk_765",
+          "sgk_850",
+          "q_786",
+          "sgk_764"
+        ],
+        "top1_bai": "Lý thuyết pH của dung dịch. Chuẩn độ acid – base (Hóa 11 Cánh diều Bài 3)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết pH của dung dịch. Chuẩn độ acid – base (Hóa 11 Cánh diều Bài 3)",
+          "L11:Lý thuyết pH của dung dịch. Chuẩn độ acid – base (Hóa 11 Cánh diều Bài 3)",
+          "L11:Lý thuyết Cân bằng trong dung dịch nước (Hóa 11 Chân trời sáng tạo Bài 2)",
+          "L11:Giấy chỉ thị pH vạn năng và bảng màu",
+          "L11:Lý thuyết pH của dung dịch. Chuẩn độ acid – base (Hóa 11 Cánh diều Bài 3)"
+        ]
+      },
+      {
+        "id": "Q49",
+        "category": "ung_dung_thuc_tien",
+        "grade": 8,
+        "query": "Phân đạm, phân lân, phân kali và phân NPK cung cấp những nguyên tố dinh dưỡng nào cho cây trồng?",
+        "first_rank": 2,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.5,
+        "retrieved_ids": [
+          "q_927",
+          "sgk_310",
+          "q_297",
+          "sgk_311",
+          "q_832"
+        ],
+        "top1_bai": "Rải phân bón chăm sóc cây trồng",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Rải phân bón chăm sóc cây trồng",
+          "L8:Lý thuyết Phân bón hóa học (KHTN 8 Cánh diều Bài 13)",
+          "L8:Phân bón hóa học",
+          "L8:Lý thuyết Phân bón hóa học (KHTN 8 Cánh diều Bài 13)",
+          "L11:Phân bón ammophos dạng hạt"
+        ]
+      },
+      {
+        "id": "Q50",
+        "category": "ung_dung_thuc_tien",
+        "grade": 9,
+        "query": "Hiệu ứng nhà kính, chu trình carbon và nguyên nhân gây ra sự ấm lên toàn cầu",
+        "first_rank": 2,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.5,
+        "retrieved_ids": [
+          "q_501",
+          "sgk_587",
+          "sgk_588",
+          "sgk_586",
+          "sgk_589"
+        ],
+        "top1_bai": "Khai Thcs Tài Nguyên Từ Vỏ Trái Đất",
+        "top1_lop": 9,
+        "top_bais": [
+          "L9:Khai Thcs Tài Nguyên Từ Vỏ Trái Đất",
+          "L9:Lý thuyết Nguồn carbon. Chu trình carbon. Sự ấm lên toàn cầu (KHTN 9 Cánh diều Bài 32)",
+          "L9:Lý thuyết Nguồn carbon. Chu trình carbon. Sự ấm lên toàn cầu (KHTN 9 Cánh diều Bài 32)",
+          "L9:Lý thuyết Nguồn carbon. Chu trình carbon. Sự ấm lên toàn cầu (KHTN 9 Cánh diều Bài 32)",
+          "L9:Lý thuyết Nguồn carbon. Chu trình carbon. Sự ấm lên toàn cầu (KHTN 9 Cánh diều Bài 32)"
+        ]
+      },
+      {
+        "id": "Q51",
+        "category": "ung_dung_thuc_tien",
+        "grade": 11,
+        "query": "Hiện tượng phú dưỡng ở ao hồ do dư thừa chất dinh dưỡng nitrogen và phosphorus gây hậu quả gì?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_696",
+          "q_697",
+          "q_867",
+          "sgk_778",
+          "q_863"
+        ],
+        "top1_bai": "Hiện tượng phú dưỡng do dư thừa đạm (",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Hiện tượng phú dưỡng do dư thừa đạm (",
+          "L11:Hiện tượng phú dưỡng do dư thừa đạm",
+          "L11:Kênh nước bị ô nhiễm thực vật phủ kín",
+          "L11:Lý thuyết Một số hợp chất quan trọng của nitrogen (Hóa 11 Cánh diều Bài 5)",
+          "L11:Ao hồ bị ô nhiễm phú dưỡng (tảo phủ kín mặt nước)"
+        ]
+      },
+      {
+        "id": "Q52",
+        "category": "ung_dung_thuc_tien",
+        "grade": 11,
+        "query": "Nguyên nhân hình thành mưa acid từ khí thải SO2 và NOx và tác hại đối với công trình, cây cối",
+        "first_rank": null,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "rr": 0.0,
+        "retrieved_ids": [
+          "q_837",
+          "q_838",
+          "q_839",
+          "q_836",
+          "q_867"
+        ],
+        "top1_bai": "Quá trình hình thành mưa acid trong tự nhiên",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Quá trình hình thành mưa acid trong tự nhiên",
+          "L11:Quá trình hình thành mưa acid trong tự nhiên",
+          "L11:Rừng cây bị tàn phá do mưa acid",
+          "L11:Quá trình hình thành mưa acid trong tự nhiên",
+          "L11:Kênh nước bị ô nhiễm thực vật phủ kín"
+        ]
+      },
+      {
+        "id": "Q53",
+        "category": "ung_dung_thuc_tien",
+        "grade": 11,
+        "query": "Chỉ số octane của xăng là gì và các nguồn nhiên liệu hóa thạch dầu mỏ, khí thiên nhiên",
+        "first_rank": 2,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.5,
+        "retrieved_ids": [
+          "sgk_504",
+          "sgk_537",
+          "sgk_536",
+          "q_906",
+          "q_395"
+        ],
+        "top1_bai": "Lý thuyết Sử dụng năng lượng (KHTN 9 Cánh diều Bài 13)",
+        "top1_lop": 9,
+        "top_bais": [
+          "L9:Lý thuyết Sử dụng năng lượng (KHTN 9 Cánh diều Bài 13)",
+          "L9:Lý thuyết Nguồn nhiên liệu (KHTN 9 Cánh diều Bài 22)",
+          "L9:Lý thuyết Nguồn nhiên liệu (KHTN 9 Cánh diều Bài 22)",
+          "L11:Nhà máy điện sử dụng nhiên liệu hóa thạch",
+          "L9:Chất Hữu Cơ, Hydrocarbon và Nguồn Nhiên Liệu"
+        ]
+      },
+      {
+        "id": "Q54",
+        "category": "ung_dung_thuc_tien",
+        "grade": 12,
+        "query": "Vì sao không nên dùng xà phòng để giặt rửa trong nước cứng chứa nhiều ion Ca2+ và Mg2+?",
+        "first_rank": 3,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.333333,
+        "retrieved_ids": [
+          "q_1192",
+          "sgk_1120",
+          "sgk_1031",
+          "q_1187",
+          "q_1199"
+        ],
+        "top1_bai": "Nước cứng và Làm mềm nước cứng",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Nước cứng và Làm mềm nước cứng",
+          "L12:Lý thuyết Nguyên tố nhóm IIA (Hóa 12 Chân trời sáng tạo Bài 18)",
+          "L12:Lý thuyết Xà phòng và chất giặt rửa (Hóa 12 Chân trời sáng tạo Bài 2)",
+          "L12:Nước cứng và Làm mềm nước cứng",
+          "L12:Nước cứng và Làm mềm nước cứng"
+        ]
+      },
+      {
+        "id": "Q55",
+        "category": "ung_dung_thuc_tien",
+        "grade": 12,
+        "query": "Phân biệt chất béo bão hòa, chất béo không bão hòa và axit béo omega-3, omega-6",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_916",
+          "sgk_553",
+          "q_428",
+          "sgk_554",
+          "sgk_1027"
+        ],
+        "top1_bai": "Lý thuyết Ester; Lipid (Hóa 12 Cánh diều Bài 1)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Ester; Lipid (Hóa 12 Cánh diều Bài 1)",
+          "L9:Lý thuyết Lipid và chất béo (KHTN 9 Cánh diều Bài 25)",
+          "L9:Lipid - Cabohydrate - Protein - Polymer",
+          "L9:Lý thuyết Lipid và chất béo (KHTN 9 Cánh diều Bài 25)",
+          "L12:Lý thuyết Ester – Lipid (Hóa 12 Chân trời sáng tạo Bài 1)"
+        ]
+      },
+      {
+        "id": "Q56",
+        "category": "ung_dung_thuc_tien",
+        "grade": 12,
+        "query": "Cao su thiên nhiên, lưu hóa cao su với sulfur và các loại tơ tổng hợp nylon-6,6, nitron",
+        "first_rank": null,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "rr": 0.0,
+        "retrieved_ids": [
+          "sgk_781",
+          "q_901",
+          "sgk_780",
+          "q_899",
+          "q_267"
+        ],
+        "top1_bai": "Lý thuyết Sulfur và sulfur dioxide (Hóa 11 Cánh diều Bài 6)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết Sulfur và sulfur dioxide (Hóa 11 Cánh diều Bài 6)",
+          "L11:Các cuộn cao su sau khi qua công đoạn xử lý",
+          "L11:Lý thuyết Sulfur và sulfur dioxide (Hóa 11 Cánh diều Bài 6)",
+          "L11:Các cuộn cao su sau khi qua công đoạn xử lý",
+          "L8:Acid"
+        ]
+      },
+      {
+        "id": "Q57",
+        "category": "ung_dung_thuc_tien",
+        "grade": 12,
+        "query": "Nguyên tắc hoạt động của pin điện hóa Galvani Zn-Cu và vai trò của anode, cathode, cầu muối",
+        "first_rank": null,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "rr": 0.0,
+        "retrieved_ids": [
+          "q_1074",
+          "q_1072",
+          "sgk_968",
+          "q_1142",
+          "q_1076"
+        ],
+        "top1_bai": "Pin điện và Điện phân",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Pin điện và Điện phân",
+          "L12:Pin điện và Điện phân",
+          "L12:Lý thuyết Nguồn điện hoá học (Hóa 12 Cánh diều Bài 11)",
+          "L12:Hợp kim - Sự ăn mòn kim loại",
+          "L12:Pin điện và Điện phân"
+        ]
+      },
+      {
+        "id": "Q58",
+        "category": "ung_dung_thuc_tien",
+        "grade": 12,
+        "query": "Ứng dụng của phương pháp điện phân nóng chảy Al2O3 để sản xuất nhôm và tinh luyện đồng",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_1096",
+          "sgk_1086",
+          "q_325",
+          "q_326",
+          "sgk_973"
+        ],
+        "top1_bai": "Pin điện và Điện phân",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Pin điện và Điện phân",
+          "L12:Lý thuyết Điện phân (Hóa 12 Chân trời sáng tạo Bài 13)",
+          "L9:Kim Loại",
+          "L9:Kim Loại",
+          "L12:Lý thuyết Điện phân (Hóa 12 Cánh diều Bài 12)"
+        ]
+      },
+      {
+        "id": "Q59",
+        "category": "ung_dung_thuc_tien",
+        "grade": 12,
+        "query": "Điều kiện xảy ra ăn mòn điện hóa và phương pháp bảo vệ điện hóa gắn tấm kẽm lên vỏ tàu biển bằng thép",
+        "first_rank": 3,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.333333,
+        "retrieved_ids": [
+          "sgk_995",
+          "q_1154",
+          "q_1149",
+          "q_1155",
+          "q_1153"
+        ],
+        "top1_bai": "Lý thuyết Hợp kim – Sự ăn mòn kim loại (Hóa 12 Cánh diều Bài 16)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Hợp kim – Sự ăn mòn kim loại (Hóa 12 Cánh diều Bài 16)",
+          "L12:Hợp kim - Sự ăn mòn kim loại",
+          "L12:Hợp kim - Sự ăn mòn kim loại",
+          "L12:Hợp kim - Sự ăn mòn kim loại",
+          "L12:Hợp kim - Sự ăn mòn kim loại"
+        ]
+      },
+      {
+        "id": "Q60",
+        "category": "ung_dung_thuc_tien",
+        "grade": 12,
+        "query": "Phân biệt nước cứng tạm thời, nước cứng vĩnh cửu và các phương pháp làm mềm nước cứng",
+        "first_rank": 3,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.333333,
+        "retrieved_ids": [
+          "sgk_1011",
+          "q_1190",
+          "q_1200",
+          "sgk_1012",
+          "q_1197"
+        ],
+        "top1_bai": "Lý thuyết Nước cứng và làm mềm nước cứng (Hóa 12 Cánh diều Bài 19)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Nước cứng và làm mềm nước cứng (Hóa 12 Cánh diều Bài 19)",
+          "L12:Nước cứng và Làm mềm nước cứng",
+          "L12:Nước cứng và Làm mềm nước cứng",
+          "L12:Lý thuyết Nước cứng và làm mềm nước cứng (Hóa 12 Cánh diều Bài 19)",
+          "L12:Nước cứng và Làm mềm nước cứng"
+        ]
+      }
+    ]
+  },
+  "grade_filtered": {
+    "overall": {
+      "count": 60,
+      "hit_rate@1": 0.6333,
+      "hit_rate@3": 0.85,
+      "hit_rate@5": 0.9167,
+      "mrr@5": 0.74
+    },
+    "avg_latency_ms": 459.86,
+    "by_category": {
+      "cong_thuc_phuong_trinh": {
+        "count": 12,
+        "hit_rate@1": 0.6667,
+        "hit_rate@3": 1.0,
+        "hit_rate@5": 1.0,
+        "mrr@5": 0.8333
+      },
+      "danh_phap_viet_iupac": {
+        "count": 12,
+        "hit_rate@1": 0.5,
+        "hit_rate@3": 0.5833,
+        "hit_rate@5": 0.8333,
+        "mrr@5": 0.5819
+      },
+      "ly_thuyet_khai_niem": {
+        "count": 12,
+        "hit_rate@1": 0.6667,
+        "hit_rate@3": 0.8333,
+        "hit_rate@5": 0.9167,
+        "mrr@5": 0.7569
+      },
+      "thi_nghiem_hien_tuong": {
+        "count": 12,
+        "hit_rate@1": 0.9167,
+        "hit_rate@3": 1.0,
+        "hit_rate@5": 1.0,
+        "mrr@5": 0.9444
+      },
+      "ung_dung_thuc_tien": {
+        "count": 12,
+        "hit_rate@1": 0.4167,
+        "hit_rate@3": 0.8333,
+        "hit_rate@5": 0.8333,
+        "mrr@5": 0.5833
+      }
+    },
+    "by_grade": {
+      "6": {
+        "count": 5,
+        "hit_rate@1": 0.8,
+        "hit_rate@3": 0.8,
+        "hit_rate@5": 0.8,
+        "mrr@5": 0.8
+      },
+      "7": {
+        "count": 3,
+        "hit_rate@1": 0.3333,
+        "hit_rate@3": 0.6667,
+        "hit_rate@5": 1.0,
+        "mrr@5": 0.5833
+      },
+      "8": {
+        "count": 7,
+        "hit_rate@1": 1.0,
+        "hit_rate@3": 1.0,
+        "hit_rate@5": 1.0,
+        "mrr@5": 1.0
+      },
+      "9": {
+        "count": 5,
+        "hit_rate@1": 0.2,
+        "hit_rate@3": 0.6,
+        "hit_rate@5": 1.0,
+        "mrr@5": 0.49
+      },
+      "10": {
+        "count": 6,
+        "hit_rate@1": 0.8333,
+        "hit_rate@3": 1.0,
+        "hit_rate@5": 1.0,
+        "mrr@5": 0.8889
+      },
+      "11": {
+        "count": 17,
+        "hit_rate@1": 0.6471,
+        "hit_rate@3": 0.8235,
+        "hit_rate@5": 0.8824,
+        "mrr@5": 0.7373
+      },
+      "12": {
+        "count": 17,
+        "hit_rate@1": 0.5294,
+        "hit_rate@3": 0.8824,
+        "hit_rate@5": 0.8824,
+        "mrr@5": 0.6667
+      }
+    },
+    "details": [
+      {
+        "id": "Q01",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 6,
+        "query": "Sự nóng chảy và sự đông đặc của chất khác nhau như thế nào?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_47",
+          "q_46",
+          "sgk_20",
+          "q_45",
+          "q_43"
+        ],
+        "top1_bai": "Tính chất và sự chuyển thể của chất",
+        "top1_lop": 6,
+        "top_bais": [
+          "L6:Tính chất và sự chuyển thể của chất",
+          "L6:Tính chất và sự chuyển thể của chất",
+          "L6:Lý thuyết Tính chất và sự chuyển thể của chất (KHTN 6 Cánh diều Bài 6)",
+          "L6:Tính chất và sự chuyển thể của chất",
+          "L6:Tính chất và sự chuyển thể của chất"
+        ]
+      },
+      {
+        "id": "Q02",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 6,
+        "query": "Thế nào là dung môi, chất tan và dung dịch đồng nhất?",
+        "first_rank": null,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "rr": 0.0,
+        "retrieved_ids": [
+          "q_36",
+          "sgk_43",
+          "q_39",
+          "q_30",
+          "sgk_16"
+        ],
+        "top1_bai": "Tính chất và sự chuyển thể của chất",
+        "top1_lop": 6,
+        "top_bais": [
+          "L6:Tính chất và sự chuyển thể của chất",
+          "L6:Lý thuyết Tách chất ra khỏi hỗn hợp (KHTN 6 Cánh diều Bài 11)",
+          "L6:Tính chất và sự chuyển thể của chất",
+          "L6:Tính chất và sự chuyển thể của chất",
+          "L6:Lý thuyết Sự đa dạng của chất (KHTN 6 Cánh diều Bài 5)"
+        ]
+      },
+      {
+        "id": "Q03",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 7,
+        "query": "Hạt nhân nguyên tử được cấu tạo bởi những loại hạt nào và mang điện tích gì?",
+        "first_rank": 2,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.5,
+        "retrieved_ids": [
+          "q_105",
+          "sgk_120",
+          "sgk_119",
+          "q_119",
+          "q_106"
+        ],
+        "top1_bai": "Chất và sự biến đổi của chất",
+        "top1_lop": 7,
+        "top_bais": [
+          "L7:Chất và sự biến đổi của chất",
+          "L7:Lý thuyết Nguyên tử (KHTN 7 Cánh diều Bài 1)",
+          "L7:Lý thuyết Nguyên tử (KHTN 7 Cánh diều Bài 1)",
+          "L7:Sơ lược về bảng tuần hoàn nguyên tố hóa học",
+          "L7:Chất và sự biến đổi của chất"
+        ]
+      },
+      {
+        "id": "Q04",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 7,
+        "query": "Quy tắc hóa trị dùng để lập công thức hóa học của hợp chất hai nguyên tố được phát biểu ra sao?",
+        "first_rank": 4,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "rr": 0.25,
+        "retrieved_ids": [
+          "sgk_143",
+          "sgk_145",
+          "sgk_135",
+          "sgk_142",
+          "q_191"
+        ],
+        "top1_bai": "Lý thuyết Hóa trị, công thức hóa học (KHTN 7 Cánh diều Bài 6)",
+        "top1_lop": 7,
+        "top_bais": [
+          "L7:Lý thuyết Hóa trị, công thức hóa học (KHTN 7 Cánh diều Bài 6)",
+          "L7:Lý thuyết Hóa trị, công thức hóa học (KHTN 7 Cánh diều Bài 6)",
+          "L7:Lý thuyết Phân tử, đơn chất, hợp chất (KHTN 7 Cánh diều Bài 4)",
+          "L7:Lý thuyết Hóa trị, công thức hóa học (KHTN 7 Cánh diều Bài 6)",
+          "L7:Hóa trị, công thức hóa học"
+        ]
+      },
+      {
+        "id": "Q05",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 8,
+        "query": "Phát biểu nội dung định luật bảo toàn khối lượng trong phản ứng hóa học",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_265",
+          "sgk_266",
+          "q_236",
+          "sgk_267",
+          "sgk_268"
+        ],
+        "top1_bai": "Lý thuyết Định luật bảo toàn khối lượng. Phương trình hóa học (KHTN 8 Cánh diều Bài 3)",
+        "top1_lop": 8,
+        "top_bais": [
+          "L8:Lý thuyết Định luật bảo toàn khối lượng. Phương trình hóa học (KHTN 8 Cánh diều Bài 3)",
+          "L8:Lý thuyết Định luật bảo toàn khối lượng. Phương trình hóa học (KHTN 8 Cánh diều Bài 3)",
+          "L8:Định luật bảo toàn khối lượng, phương trình hóa học",
+          "L8:Lý thuyết Định luật bảo toàn khối lượng. Phương trình hóa học (KHTN 8 Cánh diều Bài 3)",
+          "L8:Lý thuyết Định luật bảo toàn khối lượng. Phương trình hóa học (KHTN 8 Cánh diều Bài 3)"
+        ]
+      },
+      {
+        "id": "Q06",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 8,
+        "query": "Công thức tính nồng độ phần trăm và nồng độ mol của dung dịch là gì?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_281",
+          "q_248",
+          "q_251",
+          "q_246",
+          "q_247"
+        ],
+        "top1_bai": "Lý thuyết Nồng độ dung dịch (KHTN 8 Cánh diều Bài 6)",
+        "top1_lop": 8,
+        "top_bais": [
+          "L8:Lý thuyết Nồng độ dung dịch (KHTN 8 Cánh diều Bài 6)",
+          "L8:Nồng độ dung dịch",
+          "L8:Nồng độ dung dịch",
+          "L8:Nồng độ dung dịch",
+          "L8:Nồng độ dung dịch"
+        ]
+      },
+      {
+        "id": "Q07",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 10,
+        "query": "Tại sao các nguyên tử lại có xu hướng nhường, nhận hoặc góp chung electron theo quy tắc octet?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_708",
+          "sgk_709",
+          "sgk_707",
+          "q_584",
+          "sgk_717"
+        ],
+        "top1_bai": "Lý thuyết Quy tắc octet (Hóa 10 Cánh diều Bài 9)",
+        "top1_lop": 10,
+        "top_bais": [
+          "L10:Lý thuyết Quy tắc octet (Hóa 10 Cánh diều Bài 9)",
+          "L10:Lý thuyết Quy tắc octet (Hóa 10 Cánh diều Bài 9)",
+          "L10:Lý thuyết Quy tắc octet (Hóa 10 Cánh diều Bài 9)",
+          "L10:Liên Kết Hóa Học",
+          "L10:Lý thuyết Liên kết cộng hóa trị (Hóa 10 Cánh diều Bài 11)"
+        ]
+      },
+      {
+        "id": "Q08",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 10,
+        "query": "Orbital nguyên tử AO là gì và hình dạng của orbital s, p khác nhau thế nào?",
+        "first_rank": 3,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.333333,
+        "retrieved_ids": [
+          "q_595",
+          "q_594",
+          "q_544",
+          "sgk_684",
+          "q_545"
+        ],
+        "top1_bai": "Liên Kết Hóa Học",
+        "top1_lop": 10,
+        "top_bais": [
+          "L10:Liên Kết Hóa Học",
+          "L10:Liên Kết Hóa Học",
+          "L10:Cấu Tạo Nguyên Tử",
+          "L10:Lý thuyết Mô hình nguyên tử và orbital nguyên tử (Hóa 10 Cánh diều Bài 4)",
+          "L10:Cấu Tạo Nguyên Tử"
+        ]
+      },
+      {
+        "id": "Q09",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 10,
+        "query": "Phản ứng tỏa nhiệt và phản ứng thu nhiệt có dấu của biến thiên enthalpy chuẩn như thế nào?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_733",
+          "sgk_735",
+          "q_626",
+          "sgk_731",
+          "sgk_732"
+        ],
+        "top1_bai": "Lý thuyết Phản ứng hóa học và enthalpy (Hóa 10 Cánh diều Bài 14)",
+        "top1_lop": 10,
+        "top_bais": [
+          "L10:Lý thuyết Phản ứng hóa học và enthalpy (Hóa 10 Cánh diều Bài 14)",
+          "L10:Lý thuyết Ý nghĩa và cách tính biến thiên enthalpy phản ứng hóa học (Hóa 10 Cánh diều Bài 15)",
+          "L10:Phản Ứng Oxi Hóa - Khử",
+          "L10:Lý thuyết Phản ứng hóa học và enthalpy (Hóa 10 Cánh diều Bài 14)",
+          "L10:Lý thuyết Phản ứng hóa học và enthalpy (Hóa 10 Cánh diều Bài 14)"
+        ]
+      },
+      {
+        "id": "Q10",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 11,
+        "query": "Nguyên lí chuyển dịch cân bằng Le Chatelier khi thay đổi nhiệt độ, nồng độ, áp suất",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_758",
+          "sgk_847",
+          "sgk_773",
+          "sgk_848",
+          "q_674"
+        ],
+        "top1_bai": "Lý thuyết Mở đầu về cân bằng hoá học (Hóa 11 Cánh diều Bài 1)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết Mở đầu về cân bằng hoá học (Hóa 11 Cánh diều Bài 1)",
+          "L11:Lý thuyết Khái niệm về cân bằng hóa học (Hóa 11 Chân trời sáng tạo Bài 1)",
+          "L11:Lý thuyết Một số hợp chất quan trọng của nitrogen (Hóa 11 Cánh diều Bài 5)",
+          "L11:Lý thuyết Khái niệm về cân bằng hóa học (Hóa 11 Chân trời sáng tạo Bài 1)",
+          "L11:Cân bằng hóa học"
+        ]
+      },
+      {
+        "id": "Q11",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 11,
+        "query": "Theo thuyết Bronsted - Lowry thì chất như thế nào được gọi là acid và base?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_761",
+          "sgk_762",
+          "sgk_766",
+          "q_677",
+          "sgk_760"
+        ],
+        "top1_bai": "Lý thuyết Sự điện li trong dung dịch nước. Thuyết Br∅nsted – Lowry về acid - base (Hóa 11 Cánh diều Bài 2)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết Sự điện li trong dung dịch nước. Thuyết Br∅nsted – Lowry về acid - base (Hóa 11 Cánh diều Bài 2)",
+          "L11:Lý thuyết Sự điện li trong dung dịch nước. Thuyết Br∅nsted – Lowry về acid - base (Hóa 11 Cánh diều Bài 2)",
+          "L11:Lý thuyết pH của dung dịch. Chuẩn độ acid – base (Hóa 11 Cánh diều Bài 3)",
+          "L11:Khái niệm acid – base theo Brønsted – Lowry",
+          "L11:Lý thuyết Sự điện li trong dung dịch nước. Thuyết Br∅nsted – Lowry về acid - base (Hóa 11 Cánh diều Bài 2)"
+        ]
+      },
+      {
+        "id": "Q12",
+        "category": "ly_thuyet_khai_niem",
+        "grade": 12,
+        "query": "Phân biệt phản ứng trùng hợp và phản ứng trùng ngưng khi điều chế polymer",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_952",
+          "q_1041",
+          "sgk_951",
+          "sgk_1065",
+          "q_1040"
+        ],
+        "top1_bai": "Lý thuyết Đại cương về polymer (Hóa 12 Cánh diều Bài 8)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Đại cương về polymer (Hóa 12 Cánh diều Bài 8)",
+          "L12:Vật liệu polymer",
+          "L12:Lý thuyết Đại cương về polymer (Hóa 12 Cánh diều Bài 8)",
+          "L12:Lý thuyết Đại cương về polymer (Hóa 12 Chân trời sáng tạo Bài 9)",
+          "L12:Vật liệu polymer"
+        ]
+      },
+      {
+        "id": "Q13",
+        "category": "danh_phap_viet_iupac",
+        "grade": 6,
+        "query": "Khí oxi chiếm khoảng bao nhiêu phần trăm thể tích không khí và có tính chất gì?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_56",
+          "q_58",
+          "q_57",
+          "sgk_23",
+          "q_60"
+        ],
+        "top1_bai": "Oxygen và không khí",
+        "top1_lop": 6,
+        "top_bais": [
+          "L6:Oxygen và không khí",
+          "L6:Oxygen và không khí",
+          "L6:Oxygen và không khí",
+          "L6:Lý thuyết Oxygen và không khí (KHTN 6 Cánh diều Bài 7)",
+          "L6:Oxygen và không khí"
+        ]
+      },
+      {
+        "id": "Q14",
+        "category": "danh_phap_viet_iupac",
+        "grade": 8,
+        "query": "Dung dịch bazơ kiềm làm đổi màu giấy quỳ tím và dung dịch phenolphthalein sang màu gì?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_293",
+          "q_272",
+          "q_273",
+          "sgk_288",
+          "q_260"
+        ],
+        "top1_bai": "Lý thuyết Base (KHTN 8 Cánh diều Bài 9)",
+        "top1_lop": 8,
+        "top_bais": [
+          "L8:Lý thuyết Base (KHTN 8 Cánh diều Bài 9)",
+          "L8:Base",
+          "L8:Base",
+          "L8:Lý thuyết Acid (KHTN 8 Cánh diều Bài 8)",
+          "L8:Acid"
+        ]
+      },
+      {
+        "id": "Q15",
+        "category": "danh_phap_viet_iupac",
+        "grade": 8,
+        "query": "Phân loại các oxit axit, oxit bazơ, oxit lưỡng tính và oxit trung tính",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_287",
+          "sgk_299",
+          "q_270",
+          "q_267",
+          "q_281"
+        ],
+        "top1_bai": "Oxide",
+        "top1_lop": 8,
+        "top_bais": [
+          "L8:Oxide",
+          "L8:Lý thuyết Oxide (KHTN 8 Cánh diều Bài 11)",
+          "L8:Acid",
+          "L8:Acid",
+          "L8:Thang pH"
+        ]
+      },
+      {
+        "id": "Q16",
+        "category": "danh_phap_viet_iupac",
+        "grade": 9,
+        "query": "Rượu etylic có công thức cấu tạo, độ cồn và phản ứng cháy như thế nào?",
+        "first_rank": 5,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "rr": 0.2,
+        "retrieved_ids": [
+          "q_408",
+          "sgk_543",
+          "sgk_545",
+          "sgk_541",
+          "sgk_542"
+        ],
+        "top1_bai": "Ethylic Alcohol và Acetic Acid",
+        "top1_lop": 9,
+        "top_bais": [
+          "L9:Ethylic Alcohol và Acetic Acid",
+          "L9:Lý thuyết Ethylic alcohol (KHTN 9 Cánh diều Bài 23)",
+          "L9:Lý thuyết Ethylic alcohol (KHTN 9 Cánh diều Bài 23)",
+          "L9:Lý thuyết Ethylic alcohol (KHTN 9 Cánh diều Bài 23)",
+          "L9:Lý thuyết Ethylic alcohol (KHTN 9 Cánh diều Bài 23)"
+        ]
+      },
+      {
+        "id": "Q17",
+        "category": "danh_phap_viet_iupac",
+        "grade": 9,
+        "query": "Tính chất hóa học của axit axetic và phản ứng este hóa với rượu etylic",
+        "first_rank": 4,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "rr": 0.25,
+        "retrieved_ids": [
+          "q_400",
+          "sgk_543",
+          "sgk_541",
+          "q_412",
+          "sgk_549"
+        ],
+        "top1_bai": "Ethylic Alcohol và Acetic Acid",
+        "top1_lop": 9,
+        "top_bais": [
+          "L9:Ethylic Alcohol và Acetic Acid",
+          "L9:Lý thuyết Ethylic alcohol (KHTN 9 Cánh diều Bài 23)",
+          "L9:Lý thuyết Ethylic alcohol (KHTN 9 Cánh diều Bài 23)",
+          "L9:Ethylic Alcohol và Acetic Acid",
+          "L9:Lý thuyết Acetic acid (KHTN 9 Cánh diều Bài 24)"
+        ]
+      },
+      {
+        "id": "Q18",
+        "category": "danh_phap_viet_iupac",
+        "grade": 11,
+        "query": "Cấu tạo phân tử khí amoniac và tính bazơ yếu của amoniac trong nước",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_772",
+          "q_687",
+          "sgk_854",
+          "q_685",
+          "q_811"
+        ],
+        "top1_bai": "Lý thuyết Một số hợp chất quan trọng của nitrogen (Hóa 11 Cánh diều Bài 5)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết Một số hợp chất quan trọng của nitrogen (Hóa 11 Cánh diều Bài 5)",
+          "L11:độ tan lớn và tính base yếu của NH3",
+          "L11:Lý thuyết Ammonia và một số hợp chất ammonium (Hóa 11 Chân trời sáng tạo Bài 4)",
+          "L11:Tính chất vật lí (độ tan lớn) của ammonia.",
+          "L11:Thí nghiệm tính tan và đổi màu của dung dịch khí"
+        ]
+      },
+      {
+        "id": "Q19",
+        "category": "danh_phap_viet_iupac",
+        "grade": 11,
+        "query": "Cách pha loãng axit sunfuric đặc an toàn và tính háo nước của axit sunfuric đặc",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_706",
+          "q_705",
+          "q_916",
+          "q_889",
+          "q_933"
+        ],
+        "top1_bai": "Quy tắc pha loãng sulfuric acid an toàn",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Quy tắc pha loãng sulfuric acid an toàn",
+          "L11:Quy tắc an toàn khi sử dụng và pha loãng sulfuric acid đặc.",
+          "L11:Lọ đựng hóa chất sulfuric acid trong phòng thí nghiệm",
+          "L11:Đĩa chứa bột sulfur màu vàng tinh khiết",
+          "L11:Thao tác pha loãng acid đặc đúng và sai cách"
+        ]
+      },
+      {
+        "id": "Q20",
+        "category": "danh_phap_viet_iupac",
+        "grade": 11,
+        "query": "Phản ứng thế halogen của ankan và quy tắc cộng Markovnikov vào anken",
+        "first_rank": null,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "rr": 0.0,
+        "retrieved_ids": [
+          "sgk_824",
+          "sgk_886",
+          "sgk_879",
+          "sgk_825",
+          "sgk_884"
+        ],
+        "top1_bai": "Lý thuyết Dẫn xuất halogen (Hóa 11 Cánh diều Bài 15)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết Dẫn xuất halogen (Hóa 11 Cánh diều Bài 15)",
+          "L11:Lý thuyết Dẫn xuất halogen (Hóa 11 Chân trời sáng tạo Bài 15)",
+          "L11:Lý thuyết Arene (Hydrocarbon thơm) (Hóa 11 Chân trời sáng tạo Bài 14)",
+          "L11:Lý thuyết Dẫn xuất halogen (Hóa 11 Cánh diều Bài 15)",
+          "L11:Lý thuyết Dẫn xuất halogen (Hóa 11 Chân trời sáng tạo Bài 15)"
+        ]
+      },
+      {
+        "id": "Q21",
+        "category": "danh_phap_viet_iupac",
+        "grade": 11,
+        "query": "Anđehit và xeton thuộc hợp chất cacbonyl có đặc điểm nhóm chức gì?",
+        "first_rank": 5,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "rr": 0.2,
+        "retrieved_ids": [
+          "q_681",
+          "q_945",
+          "q_762",
+          "sgk_791",
+          "sgk_839"
+        ],
+        "top1_bai": "Hợp chất hữu cơ chứa nitrogen (Amino acid)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Hợp chất hữu cơ chứa nitrogen (Amino acid)",
+          "L11:Giấm táo và quả táo tươi",
+          "L11:Mô hình cấu trúc không gian phân tử gồm các quả cầu carbon (đen), hydrogen (xám), oxygen (đỏ) có chứa nhóm chức aldehyde ở đầu mạch.",
+          "L11:Lý thuyết Hợp chất hữu cơ và hoá học hữu cơ (Hóa 11 Cánh diều Bài 8)",
+          "L11:Lý thuyết Hợp chất carbonyl (Hóa 11 Cánh diều Bài 18)"
+        ]
+      },
+      {
+        "id": "Q22",
+        "category": "danh_phap_viet_iupac",
+        "grade": 12,
+        "query": "Phản ứng thủy phân este trong môi trường kiềm (phản ứng xà phòng hóa) tạo ra sản phẩm gì?",
+        "first_rank": null,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "rr": 0.0,
+        "retrieved_ids": [
+          "sgk_999",
+          "sgk_920",
+          "sgk_1030",
+          "sgk_1120",
+          "sgk_919"
+        ],
+        "top1_bai": "Lý thuyết Nguyên tố nhóm IA (Hóa 12 Cánh diều Bài 17)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Nguyên tố nhóm IA (Hóa 12 Cánh diều Bài 17)",
+          "L12:Lý thuyết Xà phòng và chất giặt rửa tổng hợp (Hóa 12 Cánh diều Bài 2)",
+          "L12:Lý thuyết Xà phòng và chất giặt rửa (Hóa 12 Chân trời sáng tạo Bài 2)",
+          "L12:Lý thuyết Nguyên tố nhóm IIA (Hóa 12 Chân trời sáng tạo Bài 18)",
+          "L12:Lý thuyết Xà phòng và chất giặt rửa tổng hợp (Hóa 12 Cánh diều Bài 2)"
+        ]
+      },
+      {
+        "id": "Q23",
+        "category": "danh_phap_viet_iupac",
+        "grade": 12,
+        "query": "Glucozơ và saccarozơ có công thức phân tử và tính chất hóa học đặc trưng nào?",
+        "first_rank": 3,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.333333,
+        "retrieved_ids": [
+          "q_983",
+          "sgk_1035",
+          "sgk_1033",
+          "sgk_926",
+          "sgk_1034"
+        ],
+        "top1_bai": "Carbohydrate",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Carbohydrate",
+          "L12:Lý thuyết Glucose và fructose (Hóa 12 Chân trời sáng tạo Bài 3)",
+          "L12:Lý thuyết Glucose và fructose (Hóa 12 Chân trời sáng tạo Bài 3)",
+          "L12:Lý thuyết Giới thiệu về carbohydrate (Hóa 12 Cánh diều Bài 3)",
+          "L12:Lý thuyết Glucose và fructose (Hóa 12 Chân trời sáng tạo Bài 3)"
+        ]
+      },
+      {
+        "id": "Q24",
+        "category": "danh_phap_viet_iupac",
+        "grade": 12,
+        "query": "Vì sao các amino axit có tính chất lưỡng tính và tồn tại ở dạng ion lưỡng cực?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_1053",
+          "sgk_1054",
+          "q_1017",
+          "sgk_942",
+          "q_1018"
+        ],
+        "top1_bai": "Lý thuyết Amino acid và peptide (Hóa 12 Chân trời sáng tạo Bài 7)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Amino acid và peptide (Hóa 12 Chân trời sáng tạo Bài 7)",
+          "L12:Lý thuyết Amino acid và peptide (Hóa 12 Chân trời sáng tạo Bài 7)",
+          "L12:Hợp chất chứa Nitrogen",
+          "L12:Lý thuyết Amino acid (Hóa 12 Cánh diều Bài 6)",
+          "L12:Hợp chất chứa Nitrogen"
+        ]
+      },
+      {
+        "id": "Q25",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 7,
+        "query": "Liên kết ion trong phân tử NaCl hoặc MgO được hình thành bằng cách nào?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_176",
+          "sgk_138",
+          "q_169",
+          "q_175",
+          "q_168"
+        ],
+        "top1_bai": "Giới thiệu về liên kết hóa học",
+        "top1_lop": 7,
+        "top_bais": [
+          "L7:Giới thiệu về liên kết hóa học",
+          "L7:Lý thuyết Giới thiệu về liên kết hóa học (KHTN 7 Cánh diều Bài 5)",
+          "L7:Giới thiệu về liên kết hóa học",
+          "L7:Giới thiệu về liên kết hóa học",
+          "L7:Giới thiệu về liên kết hóa học"
+        ]
+      },
+      {
+        "id": "Q26",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 8,
+        "query": "Dung dịch có pH < 7, pH = 7 và pH > 7 tương ứng với môi trường gì?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_295",
+          "q_279",
+          "q_282",
+          "q_276",
+          "sgk_296"
+        ],
+        "top1_bai": "Lý thuyết Thang pH (KHTN 8 Cánh diều Bài 10)",
+        "top1_lop": 8,
+        "top_bais": [
+          "L8:Lý thuyết Thang pH (KHTN 8 Cánh diều Bài 10)",
+          "L8:Thang pH",
+          "L8:Thang pH",
+          "L8:Thang pH",
+          "L8:Lý thuyết Thang pH (KHTN 8 Cánh diều Bài 10)"
+        ]
+      },
+      {
+        "id": "Q27",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 9,
+        "query": "Dãy hoạt động hóa học của kim loại K, Na, Mg, Al, Zn, Fe, Cu, Ag có ý nghĩa gì?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_323",
+          "q_325",
+          "q_320",
+          "sgk_513",
+          "sgk_519"
+        ],
+        "top1_bai": "Kim Loại",
+        "top1_lop": 9,
+        "top_bais": [
+          "L9:Kim Loại",
+          "L9:Kim Loại",
+          "L9:Kim Loại",
+          "L9:Lý thuyết Tính chất chung của kim loại (KHTN 9 Cánh diều Bài 15)",
+          "L9:Lý thuyết Tách kim loại. Sử dụng hợp kim (KHTN 9 Cánh diều Bài 17)"
+        ]
+      },
+      {
+        "id": "Q28",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 9,
+        "query": "Khí ethylene CH2=CH2 làm mất màu dung dịch nước bromine Br2 theo phản ứng nào?",
+        "first_rank": 2,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.5,
+        "retrieved_ids": [
+          "q_392",
+          "sgk_534",
+          "q_393",
+          "q_412",
+          "q_351"
+        ],
+        "top1_bai": "Chất Hữu Cơ, Hydrocarbon và Nguồn Nhiên Liệu",
+        "top1_lop": 9,
+        "top_bais": [
+          "L9:Chất Hữu Cơ, Hydrocarbon và Nguồn Nhiên Liệu",
+          "L9:Lý thuyết Alkene (KHTN 9 Cánh diều Bài 21)",
+          "L9:Chất Hữu Cơ, Hydrocarbon và Nguồn Nhiên Liệu",
+          "L9:Ethylic Alcohol và Acetic Acid",
+          "L9:Kim Loại"
+        ]
+      },
+      {
+        "id": "Q29",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 10,
+        "query": "So sánh tính axit và tính khử trong dãy HF, HCl, HBr, HI của nhóm halogen",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_751",
+          "sgk_750",
+          "q_665",
+          "sgk_747",
+          "q_656"
+        ],
+        "top1_bai": "Lý thuyết Hydrogen halide và hydrohalic acid (Hóa 10 Cánh diều Bài 18)",
+        "top1_lop": 10,
+        "top_bais": [
+          "L10:Lý thuyết Hydrogen halide và hydrohalic acid (Hóa 10 Cánh diều Bài 18)",
+          "L10:Lý thuyết Hydrogen halide và hydrohalic acid (Hóa 10 Cánh diều Bài 18)",
+          "L10:Nhóm Halogen",
+          "L10:Lý thuyết Nguyên tố và đơn chất halogen (Hóa 10 Cánh diều Bài 17)",
+          "L10:Nhóm Halogen"
+        ]
+      },
+      {
+        "id": "Q30",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 10,
+        "query": "Nước Javel (NaClO) và clorua vôi được điều chế từ khí Cl2 như thế nào?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_663",
+          "q_673",
+          "q_658",
+          "q_657",
+          "sgk_748"
+        ],
+        "top1_bai": "Nhóm Halogen",
+        "top1_lop": 10,
+        "top_bais": [
+          "L10:Nhóm Halogen",
+          "L10:Nhóm Halogen",
+          "L10:Nhóm Halogen",
+          "L10:Nhóm Halogen",
+          "L10:Lý thuyết Nguyên tố và đơn chất halogen (Hóa 10 Cánh diều Bài 17)"
+        ]
+      },
+      {
+        "id": "Q31",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 11,
+        "query": "Vì sao phân tử N2 có liên kết ba bền vững nên trơ về mặt hóa học ở nhiệt độ thường?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_769",
+          "sgk_803",
+          "sgk_833",
+          "q_674",
+          "q_689"
+        ],
+        "top1_bai": "Lý thuyết Đơn chất nitrogen (Hóa 11 Cánh diều Bài 4)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết Đơn chất nitrogen (Hóa 11 Cánh diều Bài 4)",
+          "L11:Lý thuyết Cấu tạo hoá học của hợp chất hữu cơ (Hóa 11 Cánh diều Bài 11)",
+          "L11:Lý thuyết Phenol (Hóa 11 Cánh diều Bài 17)",
+          "L11:Cân bằng hóa học",
+          "L11:Tính chất vật lí và phương pháp tách chất."
+        ]
+      },
+      {
+        "id": "Q32",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 11,
+        "query": "Khí SO2 vừa thể hiện tính khử vừa thể hiện tính oxi hóa trong những phản ứng nào?",
+        "first_rank": 2,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.5,
+        "retrieved_ids": [
+          "q_733",
+          "sgk_782",
+          "q_813",
+          "q_674",
+          "sgk_829"
+        ],
+        "top1_bai": "phần bông tẩm dung dịch $\\text{NaOH}$ đặc.",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:phần bông tẩm dung dịch $\\text{NaOH}$ đặc.",
+          "L11:Lý thuyết Sulfur và sulfur dioxide (Hóa 11 Cánh diều Bài 6)",
+          "L11:Thí nghiệm phản ứng tạo khói trắng giữa hai lọ hóa chất",
+          "L11:Cân bằng hóa học",
+          "L11:Lý thuyết Alcohol (Hóa 11 Cánh diều Bài 16)"
+        ]
+      },
+      {
+        "id": "Q33",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 11,
+        "query": "Phenol C6H5OH phản ứng với NaOH và tạo kết tủa trắng với nước Br2 ra sao?",
+        "first_rank": 2,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.5,
+        "retrieved_ids": [
+          "sgk_897",
+          "sgk_834",
+          "q_727",
+          "sgk_839",
+          "sgk_874"
+        ],
+        "top1_bai": "Lý thuyết Phenol (Hóa 11 Chân trời sáng tạo Bài 17)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết Phenol (Hóa 11 Chân trời sáng tạo Bài 17)",
+          "L11:Lý thuyết Phenol (Hóa 11 Cánh diều Bài 17)",
+          "L11:Phản ứng nhận biết alkene bằng nước bromine.",
+          "L11:Lý thuyết Hợp chất carbonyl (Hóa 11 Cánh diều Bài 18)",
+          "L11:Lý thuyết Hydrocarbon không no (Hóa 11 Chân trời sáng tạo Bài 13)"
+        ]
+      },
+      {
+        "id": "Q34",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 12,
+        "query": "Aniline C6H5NH2 tác dụng với nước bromine tạo kết tủa màu gì?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_939",
+          "sgk_1048",
+          "sgk_1049",
+          "q_1215",
+          "sgk_940"
+        ],
+        "top1_bai": "Lý thuyết Amine (Hóa 12 Cánh diều Bài 5)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Amine (Hóa 12 Cánh diều Bài 5)",
+          "L12:Lý thuyết Amine (Hóa 12 Chân trời sáng tạo Bài 6)",
+          "L12:Lý thuyết Amine (Hóa 12 Chân trời sáng tạo Bài 6)",
+          "L12:Nhận biết ion nhóm IIA",
+          "L12:Lý thuyết Amine (Hóa 12 Cánh diều Bài 5)"
+        ]
+      },
+      {
+        "id": "Q35",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 12,
+        "query": "Ứng dụng và phản ứng nhiệt phân của baking soda NaHCO3 và soda Na2CO3",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_1173",
+          "q_1175",
+          "sgk_1000",
+          "q_1172",
+          "q_1084"
+        ],
+        "top1_bai": "Nguyên tố nhóm IA và nhóm IIA",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Nguyên tố nhóm IA và nhóm IIA",
+          "L12:Nguyên tố nhóm IA và nhóm IIA",
+          "L12:Lý thuyết Nguyên tố nhóm IA (Hóa 12 Cánh diều Bài 17)",
+          "L12:Nguyên tố nhóm IA và nhóm IIA",
+          "L12:Pin điện và Điện phân"
+        ]
+      },
+      {
+        "id": "Q36",
+        "category": "cong_thuc_phuong_trinh",
+        "grade": 12,
+        "query": "Sự hình thành phức chất [Cu(NH3)4]2+ hoặc [Cu(H2O)6]2+ của ion kim loại chuyển tiếp",
+        "first_rank": 2,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.5,
+        "retrieved_ids": [
+          "sgk_1023",
+          "sgk_1021",
+          "sgk_1129",
+          "sgk_1130",
+          "sgk_1024"
+        ],
+        "top1_bai": "Lý thuyết Sơ lược về sự hình thành phức chất của ion kim loại chuyển tiếp trong dung dịch (Hóa 12 Cánh diều Bài 22)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Sơ lược về sự hình thành phức chất của ion kim loại chuyển tiếp trong dung dịch (Hóa 12 Cánh diều Bài 22)",
+          "L12:Lý thuyết Sơ lược về sự hình thành phức chất của ion kim loại chuyển tiếp trong dung dịch (Hóa 12 Cánh diều Bài 22)",
+          "L12:Lý thuyết Sơ lược về phức chất và sự hình thành phức chất của ion kim loại chuyển tiếp trong dung dịch (Hóa 12 Chân trời sáng tạo Bài 20)",
+          "L12:Lý thuyết Sơ lược về phức chất và sự hình thành phức chất của ion kim loại chuyển tiếp trong dung dịch (Hóa 12 Chân trời sáng tạo Bài 20)",
+          "L12:Lý thuyết Sơ lược về sự hình thành phức chất của ion kim loại chuyển tiếp trong dung dịch (Hóa 12 Cánh diều Bài 22)"
+        ]
+      },
+      {
+        "id": "Q37",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 6,
+        "query": "Khi nào dùng phương pháp lọc, cô cạn và chiết để tách các chất ra khỏi hỗn hợp?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_43",
+          "sgk_44",
+          "sgk_42",
+          "q_102",
+          "sgk_41"
+        ],
+        "top1_bai": "Lý thuyết Tách chất ra khỏi hỗn hợp (KHTN 6 Cánh diều Bài 11)",
+        "top1_lop": 6,
+        "top_bais": [
+          "L6:Lý thuyết Tách chất ra khỏi hỗn hợp (KHTN 6 Cánh diều Bài 11)",
+          "L6:Lý thuyết Tách chất ra khỏi hỗn hợp (KHTN 6 Cánh diều Bài 11)",
+          "L6:Lý thuyết Tách chất ra khỏi hỗn hợp (KHTN 6 Cánh diều Bài 11)",
+          "L6:Một số vật liệu, nhiên liệu và nguyên liệu thông dụng",
+          "L6:Lý thuyết Tách chất ra khỏi hỗn hợp (KHTN 6 Cánh diều Bài 11)"
+        ]
+      },
+      {
+        "id": "Q38",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 6,
+        "query": "Các quy định an toàn khi làm thí nghiệm với hóa chất trong phòng thực hành KHTN",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_7",
+          "sgk_6",
+          "sgk_5",
+          "sgk_4",
+          "sgk_29"
+        ],
+        "top1_bai": "Lý thuyết Một số dụng cụ đo và quy định an toàn trong phòng thực hành (KHTN 6 Cánh diều Bài 2)",
+        "top1_lop": 6,
+        "top_bais": [
+          "L6:Lý thuyết Một số dụng cụ đo và quy định an toàn trong phòng thực hành (KHTN 6 Cánh diều Bài 2)",
+          "L6:Lý thuyết Một số dụng cụ đo và quy định an toàn trong phòng thực hành (KHTN 6 Cánh diều Bài 2)",
+          "L6:Lý thuyết Một số dụng cụ đo và quy định an toàn trong phòng thực hành (KHTN 6 Cánh diều Bài 2)",
+          "L6:Lý thuyết Một số dụng cụ đo và quy định an toàn trong phòng thực hành (KHTN 6 Cánh diều Bài 2)",
+          "L6:Lý thuyết Một số vật liệu, nhiên liệu và nguyên liệu (KHTN 6 Cánh diều Bài 8)"
+        ]
+      },
+      {
+        "id": "Q39",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 8,
+        "query": "Những yếu tố nào ảnh hưởng đến tốc độ phản ứng hóa học như nhiệt độ, nồng độ, diện tích bề mặt và chất xúc tác?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_284",
+          "sgk_285",
+          "q_253",
+          "q_252",
+          "q_254"
+        ],
+        "top1_bai": "Lý thuyết Tốc độ phản ứng và chất xúc tác (KHTN 8 Cánh diều Bài 7)",
+        "top1_lop": 8,
+        "top_bais": [
+          "L8:Lý thuyết Tốc độ phản ứng và chất xúc tác (KHTN 8 Cánh diều Bài 7)",
+          "L8:Lý thuyết Tốc độ phản ứng và chất xúc tác (KHTN 8 Cánh diều Bài 7)",
+          "L8:Tốc độ phản ứng và chất xúc tác",
+          "L8:Tốc độ phản ứng và chất xúc tác",
+          "L8:Tốc độ phản ứng và chất xúc tác"
+        ]
+      },
+      {
+        "id": "Q40",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 10,
+        "query": "Cách nhận biết các ion halide Cl-, Br-, I- bằng dung dịch bạc nitrat AgNO3",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_754",
+          "q_671",
+          "sgk_752",
+          "q_669",
+          "q_670"
+        ],
+        "top1_bai": "Lý thuyết Hydrogen halide và hydrohalic acid (Hóa 10 Cánh diều Bài 18)",
+        "top1_lop": 10,
+        "top_bais": [
+          "L10:Lý thuyết Hydrogen halide và hydrohalic acid (Hóa 10 Cánh diều Bài 18)",
+          "L10:Nhóm Halogen",
+          "L10:Lý thuyết Hydrogen halide và hydrohalic acid (Hóa 10 Cánh diều Bài 18)",
+          "L10:Nhóm Halogen",
+          "L10:Nhóm Halogen"
+        ]
+      },
+      {
+        "id": "Q41",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 11,
+        "query": "Nhận biết ion sulfate SO4 2- bằng thuốc thử BaCl2 hoặc Ba(NO3)2 có hiện tượng gì?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_918",
+          "q_937",
+          "sgk_786",
+          "q_917",
+          "q_919"
+        ],
+        "top1_bai": "Thí nghiệm nhận biết ion sulfate trong ống nghiệm",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Thí nghiệm nhận biết ion sulfate trong ống nghiệm",
+          "L11:Phản ứng tạo kết tủa trắng của dung dịch muối barium",
+          "L11:Lý thuyết Sulfuric acid và muối sulfate (Hóa 11 Cánh diều Bài 7)",
+          "L11:Thí nghiệm nhận biết ion sulfate trong ống nghiệm",
+          "L11:Thí nghiệm nhận biết ion sulfate trong ống nghiệm"
+        ]
+      },
+      {
+        "id": "Q42",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 11,
+        "query": "Nguyên tắc của phương pháp chưng cất dựa trên sự khác nhau về nhiệt độ sôi để tách chất lỏng hữu cơ",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_795",
+          "sgk_862",
+          "q_716",
+          "q_967",
+          "q_689"
+        ],
+        "top1_bai": "Lý thuyết Phương pháp tách biệt và tinh chế hợp chất hữu cơ (Hóa 11 Cánh diều Bài 9)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết Phương pháp tách biệt và tinh chế hợp chất hữu cơ (Hóa 11 Cánh diều Bài 9)",
+          "L11:Lý thuyết Phương pháp tách và tinh chế hợp chất hữu cơ (Hóa 11 Chân trời sáng tạo Bài 9)",
+          "L11:Phương pháp chiết lỏng – lỏng; Dụng cụ phễu chiết quả lê",
+          "L11:Sơ đồ thiết bị chưng cất dung dịch trong phòng thí nghiệm",
+          "L11:Tính chất vật lí và phương pháp tách chất."
+        ]
+      },
+      {
+        "id": "Q43",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 11,
+        "query": "Phân biệt glycerol (alcohol đa chức) và ethanol bằng Cu(OH)2 ở nhiệt độ thường",
+        "first_rank": 3,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.333333,
+        "retrieved_ids": [
+          "sgk_828",
+          "sgk_891",
+          "sgk_829",
+          "sgk_843",
+          "sgk_890"
+        ],
+        "top1_bai": "Lý thuyết Alcohol (Hóa 11 Cánh diều Bài 16)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết Alcohol (Hóa 11 Cánh diều Bài 16)",
+          "L11:Lý thuyết Alcohol (Hóa 11 Chân trời sáng tạo Bài 16)",
+          "L11:Lý thuyết Alcohol (Hóa 11 Cánh diều Bài 16)",
+          "L11:Lý thuyết Carboxylic acid (Hóa 11 Cánh diều Bài 19)",
+          "L11:Lý thuyết Alcohol (Hóa 11 Chân trời sáng tạo Bài 16)"
+        ]
+      },
+      {
+        "id": "Q44",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 11,
+        "query": "Phản ứng tráng bạc của aldehyde với thuốc thử Tollens và phản ứng tạo kết tủa đỏ gạch với Cu(OH)2/OH-",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_839",
+          "sgk_903",
+          "q_763",
+          "q_765",
+          "sgk_815"
+        ],
+        "top1_bai": "Lý thuyết Hợp chất carbonyl (Hóa 11 Cánh diều Bài 18)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết Hợp chất carbonyl (Hóa 11 Cánh diều Bài 18)",
+          "L11:Lý thuyết Hợp chất carbonyl (Hóa 11 Chân trời sáng tạo Bài 18)",
+          "L11:Hai ống nghiệm phản ứng màu",
+          "L11:Hai ống nghiệm phản ứng màu",
+          "L11:Lý thuyết Hydrocarbon không no (Hóa 11 Cánh diều Bài 13)"
+        ]
+      },
+      {
+        "id": "Q45",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 12,
+        "query": "Hiện tượng khi nhỏ dung dịch iodine I2 vào hồ tinh bột và khi đun nóng rồi để nguội",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_1000",
+          "q_1169",
+          "q_1193",
+          "sgk_1047",
+          "sgk_919"
+        ],
+        "top1_bai": "Carbohydrate",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Carbohydrate",
+          "L12:Nguyên tố nhóm IA và nhóm IIA",
+          "L12:Nước cứng và Làm mềm nước cứng",
+          "L12:Lý thuyết Amine (Hóa 12 Chân trời sáng tạo Bài 6)",
+          "L12:Lý thuyết Xà phòng và chất giặt rửa tổng hợp (Hóa 12 Cánh diều Bài 2)"
+        ]
+      },
+      {
+        "id": "Q46",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 12,
+        "query": "Phản ứng màu biuret dùng để nhận biết peptide và protein có từ mấy liên kết peptide trở lên?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_946",
+          "sgk_1057",
+          "sgk_945",
+          "sgk_944",
+          "q_1026"
+        ],
+        "top1_bai": "Lý thuyết Peptide, protein và enzyme (Hóa 12 Cánh diều Bài 7)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Peptide, protein và enzyme (Hóa 12 Cánh diều Bài 7)",
+          "L12:Lý thuyết Amino acid và peptide (Hóa 12 Chân trời sáng tạo Bài 7)",
+          "L12:Lý thuyết Peptide, protein và enzyme (Hóa 12 Cánh diều Bài 7)",
+          "L12:Lý thuyết Peptide, protein và enzyme (Hóa 12 Cánh diều Bài 7)",
+          "L12:Hợp chất chứa Nitrogen"
+        ]
+      },
+      {
+        "id": "Q47",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 12,
+        "query": "Màu ngọn lửa đặc trưng khi đốt muối của các kim loại kiềm Li+, Na+, K+ là màu gì?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_1171",
+          "q_1180",
+          "sgk_1108",
+          "q_1234",
+          "sgk_1001"
+        ],
+        "top1_bai": "Nguyên tố nhóm IA và nhóm IIA",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Nguyên tố nhóm IA và nhóm IIA",
+          "L12:Nguyên tố nhóm IA và nhóm IIA",
+          "L12:Lý thuyết Nguyên tố nhóm IA (Hóa 12 Chân trời sáng tạo Bài 17)",
+          "L12:Kim loại chuyển tiếp dãy thứ nhất",
+          "L12:Lý thuyết Nguyên tố nhóm IA (Hóa 12 Cánh diều Bài 17)"
+        ]
+      },
+      {
+        "id": "Q48",
+        "category": "thi_nghiem_hien_tuong",
+        "grade": 11,
+        "query": "Cách tiến hành chuẩn độ acid - base và xác định điểm tương đương bằng chất chỉ thị",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_766",
+          "sgk_765",
+          "sgk_850",
+          "q_786",
+          "sgk_764"
+        ],
+        "top1_bai": "Lý thuyết pH của dung dịch. Chuẩn độ acid – base (Hóa 11 Cánh diều Bài 3)",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Lý thuyết pH của dung dịch. Chuẩn độ acid – base (Hóa 11 Cánh diều Bài 3)",
+          "L11:Lý thuyết pH của dung dịch. Chuẩn độ acid – base (Hóa 11 Cánh diều Bài 3)",
+          "L11:Lý thuyết Cân bằng trong dung dịch nước (Hóa 11 Chân trời sáng tạo Bài 2)",
+          "L11:Giấy chỉ thị pH vạn năng và bảng màu",
+          "L11:Lý thuyết pH của dung dịch. Chuẩn độ acid – base (Hóa 11 Cánh diều Bài 3)"
+        ]
+      },
+      {
+        "id": "Q49",
+        "category": "ung_dung_thuc_tien",
+        "grade": 8,
+        "query": "Phân đạm, phân lân, phân kali và phân NPK cung cấp những nguyên tố dinh dưỡng nào cho cây trồng?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_310",
+          "q_297",
+          "sgk_311",
+          "q_296",
+          "q_294"
+        ],
+        "top1_bai": "Lý thuyết Phân bón hóa học (KHTN 8 Cánh diều Bài 13)",
+        "top1_lop": 8,
+        "top_bais": [
+          "L8:Lý thuyết Phân bón hóa học (KHTN 8 Cánh diều Bài 13)",
+          "L8:Phân bón hóa học",
+          "L8:Lý thuyết Phân bón hóa học (KHTN 8 Cánh diều Bài 13)",
+          "L8:Phân bón hóa học",
+          "L8:Phân bón hóa học"
+        ]
+      },
+      {
+        "id": "Q50",
+        "category": "ung_dung_thuc_tien",
+        "grade": 9,
+        "query": "Hiệu ứng nhà kính, chu trình carbon và nguyên nhân gây ra sự ấm lên toàn cầu",
+        "first_rank": 2,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.5,
+        "retrieved_ids": [
+          "q_501",
+          "sgk_587",
+          "sgk_588",
+          "sgk_586",
+          "sgk_589"
+        ],
+        "top1_bai": "Khai Thcs Tài Nguyên Từ Vỏ Trái Đất",
+        "top1_lop": 9,
+        "top_bais": [
+          "L9:Khai Thcs Tài Nguyên Từ Vỏ Trái Đất",
+          "L9:Lý thuyết Nguồn carbon. Chu trình carbon. Sự ấm lên toàn cầu (KHTN 9 Cánh diều Bài 32)",
+          "L9:Lý thuyết Nguồn carbon. Chu trình carbon. Sự ấm lên toàn cầu (KHTN 9 Cánh diều Bài 32)",
+          "L9:Lý thuyết Nguồn carbon. Chu trình carbon. Sự ấm lên toàn cầu (KHTN 9 Cánh diều Bài 32)",
+          "L9:Lý thuyết Nguồn carbon. Chu trình carbon. Sự ấm lên toàn cầu (KHTN 9 Cánh diều Bài 32)"
+        ]
+      },
+      {
+        "id": "Q51",
+        "category": "ung_dung_thuc_tien",
+        "grade": 11,
+        "query": "Hiện tượng phú dưỡng ở ao hồ do dư thừa chất dinh dưỡng nitrogen và phosphorus gây hậu quả gì?",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_696",
+          "q_697",
+          "q_867",
+          "sgk_778",
+          "q_863"
+        ],
+        "top1_bai": "Hiện tượng phú dưỡng do dư thừa đạm (",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Hiện tượng phú dưỡng do dư thừa đạm (",
+          "L11:Hiện tượng phú dưỡng do dư thừa đạm",
+          "L11:Kênh nước bị ô nhiễm thực vật phủ kín",
+          "L11:Lý thuyết Một số hợp chất quan trọng của nitrogen (Hóa 11 Cánh diều Bài 5)",
+          "L11:Ao hồ bị ô nhiễm phú dưỡng (tảo phủ kín mặt nước)"
+        ]
+      },
+      {
+        "id": "Q52",
+        "category": "ung_dung_thuc_tien",
+        "grade": 11,
+        "query": "Nguyên nhân hình thành mưa acid từ khí thải SO2 và NOx và tác hại đối với công trình, cây cối",
+        "first_rank": null,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "rr": 0.0,
+        "retrieved_ids": [
+          "q_837",
+          "q_838",
+          "q_839",
+          "q_836",
+          "q_867"
+        ],
+        "top1_bai": "Quá trình hình thành mưa acid trong tự nhiên",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Quá trình hình thành mưa acid trong tự nhiên",
+          "L11:Quá trình hình thành mưa acid trong tự nhiên",
+          "L11:Rừng cây bị tàn phá do mưa acid",
+          "L11:Quá trình hình thành mưa acid trong tự nhiên",
+          "L11:Kênh nước bị ô nhiễm thực vật phủ kín"
+        ]
+      },
+      {
+        "id": "Q53",
+        "category": "ung_dung_thuc_tien",
+        "grade": 11,
+        "query": "Chỉ số octane của xăng là gì và các nguồn nhiên liệu hóa thạch dầu mỏ, khí thiên nhiên",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_906",
+          "q_964",
+          "q_755",
+          "q_907",
+          "sgk_809"
+        ],
+        "top1_bai": "Nhà máy điện sử dụng nhiên liệu hóa thạch",
+        "top1_lop": 11,
+        "top_bais": [
+          "L11:Nhà máy điện sử dụng nhiên liệu hóa thạch",
+          "L11:Cột chưng cất phân đoạn hóa dầu quy mô công nghiệp",
+          "L11:Ứng ụng ethanol",
+          "L11:Nhà máy điện sử dụng nhiên liệu hóa thạch",
+          "L11:Lý thuyết Alkane (Hóa 11 Cánh diều Bài 12)"
+        ]
+      },
+      {
+        "id": "Q54",
+        "category": "ung_dung_thuc_tien",
+        "grade": 12,
+        "query": "Vì sao không nên dùng xà phòng để giặt rửa trong nước cứng chứa nhiều ion Ca2+ và Mg2+?",
+        "first_rank": 3,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.333333,
+        "retrieved_ids": [
+          "q_1192",
+          "sgk_1120",
+          "sgk_1031",
+          "q_1187",
+          "q_1199"
+        ],
+        "top1_bai": "Nước cứng và Làm mềm nước cứng",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Nước cứng và Làm mềm nước cứng",
+          "L12:Lý thuyết Nguyên tố nhóm IIA (Hóa 12 Chân trời sáng tạo Bài 18)",
+          "L12:Lý thuyết Xà phòng và chất giặt rửa (Hóa 12 Chân trời sáng tạo Bài 2)",
+          "L12:Nước cứng và Làm mềm nước cứng",
+          "L12:Nước cứng và Làm mềm nước cứng"
+        ]
+      },
+      {
+        "id": "Q55",
+        "category": "ung_dung_thuc_tien",
+        "grade": 12,
+        "query": "Phân biệt chất béo bão hòa, chất béo không bão hòa và axit béo omega-3, omega-6",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "sgk_916",
+          "sgk_1027",
+          "q_978",
+          "sgk_915",
+          "q_977"
+        ],
+        "top1_bai": "Lý thuyết Ester; Lipid (Hóa 12 Cánh diều Bài 1)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Ester; Lipid (Hóa 12 Cánh diều Bài 1)",
+          "L12:Lý thuyết Ester – Lipid (Hóa 12 Chân trời sáng tạo Bài 1)",
+          "L12:Ester - Lipid",
+          "L12:Lý thuyết Ester; Lipid (Hóa 12 Cánh diều Bài 1)",
+          "L12:Ester - Lipid"
+        ]
+      },
+      {
+        "id": "Q56",
+        "category": "ung_dung_thuc_tien",
+        "grade": 12,
+        "query": "Cao su thiên nhiên, lưu hóa cao su với sulfur và các loại tơ tổng hợp nylon-6,6, nitron",
+        "first_rank": 2,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.5,
+        "retrieved_ids": [
+          "sgk_958",
+          "sgk_1075",
+          "q_1056",
+          "q_1054",
+          "q_1039"
+        ],
+        "top1_bai": "Lý thuyết Vật liệu polymer (Hóa 12 Cánh diều Bài 9)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Vật liệu polymer (Hóa 12 Cánh diều Bài 9)",
+          "L12:Lý thuyết Tơ – Cao su – Keo dán tổng hợp (Hóa 12 Chân trời sáng tạo Bài 11)",
+          "L12:Vật liệu polymer",
+          "L12:Vật liệu polymer",
+          "L12:Polymer"
+        ]
+      },
+      {
+        "id": "Q57",
+        "category": "ung_dung_thuc_tien",
+        "grade": 12,
+        "query": "Nguyên tắc hoạt động của pin điện hóa Galvani Zn-Cu và vai trò của anode, cathode, cầu muối",
+        "first_rank": null,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "rr": 0.0,
+        "retrieved_ids": [
+          "q_1074",
+          "q_1072",
+          "sgk_968",
+          "q_1142",
+          "q_1076"
+        ],
+        "top1_bai": "Pin điện và Điện phân",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Pin điện và Điện phân",
+          "L12:Pin điện và Điện phân",
+          "L12:Lý thuyết Nguồn điện hoá học (Hóa 12 Cánh diều Bài 11)",
+          "L12:Hợp kim - Sự ăn mòn kim loại",
+          "L12:Pin điện và Điện phân"
+        ]
+      },
+      {
+        "id": "Q58",
+        "category": "ung_dung_thuc_tien",
+        "grade": 12,
+        "query": "Ứng dụng của phương pháp điện phân nóng chảy Al2O3 để sản xuất nhôm và tinh luyện đồng",
+        "first_rank": 1,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 1.0,
+        "retrieved_ids": [
+          "q_1096",
+          "sgk_1086",
+          "sgk_973",
+          "q_1097",
+          "sgk_988"
+        ],
+        "top1_bai": "Pin điện và Điện phân",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Pin điện và Điện phân",
+          "L12:Lý thuyết Điện phân (Hóa 12 Chân trời sáng tạo Bài 13)",
+          "L12:Lý thuyết Điện phân (Hóa 12 Cánh diều Bài 12)",
+          "L12:Pin điện và Điện phân",
+          "L12:Lý thuyết Tách kim loại và tái chế kim loại (Hóa 12 Cánh diều Bài 15)"
+        ]
+      },
+      {
+        "id": "Q59",
+        "category": "ung_dung_thuc_tien",
+        "grade": 12,
+        "query": "Điều kiện xảy ra ăn mòn điện hóa và phương pháp bảo vệ điện hóa gắn tấm kẽm lên vỏ tàu biển bằng thép",
+        "first_rank": 3,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.333333,
+        "retrieved_ids": [
+          "sgk_995",
+          "q_1154",
+          "q_1149",
+          "q_1155",
+          "q_1153"
+        ],
+        "top1_bai": "Lý thuyết Hợp kim – Sự ăn mòn kim loại (Hóa 12 Cánh diều Bài 16)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Hợp kim – Sự ăn mòn kim loại (Hóa 12 Cánh diều Bài 16)",
+          "L12:Hợp kim - Sự ăn mòn kim loại",
+          "L12:Hợp kim - Sự ăn mòn kim loại",
+          "L12:Hợp kim - Sự ăn mòn kim loại",
+          "L12:Hợp kim - Sự ăn mòn kim loại"
+        ]
+      },
+      {
+        "id": "Q60",
+        "category": "ung_dung_thuc_tien",
+        "grade": 12,
+        "query": "Phân biệt nước cứng tạm thời, nước cứng vĩnh cửu và các phương pháp làm mềm nước cứng",
+        "first_rank": 3,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "rr": 0.333333,
+        "retrieved_ids": [
+          "sgk_1011",
+          "q_1190",
+          "q_1200",
+          "sgk_1012",
+          "q_1197"
+        ],
+        "top1_bai": "Lý thuyết Nước cứng và làm mềm nước cứng (Hóa 12 Cánh diều Bài 19)",
+        "top1_lop": 12,
+        "top_bais": [
+          "L12:Lý thuyết Nước cứng và làm mềm nước cứng (Hóa 12 Cánh diều Bài 19)",
+          "L12:Nước cứng và Làm mềm nước cứng",
+          "L12:Nước cứng và Làm mềm nước cứng",
+          "L12:Lý thuyết Nước cứng và làm mềm nước cứng (Hóa 12 Cánh diều Bài 19)",
+          "L12:Nước cứng và Làm mềm nước cứng"
+        ]
+      }
+    ]
+  }
+}

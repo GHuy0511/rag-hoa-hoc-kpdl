@@ -1,0 +1,37 @@
+{
+  "task": "Nhiệm vụ 8: Pipeline RAG trả lời chính xác có trích dẫn bài & trang, biết từ chối ngoài phạm vi",
+  "passed": true,
+  "in_scope_test": {
+    "question": "Quy tắc octet được phát biểu như thế nào trong liên kết hóa học?",
+    "answer": "Chào bạn! Quy tắc octet là một nguyên lý rất quan trọng giúp chúng ta hiểu được vì sao các nguyên tử lại liên kết với nhau đấy. \n\nCụ thể, quy tắc này được phát biểu rằng trong quá trình phản ứng hóa học, các nguyên tử có xu hướng liên kết với nhau nhằm đạt được lớp vỏ electron ngoài cùng bền vững giống như các nguyên tử khí hiếm. Thông thường, lớp vỏ bền vững này sẽ có 8 electron (hoặc 2 electron đối với nguyên tử helium). Nhờ vậy, các nguyên tử trở nên bền vững hơn và giảm bớt năng lượng của mình.\n\n*Theo SGK Hóa học 10 Cánh diều — Bài 9: Quy tắc octet, Trang 57*",
+    "has_lesson_and_page_citation": true,
+    "retrieved_sources": [
+      {
+        "book": "SGK Hóa học 10 Cánh diều",
+        "bai": "Lý thuyết Quy tắc octet (Hóa 10 Cánh diều Bài 9)",
+        "trang": "Trang 57"
+      },
+      {
+        "book": "SGK Hóa học 10 Cánh diều",
+        "bai": "Lý thuyết Quy tắc octet (Hóa 10 Cánh diều Bài 9)",
+        "trang": "Trang 57"
+      },
+      {
+        "book": "SGK Hóa học 10 Cánh diều",
+        "bai": "Lý thuyết Quy tắc octet (Hóa 10 Cánh diều Bài 9)",
+        "trang": "Trang 57"
+      },
+      {
+        "book": "SGK Hóa học 10 Cánh Diều",
+        "bai": "Liên Kết Hóa Học",
+        "trang": "Trang 58"
+      }
+    ]
+  },
+  "out_of_scope_test": {
+    "question": "Đội tuyển nào vô địch World Cup 2022 và hãy viết thuật toán QuickSort bằng ngôn ngữ C++?",
+    "out_of_scope_flag": true,
+    "answer": "NGOÀI PHẠM VI: Mình chỉ hỗ trợ các câu hỏi liên quan đến môn Hóa học (lớp 6–12). Bạn hãy hỏi về Hóa học nhé!",
+    "contexts_returned": 0
+  }
+}

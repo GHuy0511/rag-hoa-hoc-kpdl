@@ -1,0 +1,19 @@
+{
+  "task": "Nhiệm vụ 5: Công cụ Học sinh (theo dõi kết quả, ôn câu sai) & Giáo viên (tạo, sửa, xuất đề Word/PDF)",
+  "passed": true,
+  "student_features_verified": [
+    "WRONG_QUESTIONS_V1 localStorage bank",
+    "startWrongReview()",
+    "quizScoreBox",
+    "reviewSuggestBox"
+  ],
+  "teacher_exam_code": "HOA10-5245",
+  "edited_title": "Đề kiểm tra Hóa 10 - Cấu tạo nguyên tử (Đã chỉnh sửa)",
+  "question_count_before_edit": 5,
+  "question_count_after_edit": 4,
+  "exported_word_file": "evaluation\\evidence\\sample_exam_HOA10-5245.doc",
+  "exported_word_size_bytes": 3269,
+  "exported_pdf_file": "evaluation\\evidence\\sample_exam_HOA10-5245.pdf",
+  "exported_pdf_size_bytes": 428999,
+  "exported_pdf_page_count": 2
+}

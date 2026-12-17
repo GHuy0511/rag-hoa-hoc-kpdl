@@ -1,0 +1,15 @@
+{
+  "task": "Nhiệm vụ 3: Thiết kế UI/UX nhất quán, công thức, ảnh, loading, lỗi, responsive",
+  "passed": true,
+  "checks": {
+    "http_root_200": true,
+    "viewport_mobile_meta": true,
+    "responsive_breakpoints": true,
+    "formula_renderer_present": true,
+    "image_zoom_modal_present": true,
+    "loading_states_present": true,
+    "error_toast_present": true,
+    "local_image_static_200": true
+  },
+  "verified_image_bytes": 42650
+}

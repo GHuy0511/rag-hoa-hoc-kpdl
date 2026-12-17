@@ -1,0 +1,78 @@
+{
+  "task": "Nhiệm vụ 2: Vector Database tiếng Việt và bộ lọc theo lớp, chương, bài",
+  "passed": true,
+  "vector_db": "ChromaDB PersistentClient",
+  "chroma_path": "web\\index\\chroma_db",
+  "collection_name": "hoa_hoc_6_12",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "indexed_vectors": 2402,
+  "filter_by_lop_10": [
+    {
+      "id": "q_522",
+      "lop": 10,
+      "bai": "Cấu Tạo Nguyên Tử",
+      "trang": "Trang 14",
+      "score": 0.9278
+    },
+    {
+      "id": "sgk_679",
+      "lop": 10,
+      "bai": "Lý thuyết Nguyên tố hóa học (Hóa 10 Cánh diều Bài 3)",
+      "trang": "Trang 32",
+      "score": 0.749
+    },
+    {
+      "id": "sgk_676",
+      "lop": 10,
+      "bai": "Lý thuyết Các thành phần của nguyên tử (Hóa 10 Cánh diều Bài 2)",
+      "trang": "Trang 11",
+      "score": 0.7098
+    }
+  ],
+  "filter_by_lop_and_chuong": [
+    {
+      "id": "q_514",
+      "lop": 10,
+      "chuong": "Cấu Tạo Nguyên Tử",
+      "bai": "Cấu Tạo Nguyên Tử",
+      "score": 0.8056
+    },
+    {
+      "id": "q_513",
+      "lop": 10,
+      "chuong": "Cấu Tạo Nguyên Tử",
+      "bai": "Cấu Tạo Nguyên Tử",
+      "score": 0.5366
+    },
+    {
+      "id": "q_511",
+      "lop": 10,
+      "chuong": "Cấu Tạo Nguyên Tử",
+      "bai": "Cấu Tạo Nguyên Tử",
+      "score": 0.3564
+    }
+  ],
+  "filter_by_lop_chuong_bai": [
+    {
+      "id": "sgk_914",
+      "lop": 12,
+      "chuong": "Lý thuyết Ester; Lipid (Hóa 12 Cánh diều Bài 1)",
+      "bai": "Lý thuyết Ester; Lipid (Hóa 12 Cánh diều Bài 1)",
+      "score": 0.7678
+    },
+    {
+      "id": "sgk_913",
+      "lop": 12,
+      "chuong": "Lý thuyết Ester; Lipid (Hóa 12 Cánh diều Bài 1)",
+      "bai": "Lý thuyết Ester; Lipid (Hóa 12 Cánh diều Bài 1)",
+      "score": 0.6445
+    },
+    {
+      "id": "sgk_916",
+      "lop": 12,
+      "chuong": "Lý thuyết Ester; Lipid (Hóa 12 Cánh diều Bài 1)",
+      "bai": "Lý thuyết Ester; Lipid (Hóa 12 Cánh diều Bài 1)",
+      "score": 0.5719
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+﻿filter_mode,grade,target_filter,query,returned_count,all_matched,top1_chunk_id,top1_score,latency_ms
+Lọc Lớp,6,Toàn bộ Lớp 6,Tính chất của oxygen và không khí,3,True,sgk_23,1.0239,141.34
+Lọc Lớp + Bài,6,"Lý thuyết Hỗn hợp, chất tinh khiết, dung dịch (KHTN 6 Cánh diều Bài 10)",Chất tan và dung môi,3,True,sgk_38,0.6275,54.43
+Lọc Lớp,7,Toàn bộ Lớp 7,Hạt nhân nguyên tử gồm những hạt nào,3,True,sgk_120,0.971,94.9
+Lọc Lớp + Bài,7,"Lý thuyết Hóa trị, công thức hóa học (KHTN 7 Cánh diều Bài 6)",Quy tắc hóa trị,3,True,sgk_142,0.8067,64.65
+Lọc Lớp,8,Toàn bộ Lớp 8,Định luật bảo toàn khối lượng,3,True,sgk_266,0.992,116.39
+Lọc Lớp + Chương,8,Phân bón hóa học,"Phân đạm, phân lân, phân kali",3,True,q_296,0.4597,72.86
+Lọc Lớp,9,Toàn bộ Lớp 9,Tính chất hóa học của ethylic alcohol,3,True,sgk_542,0.9968,155.78
+Lọc Lớp + Bài,9,Lý thuyết Acetic acid (KHTN 9 Cánh diều Bài 24),Phản ứng ester hóa,3,True,sgk_548,0.7755,78.12
+Lọc Lớp,10,Toàn bộ Lớp 10,Quy tắc octet và liên kết ion,3,True,sgk_709,0.9808,78.8
+Lọc Lớp + Chương,10,Cấu Tạo Nguyên Tử,Hạt proton neutron electron,3,True,q_513,0.7683,69.3
+Lọc Lớp,11,Toàn bộ Lớp 11,Cân bằng hóa học Le Chatelier,3,True,sgk_850,0.4628,122.09
+Lọc Lớp + Bài,11,Lý thuyết Alkane (Hóa 11 Cánh diều Bài 12),Phản ứng thế halogen của alkane,3,True,sgk_808,0.9388,44.83
+Lọc Lớp,12,Toàn bộ Lớp 12,Ăn mòn điện hóa kim loại,3,True,sgk_993,0.9114,128.29
+Lọc Lớp + Chương + Bài,12,Lý thuyết Ester; Lipid (Hóa 12 Cánh diều Bài 1),Thủy phân ester trong môi trường kiềm,3,True,sgk_914,0.7182,63.87

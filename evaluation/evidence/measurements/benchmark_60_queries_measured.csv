@@ -1,0 +1,61 @@
+﻿query_id,grade,category,query,baseline_rank_global,optimized_rank_global,optimized_rank_grade_filtered,baseline_hit@5_global,optimized_hit@5_global,optimized_hit@5_grade_filtered,baseline_rr_global,optimized_rr_global,latency_global_ms,latency_grade_filtered_ms,top1_chunk_id,top1_book,top1_page
+Q01,6,ly_thuyet_khai_niem,Sự nóng chảy và sự đông đặc của chất khác nhau như thế nào?,1.0,1.0,1,1,1,1,1.0,1.0,91.26,64.16,q_47,SGK Khoa học tự nhiên 6 Cánh diều,Trang 35
+Q02,6,ly_thuyet_khai_niem,"Thế nào là dung môi, chất tan và dung dịch đồng nhất?",,,1,0,0,1,0.0,0.0,104.5,66.17,sgk_280,SGK Khoa học tự nhiên 8 Cánh diều,Trang 39
+Q03,7,ly_thuyet_khai_niem,Hạt nhân nguyên tử được cấu tạo bởi những loại hạt nào và mang điện tích gì?,4.0,3.0,2,1,1,1,0.25,0.3333,95.6,70.54,q_522,SGK Hóa học 10 Cánh Diều,Trang 14
+Q04,7,ly_thuyet_khai_niem,Quy tắc hóa trị dùng để lập công thức hóa học của hợp chất hai nguyên tố được phát biểu ra sao?,,3.0,2,0,1,1,0.0,0.3333,101.22,66.85,sgk_143,SGK Khoa học tự nhiên 7 Cánh diều,Trang 39
+Q05,8,ly_thuyet_khai_niem,Phát biểu nội dung định luật bảo toàn khối lượng trong phản ứng hóa học,1.0,1.0,1,1,1,1,1.0,1.0,92.41,79.66,sgk_265,SGK Khoa học tự nhiên 8 Cánh diều,Trang 12
+Q06,8,ly_thuyet_khai_niem,Công thức tính nồng độ phần trăm và nồng độ mol của dung dịch là gì?,1.0,1.0,1,1,1,1,1.0,1.0,95.26,85.2,sgk_281,SGK Khoa học tự nhiên 8 Cánh diều,Trang 39
+Q07,10,ly_thuyet_khai_niem,"Tại sao các nguyên tử lại có xu hướng nhường, nhận hoặc góp chung electron theo quy tắc octet?",1.0,1.0,1,1,1,1,1.0,1.0,120.59,116.96,sgk_708,SGK Hóa học 10 Cánh diều,Trang 57
+Q08,10,ly_thuyet_khai_niem,"Orbital nguyên tử AO là gì và hình dạng của orbital s, p khác nhau thế nào?",3.0,1.0,1,1,1,1,0.333333,1.0,455.43,209.29,sgk_684,SGK Hóa học 10 Cánh diều,Trang 24
+Q09,10,ly_thuyet_khai_niem,Phản ứng tỏa nhiệt và phản ứng thu nhiệt có dấu của biến thiên enthalpy chuẩn như thế nào?,1.0,1.0,1,1,1,1,1.0,1.0,194.02,180.31,sgk_735,SGK Hóa học 10 Cánh diều,Trang 96
+Q10,11,ly_thuyet_khai_niem,"Nguyên lí chuyển dịch cân bằng Le Chatelier khi thay đổi nhiệt độ, nồng độ, áp suất",1.0,1.0,1,1,1,1,1.0,1.0,110.49,72.78,sgk_758,SGK Hóa học 11 Cánh diều,Trang 5
+Q11,11,ly_thuyet_khai_niem,Theo thuyết Bronsted - Lowry thì chất như thế nào được gọi là acid và base?,1.0,1.0,1,1,1,1,1.0,1.0,80.12,76.05,sgk_761,SGK Hóa học 11 Cánh diều,Trang 12
+Q12,12,ly_thuyet_khai_niem,Phân biệt phản ứng trùng hợp và phản ứng trùng ngưng khi điều chế polymer,1.0,1.0,1,1,1,1,1.0,1.0,91.98,85.57,sgk_952,SGK Hóa học 12 Cánh diều,Trang 55
+Q13,6,danh_phap_viet_iupac,Khí oxi chiếm khoảng bao nhiêu phần trăm thể tích không khí và có tính chất gì?,1.0,1.0,1,1,1,1,1.0,1.0,161.91,260.55,q_56,SGK Khoa học tự nhiên 6 Cánh diều,Trang 39
+Q14,8,danh_phap_viet_iupac,Dung dịch bazơ kiềm làm đổi màu giấy quỳ tím và dung dịch phenolphthalein sang màu gì?,3.0,1.0,1,1,1,1,0.333333,1.0,127.29,73.19,sgk_293,SGK Khoa học tự nhiên 8 Cánh diều,Trang 51
+Q15,8,danh_phap_viet_iupac,"Phân loại các oxit axit, oxit bazơ, oxit lưỡng tính và oxit trung tính",1.0,1.0,1,1,1,1,1.0,1.0,87.6,71.47,sgk_299,SGK Khoa học tự nhiên 8 Cánh diều,Trang 59
+Q16,9,danh_phap_viet_iupac,"Rượu etylic có công thức cấu tạo, độ cồn và phản ứng cháy như thế nào?",,3.0,3,0,1,1,0.0,0.3333,570.8,233.5,sgk_541,SGK Khoa học tự nhiên 9 Cánh diều,Trang 114
+Q17,9,danh_phap_viet_iupac,Tính chất hóa học của axit axetic và phản ứng este hóa với rượu etylic,,1.0,1,0,1,1,0.0,1.0,234.28,257.53,q_412,SGK Khoa Học 9 KHTT Cánh Diếu,Trang 121
+Q18,11,danh_phap_viet_iupac,Cấu tạo phân tử khí amoniac và tính bazơ yếu của amoniac trong nước,1.0,1.0,1,1,1,1,1.0,1.0,262.52,97.87,sgk_772,SGK Hóa học 11 Cánh diều,Trang 34
+Q19,11,danh_phap_viet_iupac,Cách pha loãng axit sunfuric đặc an toàn và tính háo nước của axit sunfuric đặc,1.0,1.0,1,1,1,1,1.0,1.0,96.78,127.63,q_706,SGK Hóa Học lớp 11 Cánh Diều,Trang 45
+Q20,11,danh_phap_viet_iupac,Phản ứng thế halogen của ankan và quy tắc cộng Markovnikov vào anken,,2.0,2,0,1,1,0.0,0.5,176.71,393.55,sgk_813,SGK Hóa học 11 Cánh diều,Trang 93
+Q21,11,danh_phap_viet_iupac,Anđehit và xeton thuộc hợp chất cacbonyl có đặc điểm nhóm chức gì?,,1.0,1,0,1,1,0.0,1.0,144.56,179.7,sgk_837,SGK Hóa học 11 Cánh diều,Trang 130
+Q22,12,danh_phap_viet_iupac,Phản ứng thủy phân este trong môi trường kiềm (phản ứng xà phòng hóa) tạo ra sản phẩm gì?,,,2,0,0,1,0.0,0.0,272.5,89.86,sgk_1030,SGK Hóa học 12 Chân trời sáng tạo,Trang 11
+Q23,12,danh_phap_viet_iupac,Glucozơ và saccarozơ có công thức phân tử và tính chất hóa học đặc trưng nào?,1.0,1.0,1,1,1,1,1.0,1.0,104.64,318.11,sgk_558,SGK Khoa học tự nhiên 9 Cánh diều,Trang 123
+Q24,12,danh_phap_viet_iupac,Vì sao các amino axit có tính chất lưỡng tính và tồn tại ở dạng ion lưỡng cực?,1.0,1.0,1,1,1,1,1.0,1.0,373.87,400.77,sgk_1053,SGK Hóa học 12 Chân trời sáng tạo,Trang 40
+Q25,7,cong_thuc_phuong_trinh,Liên kết ion trong phân tử NaCl hoặc MgO được hình thành bằng cách nào?,1.0,1.0,1,1,1,1,1.0,1.0,301.1,505.86,q_176,SGK Khoa học tự nhiên 7 Cánh diều,Trang 36
+Q26,8,cong_thuc_phuong_trinh,"Dung dịch có pH < 7, pH = 7 và pH > 7 tương ứng với môi trường gì?",1.0,1.0,1,1,1,1,1.0,1.0,367.54,476.83,sgk_295,SGK Khoa học tự nhiên 8 Cánh diều,Trang 54
+Q27,9,cong_thuc_phuong_trinh,"Dãy hoạt động hóa học của kim loại K, Na, Mg, Al, Zn, Fe, Cu, Ag có ý nghĩa gì?",1.0,,2,1,0,1,1.0,0.0,371.83,678.86,q_325,SGK Khoa Học 9 KHTT Cánh Diếu,Trang 87
+Q28,9,cong_thuc_phuong_trinh,Khí ethylene CH2=CH2 làm mất màu dung dịch nước bromine Br2 theo phản ứng nào?,,1.0,1,0,1,1,0.0,1.0,618.75,280.58,sgk_534,SGK Khoa học tự nhiên 9 Cánh diều,Trang 100
+Q29,10,cong_thuc_phuong_trinh,"So sánh tính axit và tính khử trong dãy HF, HCl, HBr, HI của nhóm halogen",1.0,1.0,1,1,1,1,1.0,1.0,456.77,382.62,sgk_751,SGK Hóa học 10 Cánh diều,Trang 115
+Q30,10,cong_thuc_phuong_trinh,Nước Javel (NaClO) và clorua vôi được điều chế từ khí Cl2 như thế nào?,1.0,1.0,1,1,1,1,1.0,1.0,162.44,391.41,q_663,SGK Hóa học 10 Cánh Diều,Trang 106
+Q31,11,cong_thuc_phuong_trinh,Vì sao phân tử N2 có liên kết ba bền vững nên trơ về mặt hóa học ở nhiệt độ thường?,1.0,1.0,1,1,1,1,1.0,1.0,450.6,321.64,sgk_769,SGK Hóa học 11 Cánh diều,Trang 27
+Q32,11,cong_thuc_phuong_trinh,Khí SO2 vừa thể hiện tính khử vừa thể hiện tính oxi hóa trong những phản ứng nào?,,1.0,1,0,1,1,0.0,1.0,342.31,86.96,sgk_782,SGK Hóa học 11 Cánh diều,Trang 42
+Q33,11,cong_thuc_phuong_trinh,Phenol C6H5OH phản ứng với NaOH và tạo kết tủa trắng với nước Br2 ra sao?,3.0,1.0,1,1,1,1,0.333333,1.0,307.34,258.21,sgk_834,SGK Hóa học 11 Cánh diều,Trang 31
+Q34,12,cong_thuc_phuong_trinh,Aniline C6H5NH2 tác dụng với nước bromine tạo kết tủa màu gì?,1.0,1.0,1,1,1,1,1.0,1.0,111.82,334.14,sgk_939,SGK Hóa học 12 Cánh diều,Trang 32
+Q35,12,cong_thuc_phuong_trinh,Ứng dụng và phản ứng nhiệt phân của baking soda NaHCO3 và soda Na2CO3,1.0,1.0,1,1,1,1,1.0,1.0,110.18,193.8,q_1173,SGK Hoá học 12 Chân trời sáng tạo,Trang 97
+Q36,12,cong_thuc_phuong_trinh,Sự hình thành phức chất [Cu(NH3)4]2+ hoặc [Cu(H2O)6]2+ của ion kim loại chuyển tiếp,2.0,1.0,1,1,1,1,0.5,1.0,234.75,92.26,sgk_1129,SGK Hóa học 12 Chân trời sáng tạo,Trang 120
+Q37,6,thi_nghiem_hien_tuong,"Khi nào dùng phương pháp lọc, cô cạn và chiết để tách các chất ra khỏi hỗn hợp?",1.0,1.0,1,1,1,1,1.0,1.0,99.05,351.62,sgk_43,SGK Khoa học tự nhiên 6 Cánh diều,Trang 66
+Q38,6,thi_nghiem_hien_tuong,Các quy định an toàn khi làm thí nghiệm với hóa chất trong phòng thực hành KHTN,1.0,1.0,1,1,1,1,1.0,1.0,227.11,292.88,sgk_7,SGK Khoa học tự nhiên 6 Cánh diều,Trang 11
+Q39,8,thi_nghiem_hien_tuong,"Những yếu tố nào ảnh hưởng đến tốc độ phản ứng hóa học như nhiệt độ, nồng độ, diện tích bề mặt và chất xúc tác?",1.0,1.0,1,1,1,1,1.0,1.0,275.03,206.76,sgk_284,SGK Khoa học tự nhiên 8 Cánh diều,Trang 41
+Q40,10,thi_nghiem_hien_tuong,"Cách nhận biết các ion halide Cl-, Br-, I- bằng dung dịch bạc nitrat AgNO3",1.0,1.0,1,1,1,1,1.0,1.0,330.38,85.59,sgk_754,SGK Hóa học 10 Cánh diều,Trang 115
+Q41,11,thi_nghiem_hien_tuong,Nhận biết ion sulfate SO4 2- bằng thuốc thử BaCl2 hoặc Ba(NO3)2 có hiện tượng gì?,2.0,2.0,1,1,1,1,0.5,0.5,101.17,82.87,q_1215,SGK Hoá học 12 Chân trời sáng tạo,Trang 110
+Q42,11,thi_nghiem_hien_tuong,Nguyên tắc của phương pháp chưng cất dựa trên sự khác nhau về nhiệt độ sôi để tách chất lỏng hữu cơ,1.0,1.0,1,1,1,1,1.0,1.0,258.37,383.65,sgk_795,SGK Hóa học 11 Cánh diều,Trang 58
+Q43,11,thi_nghiem_hien_tuong,Phân biệt glycerol (alcohol đa chức) và ethanol bằng Cu(OH)2 ở nhiệt độ thường,5.0,4.0,2,1,1,1,0.2,0.25,156.01,335.32,sgk_930,SGK Hóa học 12 Cánh diều,Trang 21
+Q44,11,thi_nghiem_hien_tuong,Phản ứng tráng bạc của aldehyde với thuốc thử Tollens và phản ứng tạo kết tủa đỏ gạch với Cu(OH)2/OH-,2.0,1.0,1,1,1,1,0.5,1.0,223.32,427.68,sgk_839,SGK Hóa học 11 Cánh diều,Trang 130
+Q45,12,thi_nghiem_hien_tuong,Hiện tượng khi nhỏ dung dịch iodine I2 vào hồ tinh bột và khi đun nóng rồi để nguội,1.0,1.0,1,1,1,1,1.0,1.0,605.73,252.51,sgk_562,SGK Khoa học tự nhiên 9 Cánh diều,Trang 128
+Q46,12,thi_nghiem_hien_tuong,Phản ứng màu biuret dùng để nhận biết peptide và protein có từ mấy liên kết peptide trở lên?,1.0,1.0,1,1,1,1,1.0,1.0,409.06,263.97,sgk_1057,SGK Hóa học 12 Chân trời sáng tạo,Trang 40
+Q47,12,thi_nghiem_hien_tuong,"Màu ngọn lửa đặc trưng khi đốt muối của các kim loại kiềm Li+, Na+, K+ là màu gì?",1.0,1.0,1,1,1,1,1.0,1.0,220.67,483.25,q_1171,SGK Hoá học 12 Chân trời sáng tạo,Trang 95
+Q48,11,thi_nghiem_hien_tuong,Cách tiến hành chuẩn độ acid - base và xác định điểm tương đương bằng chất chỉ thị,1.0,1.0,1,1,1,1,1.0,1.0,248.61,159.46,sgk_766,SGK Hóa học 11 Cánh diều,Trang 20
+Q49,8,ung_dung_thuc_tien,"Phân đạm, phân lân, phân kali và phân NPK cung cấp những nguyên tố dinh dưỡng nào cho cây trồng?",2.0,1.0,1,1,1,1,0.5,1.0,257.01,198.88,sgk_310,SGK Khoa học tự nhiên 8 Cánh diều,Trang 69
+Q50,9,ung_dung_thuc_tien,"Hiệu ứng nhà kính, chu trình carbon và nguyên nhân gây ra sự ấm lên toàn cầu",2.0,1.0,1,1,1,1,0.5,1.0,398.11,151.74,sgk_587,SGK Khoa học tự nhiên 9 Cánh diều,Trang 152
+Q51,11,ung_dung_thuc_tien,Hiện tượng phú dưỡng ở ao hồ do dư thừa chất dinh dưỡng nitrogen và phosphorus gây hậu quả gì?,1.0,1.0,1,1,1,1,1.0,1.0,340.63,93.82,q_696,SGK Hóa Học lớp 11 Cánh Diều,Trang 37
+Q52,11,ung_dung_thuc_tien,"Nguyên nhân hình thành mưa acid từ khí thải SO2 và NOx và tác hại đối với công trình, cây cối",,2.0,2,0,1,1,0.0,0.5,326.56,327.15,q_837,SGK Hóa Học lớp 11 Chân Trời Sáng Tạo,Trang 31
+Q53,11,ung_dung_thuc_tien,"Chỉ số octane của xăng là gì và các nguồn nhiên liệu hóa thạch dầu mỏ, khí thiên nhiên",2.0,1.0,1,1,1,1,0.5,1.0,334.66,272.43,sgk_537,SGK Khoa học tự nhiên 9 Cánh diều,Trang 97
+Q54,12,ung_dung_thuc_tien,Vì sao không nên dùng xà phòng để giặt rửa trong nước cứng chứa nhiều ion Ca2+ và Mg2+?,3.0,1.0,1,1,1,1,0.333333,1.0,386.92,236.51,sgk_1031,SGK Hóa học 12 Chân trời sáng tạo,Trang 11
+Q55,12,ung_dung_thuc_tien,"Phân biệt chất béo bão hòa, chất béo không bão hòa và axit béo omega-3, omega-6",1.0,1.0,1,1,1,1,1.0,1.0,243.13,237.59,sgk_1027,SGK Hóa học 12 Chân trời sáng tạo,Trang 5
+Q56,12,ung_dung_thuc_tien,"Cao su thiên nhiên, lưu hóa cao su với sulfur và các loại tơ tổng hợp nylon-6,6, nitron",,,2,0,0,1,0.0,0.0,307.5,196.46,sgk_574,SGK Khoa học tự nhiên 9 Cánh diều,Trang 124
+Q57,12,ung_dung_thuc_tien,"Nguyên tắc hoạt động của pin điện hóa Galvani Zn-Cu và vai trò của anode, cathode, cầu muối",,1.0,1,0,1,1,0.0,1.0,500.37,645.63,sgk_966,SGK Hóa học 12 Cánh diều,Trang 73
+Q58,12,ung_dung_thuc_tien,Ứng dụng của phương pháp điện phân nóng chảy Al2O3 để sản xuất nhôm và tinh luyện đồng,1.0,2.0,1,1,1,1,1.0,0.5,241.1,97.36,q_326,SGK Khoa Học 9 KHTT Cánh Diếu,Trang 87
+Q59,12,ung_dung_thuc_tien,Điều kiện xảy ra ăn mòn điện hóa và phương pháp bảo vệ điện hóa gắn tấm kẽm lên vỏ tàu biển bằng thép,3.0,5.0,5,1,1,1,0.333333,0.2,203.54,222.93,sgk_995,SGK Hóa học 12 Cánh diều,Trang 106
+Q60,12,ung_dung_thuc_tien,"Phân biệt nước cứng tạm thời, nước cứng vĩnh cửu và các phương pháp làm mềm nước cứng",3.0,2.0,2,1,1,1,0.333333,0.5,502.36,781.33,sgk_1011,SGK Hóa học 12 Cánh diều,Trang 127
