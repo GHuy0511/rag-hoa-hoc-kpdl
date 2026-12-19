@@ -340,7 +340,6 @@ STATIC_SHIM_JS = r"""
       let pool = await loadJsonOnce('questions', 'questions.json');
       const grade = u.searchParams.get('grade');
       const topic = u.searchParams.get('topic');
-      const difficulty = u.searchParams.get('difficulty');
       const qtype = u.searchParams.get('question_type');
       const search = u.searchParams.get('search');
       const limit = parseInt(u.searchParams.get('limit') || '10', 10);
@@ -350,7 +349,6 @@ STATIC_SHIM_JS = r"""
       if (grade) pool = pool.filter(q => Number(q.grade) === Number(grade));
       if (topic) pool = pool.filter(q => String(q.topic || '').toLowerCase() === topic.toLowerCase());
       if (qtype) pool = pool.filter(q => String(q.question_type || 'Trắc nghiệm 1 phương án đúng').toLowerCase() === qtype.toLowerCase());
-      if (difficulty) pool = pool.filter(q => String(q.difficulty || '') === difficulty);
       if (search) {
         const kw = search.toLowerCase();
         pool = pool.filter(q => `${q.question} ${q.topic} ${q.source_book}`.toLowerCase().includes(kw));
@@ -371,7 +369,6 @@ STATIC_SHIM_JS = r"""
       let pool = await loadJsonOnce('questions', 'questions.json');
       if (bodyObj.grade) pool = pool.filter(q => Number(q.grade) === Number(bodyObj.grade));
       if (bodyObj.topic) pool = pool.filter(q => String(q.topic || '').toLowerCase() === String(bodyObj.topic).toLowerCase());
-      if (bodyObj.difficulty) pool = pool.filter(q => String(q.difficulty || '') === String(bodyObj.difficulty));
       if (!pool.length) return jsonResp({ detail: 'Không có câu hỏi phù hợp bộ lọc để tạo đề' }, 400);
       const k = Math.min(Number(bodyObj.num_questions || 10), pool.length);
       const chosen = sampleBalancedTypes(pool, k);
@@ -464,12 +461,11 @@ STATIC_SHIM_JS = r"""
       if (!apiKey) return jsonResp({ detail: 'NEED_API_KEY: Chưa cấu hình GEMINI_API_KEY.' }, 400);
       const grade = Number(bodyObj.grade || 10);
       const topic = bodyObj.topic || '';
-      const difficulty = bodyObj.difficulty || 'Thông hiểu';
       const qtype = bodyObj.question_type || 'Kết hợp 3 dạng';
       const n = Math.max(1, Math.min(5, Number(bodyObj.num_questions || 3)));
       const contexts = await retrieveChunks(`Lớp ${grade} ${topic} ${qtype}`, grade, topic, 5);
       const ctxBlock = contexts.map(c => `[${c.book} | ${c.title} | ${c.trang || 'Trang 1'}]\n${c.text}`).join('\n\n---\n\n');
-      const prompt = `Tạo ${n} câu hỏi Hóa học Lớp ${grade}, bài '${topic || 'Tổng hợp'}', dạng '${qtype}', mức độ '${difficulty}' dựa vào NGỮ CẢNH SGK. Trả về DUY NHẤT mảng JSON hợp lệ gồm các trường: question_type, question, choices (mảng chuỗi nếu trắc nghiệm hoặc đúng/sai), correct_letter, short_answer, distractors (mảng 3 phương án nhiễu nếu trả lời ngắn), correct_answer, explanation, source_book, source_page.\n\n### NGỮ CẢNH SGK:\n${ctxBlock}`;
+      const prompt = `Tạo ${n} câu hỏi Hóa học Lớp ${grade}, bài '${topic || 'Tổng hợp'}', dạng '${qtype}' dựa vào NGỮ CẢNH SGK. Trả về DUY NHẤT mảng JSON hợp lệ gồm các trường: question_type, question, choices (mảng chuỗi nếu trắc nghiệm hoặc đúng/sai), correct_letter, short_answer, distractors (mảng 3 phương án nhiễu nếu trả lời ngắn), correct_answer, explanation, source_book, source_page.\n\n### NGỮ CẢNH SGK:\n${ctxBlock}`;
       try {
         const raw = await callGemini(prompt, apiKey, 0.2);
         const m = raw.match(/\[[\s\S]*\]/);
@@ -480,7 +476,7 @@ STATIC_SHIM_JS = r"""
           return {
             id: 900000 + Date.now() % 90000 + idx,
             grade, topic: topic || c0.title || 'Tổng hợp',
-            question_type: qt, difficulty,
+            question_type: qt,
             question: it.question || '',
             choices: Array.isArray(it.choices) ? it.choices.map(s => { const mm = String(s).match(/^([A-D])[.)]\s*(.+)/i); return mm ? { letter: mm[1].toUpperCase(), text: mm[2] } : { letter: '', text: String(s) }; }) : [],
             choices_raw: Array.isArray(it.choices) ? it.choices.join('\n') : '',

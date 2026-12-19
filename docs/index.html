@@ -330,7 +330,6 @@
       let pool = await loadJsonOnce('questions', 'questions.json');
       const grade = u.searchParams.get('grade');
       const topic = u.searchParams.get('topic');
-      const difficulty = u.searchParams.get('difficulty');
       const qtype = u.searchParams.get('question_type');
       const search = u.searchParams.get('search');
       const limit = parseInt(u.searchParams.get('limit') || '10', 10);
@@ -340,7 +339,6 @@
       if (grade) pool = pool.filter(q => Number(q.grade) === Number(grade));
       if (topic) pool = pool.filter(q => String(q.topic || '').toLowerCase() === topic.toLowerCase());
       if (qtype) pool = pool.filter(q => String(q.question_type || 'Trắc nghiệm 1 phương án đúng').toLowerCase() === qtype.toLowerCase());
-      if (difficulty) pool = pool.filter(q => String(q.difficulty || '') === difficulty);
       if (search) {
         const kw = search.toLowerCase();
         pool = pool.filter(q => `${q.question} ${q.topic} ${q.source_book}`.toLowerCase().includes(kw));
@@ -361,7 +359,6 @@
       let pool = await loadJsonOnce('questions', 'questions.json');
       if (bodyObj.grade) pool = pool.filter(q => Number(q.grade) === Number(bodyObj.grade));
       if (bodyObj.topic) pool = pool.filter(q => String(q.topic || '').toLowerCase() === String(bodyObj.topic).toLowerCase());
-      if (bodyObj.difficulty) pool = pool.filter(q => String(q.difficulty || '') === String(bodyObj.difficulty));
       if (!pool.length) return jsonResp({ detail: 'Không có câu hỏi phù hợp bộ lọc để tạo đề' }, 400);
       const k = Math.min(Number(bodyObj.num_questions || 10), pool.length);
       const chosen = sampleBalancedTypes(pool, k);
@@ -454,12 +451,11 @@
       if (!apiKey) return jsonResp({ detail: 'NEED_API_KEY: Chưa cấu hình GEMINI_API_KEY.' }, 400);
       const grade = Number(bodyObj.grade || 10);
       const topic = bodyObj.topic || '';
-      const difficulty = bodyObj.difficulty || 'Thông hiểu';
       const qtype = bodyObj.question_type || 'Kết hợp 3 dạng';
       const n = Math.max(1, Math.min(5, Number(bodyObj.num_questions || 3)));
       const contexts = await retrieveChunks(`Lớp ${grade} ${topic} ${qtype}`, grade, topic, 5);
       const ctxBlock = contexts.map(c => `[${c.book} | ${c.title} | ${c.trang || 'Trang 1'}]\n${c.text}`).join('\n\n---\n\n');
-      const prompt = `Tạo ${n} câu hỏi Hóa học Lớp ${grade}, bài '${topic || 'Tổng hợp'}', dạng '${qtype}', mức độ '${difficulty}' dựa vào NGỮ CẢNH SGK. Trả về DUY NHẤT mảng JSON hợp lệ gồm các trường: question_type, question, choices (mảng chuỗi nếu trắc nghiệm hoặc đúng/sai), correct_letter, short_answer, distractors (mảng 3 phương án nhiễu nếu trả lời ngắn), correct_answer, explanation, source_book, source_page.\n\n### NGỮ CẢNH SGK:\n${ctxBlock}`;
+      const prompt = `Tạo ${n} câu hỏi Hóa học Lớp ${grade}, bài '${topic || 'Tổng hợp'}', dạng '${qtype}' dựa vào NGỮ CẢNH SGK. Trả về DUY NHẤT mảng JSON hợp lệ gồm các trường: question_type, question, choices (mảng chuỗi nếu trắc nghiệm hoặc đúng/sai), correct_letter, short_answer, distractors (mảng 3 phương án nhiễu nếu trả lời ngắn), correct_answer, explanation, source_book, source_page.\n\n### NGỮ CẢNH SGK:\n${ctxBlock}`;
       try {
         const raw = await callGemini(prompt, apiKey, 0.2);
         const m = raw.match(/\[[\s\S]*\]/);
@@ -470,7 +466,7 @@
           return {
             id: 900000 + Date.now() % 90000 + idx,
             grade, topic: topic || c0.title || 'Tổng hợp',
-            question_type: qt, difficulty,
+            question_type: qt,
             question: it.question || '',
             choices: Array.isArray(it.choices) ? it.choices.map(s => { const mm = String(s).match(/^([A-D])[.)]\s*(.+)/i); return mm ? { letter: mm[1].toUpperCase(), text: mm[2] } : { letter: '', text: String(s) }; }) : [],
             choices_raw: Array.isArray(it.choices) ? it.choices.join('\n') : '',
@@ -550,12 +546,6 @@
               <option value="Trắc nghiệm 1 phương án đúng">Trắc nghiệm 4 lựa chọn</option>
               <option value="Trắc nghiệm đúng sai">Đúng / Sai (4 ý)</option>
               <option value="Trả lời ngắn">Kéo thả lý thuyết (Điền khuyết)</option>
-            </select>
-            <select id="quizDifficulty" class="px-2.5 py-1.5 rounded-md border border-slate-300 bg-white font-semibold text-slate-700">
-              <option value="">Mức độ: Tất cả</option>
-              <option value="Nhận biết">Nhận biết</option>
-              <option value="Thông hiểu">Thông hiểu</option>
-              <option value="Vận dụng">Vận dụng</option>
             </select>
             <select id="quizLimit" class="px-2.5 py-1.5 rounded-md border border-slate-300 bg-white font-semibold text-slate-700">
               <option value="5">5 câu</option>
@@ -710,7 +700,7 @@
     <!-- ======================== 3. TẠO & XUẤT ĐỀ (GIÁO VIÊN) ======================== -->
     <section id="panel-teacher" class="hidden lg:h-[calc(100vh-132px)] min-h-[540px] flex flex-col gap-3 lg:overflow-hidden">
       <div class="shrink-0 bg-white rounded-xl p-3 border border-blue-100 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-end">
-        <div class="lg:col-span-3">
+        <div class="lg:col-span-4">
           <label class="block text-xs font-semibold text-slate-600 mb-1">Tên đề kiểm tra</label>
           <input id="examTitle" type="text" value="Đề ôn tập Hóa học" class="w-full px-3 py-1.5 rounded-md border border-slate-300 text-sm" />
         </div>
@@ -718,19 +708,10 @@
           <label class="block text-xs font-semibold text-slate-600 mb-1">Lớp</label>
           <select id="teacherGrade" onchange="onTeacherGradeChange()" class="w-full px-3 py-1.5 rounded-md border border-slate-300 text-sm bg-white"></select>
         </div>
-        <div class="lg:col-span-2">
+        <div class="lg:col-span-3">
           <label class="block text-xs font-semibold text-slate-600 mb-1">Chủ đề</label>
           <select id="teacherTopic" class="w-full px-3 py-1.5 rounded-md border border-slate-300 text-sm bg-white">
             <option value="">Tất cả</option>
-          </select>
-        </div>
-        <div class="lg:col-span-2">
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Mức độ</label>
-          <select id="teacherDifficulty" class="w-full px-3 py-1.5 rounded-md border border-slate-300 text-sm bg-white">
-            <option value="">Tất cả</option>
-            <option value="Nhận biết">Nhận biết</option>
-            <option value="Thông hiểu">Thông hiểu</option>
-            <option value="Vận dụng">Vận dụng</option>
           </select>
         </div>
         <div class="lg:col-span-1">
@@ -1051,11 +1032,9 @@
         : `Lớp ${currentGrade} • Tổng hợp`;
 
       const lim = document.getElementById('quizLimit').value;
-      const diff = document.getElementById('quizDifficulty').value;
       const qtype = document.getElementById('quizTypeFilter')?.value || '';
       const params = new URLSearchParams({ grade: currentGrade, limit: lim, shuffle: 'true' });
       if (topic) params.set('topic', topic);
-      if (diff) params.set('difficulty', diff);
       if (qtype) params.set('question_type', qtype);
 
       const box = document.getElementById('quizContainer');
@@ -1094,7 +1073,6 @@
         return;
       }
       const btn = document.getElementById('aiGenBtn');
-      const diff = document.getElementById('quizDifficulty').value || 'Thông hiểu';
       const qType = document.getElementById('quizQuestionType')?.value || 'Kết hợp 3 dạng';
       btn.disabled = true;
       btn.textContent = 'Đang tạo RAG...';
@@ -1102,7 +1080,7 @@
         const res = await fetch('/api/rag/generate-questions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ grade: currentGrade, topic: activeTopic, difficulty: diff, question_type: qType, num_questions: 3, api_key: getSavedApiKey() || null }),
+          body: JSON.stringify({ grade: currentGrade, topic: activeTopic, question_type: qType, num_questions: 3, api_key: getSavedApiKey() || null }),
         });
         if (!res.ok) {
           const err = await res.json().catch(() => ({}));
@@ -1885,7 +1863,6 @@
         title: document.getElementById('examTitle').value.trim() || 'Đề ôn tập Hóa học',
         grade: document.getElementById('teacherGrade').value ? parseInt(document.getElementById('teacherGrade').value) : null,
         topic: document.getElementById('teacherTopic').value || null,
-        difficulty: document.getElementById('teacherDifficulty').value || null,
         num_questions: parseInt(document.getElementById('teacherCount').value) || 10,
       };
       const res = await fetch('/api/exams', {

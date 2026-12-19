@@ -18,9 +18,16 @@
     .grade-active { background: #1d4ed8 !important; color: #ffffff !important; border-color: #1d4ed8 !important; }
     .grade-idle { background: #ffffff; color: #334155; border-color: #cbd5e1; }
     .grade-idle:hover { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .drop-zone { display: inline-flex; align-items: center; justify-content: center; min-width: 112px; padding: 2px 12px; margin: 0 4px; border: 2px dashed #3b82f6; border-radius: 8px; background: #eff6ff; color: #1d4ed8; font-weight: 700; transition: all 0.15s ease; vertical-align: baseline; }
+    .drop-zone.drag-over { background: #dbeafe; border-color: #1d4ed8; transform: scale(1.04); }
+    .drop-zone.zone-correct { border-style: solid; border-color: #059669; background: #ecfdf5; color: #065f46; }
+    .drop-zone.zone-wrong { border-style: solid; border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+    .drag-chip { cursor: grab; user-select: none; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+    .drag-chip:hover:not(:disabled) { border-color: #2563eb; background: #eff6ff; transform: translateY(-1px); box-shadow: 0 2px 6px rgba(37, 99, 235, 0.15); }
+    .drag-chip:active { cursor: grabbing; }
   </style>
 </head>
-<body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col antialiased">
+<body class="min-h-screen flex flex-col antialiased">
   <!-- Toast / Error Banner -->
   <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden max-w-sm px-4 py-2.5 rounded-lg shadow-lg text-xs font-semibold border"></div>
 
@@ -46,9 +53,9 @@
     </div>
   </div>
 
-  <main class="flex-1 min-h-0 max-w-6xl w-full mx-auto px-4 py-3 flex flex-col lg:overflow-hidden">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-3 flex flex-col">
     <!-- ======================== 1. TRẮC NGHIỆM THEO CHỦ ĐỀ ======================== -->
-    <section id="panel-quiz" class="flex-1 min-h-0 flex flex-col gap-3 lg:overflow-hidden">
+    <section id="panel-quiz" class="flex flex-col gap-3">
       <div class="shrink-0 bg-white rounded-xl p-3 border border-blue-100 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
         <div id="gradePills" class="flex flex-wrap items-center gap-1.5"></div>
         <div class="flex flex-wrap items-center gap-2">
@@ -64,15 +71,15 @@
       </div>
 
       <!-- View A: Topic Grid + Filters + AI Generator -->
-      <div id="topicPickerView" class="flex-1 min-h-0 flex flex-col gap-2.5 lg:overflow-hidden">
+      <div id="topicPickerView" class="flex flex-col gap-2.5">
         <div class="shrink-0 bg-white rounded-lg p-3 border border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
           <h2 id="topicViewTitle" class="text-sm font-bold text-blue-950">Chọn chủ đề / bài học</h2>
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <select id="quizDifficulty" class="px-2.5 py-1.5 rounded-md border border-slate-300 bg-white font-semibold text-slate-700">
-              <option value="">Mức độ: Tất cả</option>
-              <option value="Nhận biết">Nhận biết</option>
-              <option value="Thông hiểu">Thông hiểu</option>
-              <option value="Vận dụng">Vận dụng</option>
+            <select id="quizTypeFilter" class="px-2.5 py-1.5 rounded-md border border-slate-300 bg-white font-semibold text-slate-700">
+              <option value="">Dạng: Tất cả (3 dạng)</option>
+              <option value="Trắc nghiệm 1 phương án đúng">Trắc nghiệm 4 lựa chọn</option>
+              <option value="Trắc nghiệm đúng sai">Đúng / Sai (4 ý)</option>
+              <option value="Trả lời ngắn">Kéo thả lý thuyết (Điền khuyết)</option>
             </select>
             <select id="quizLimit" class="px-2.5 py-1.5 rounded-md border border-slate-300 bg-white font-semibold text-slate-700">
               <option value="5">5 câu</option>
@@ -86,28 +93,49 @@
           </div>
         </div>
 
-        <div id="topicGrid" class="flex-1 min-h-0 lg:overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pr-1 pb-2 content-start"></div>
+        <div id="topicGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pb-4 content-start"></div>
       </div>
 
       <!-- View B: Active Quiz Questions -->
-      <div id="quizPlayView" class="hidden flex-1 min-h-0 flex flex-col gap-2.5 lg:overflow-hidden">
-        <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 bg-blue-50 border border-blue-200 rounded-lg px-3.5 py-2">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="backToTopics()" class="px-3 py-1 rounded-md bg-white hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-semibold">
+      <div id="quizPlayView" class="hidden flex flex-col gap-3">
+        <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 bg-white border border-blue-200 rounded-xl px-3.5 py-2 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <button onclick="backToTopics()" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 text-blue-800 border border-slate-200 hover:border-blue-200 text-xs font-semibold transition">
               ← Chọn chủ đề
             </button>
-            <span id="activeTopicTitle" class="text-xs sm:text-sm font-bold text-blue-950"></span>
+            <span id="activeTopicTitle" class="text-xs sm:text-sm font-bold text-blue-950 truncate max-w-[260px] sm:max-w-[340px]"></span>
+            <span id="wrongModeBadge" class="hidden px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">
+              Ôn câu sai
+            </span>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <select id="quizQuestionType" class="px-2.5 py-1 rounded-md border border-blue-200 bg-white text-xs font-semibold text-slate-700">
-              <option value="Trắc nghiệm lý thuyết">Dạng: Lý thuyết</option>
-              <option value="Trắc nghiệm hiện tượng thí nghiệm">Dạng: Hiện tượng &amp; Thí nghiệm</option>
-              <option value="Trắc nghiệm bài tập vận dụng">Dạng: Tính toán &amp; Vận dụng</option>
-            </select>
-            <button id="aiGenBtn" onclick="generateAiQuiz()" class="px-3 py-1 rounded-md bg-white hover:bg-blue-100 text-blue-800 border border-blue-300 text-xs font-semibold">
-              Tạo thêm câu hỏi bằng AI (RAG)
+            <div class="inline-flex items-center rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-xs" role="group" aria-label="Chế độ học">
+              <button type="button" id="modePracticeBtn" onclick="setStudyMode('practice')"
+                class="px-2.5 py-1 rounded-md font-semibold transition bg-blue-700 text-white shadow-sm">
+                Làm bài
+              </button>
+              <button type="button" id="modeReviewBtn" onclick="setStudyMode('review')"
+                class="px-2.5 py-1 rounded-md font-semibold transition text-slate-600 hover:text-blue-800">
+                Chế độ ôn tập
+              </button>
+            </div>
+            <button type="button" id="toolbarReviewWrongBtn" onclick="startWrongReview()"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-rose-50 text-slate-700 border border-slate-200 text-xs font-semibold transition inline-flex items-center gap-1.5">
+              <span>Ôn lại câu sai</span>
+              <span id="toolbarWrongCount" class="px-1.5 py-0.2 rounded bg-slate-200 text-slate-700 text-[11px] font-bold tabular-nums">0</span>
             </button>
-            <button onclick="reloadActiveTopic()" class="px-3 py-1 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold">
+            <div class="flex items-center gap-1.5 sm:pl-2 sm:border-l sm:border-slate-200">
+              <select id="quizQuestionType" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700">
+                <option value="Kết hợp 3 dạng" selected>Sinh: Kết hợp 3 dạng</option>
+                <option value="Trắc nghiệm 1 phương án đúng">Sinh: Trắc nghiệm 4 đáp án</option>
+                <option value="Trắc nghiệm đúng sai">Sinh: Đúng / Sai (4 ý)</option>
+                <option value="Trả lời ngắn">Sinh: Kéo thả lý thuyết</option>
+              </select>
+              <button id="aiGenBtn" onclick="generateAiQuiz()" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-blue-50 text-blue-800 border border-blue-200 text-xs font-semibold transition">
+                Tạo AI (RAG)
+              </button>
+            </div>
+            <button id="reloadQuizBtn" onclick="reloadActiveTopic()" class="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition">
               Đổi bộ câu mới
             </button>
           </div>
@@ -118,12 +146,12 @@
           <div id="reviewSuggestText"></div>
         </div>
 
-        <div id="quizContainer" class="flex-1 min-h-0 lg:overflow-y-auto space-y-3 pr-1 pb-2"></div>
+        <div id="quizContainer" class="space-y-4 pb-8"></div>
       </div>
     </section>
 
     <!-- ======================== 2. HỎI – ĐÁP HÓA HỌC (RAG) ======================== -->
-    <section id="panel-chat" class="hidden flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:overflow-hidden">
+    <section id="panel-chat" class="hidden lg:h-[calc(100vh-132px)] min-h-[540px] grid grid-cols-1 lg:grid-cols-12 gap-4 lg:overflow-hidden">
       <div class="lg:col-span-8 min-h-[480px] lg:min-h-0 bg-white rounded-xl border border-blue-100 shadow-sm flex flex-col overflow-hidden">
         <div class="shrink-0 px-4 py-2.5 bg-blue-50 border-b border-blue-100 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
@@ -137,6 +165,9 @@
             <select id="chatBai" class="max-w-[200px] sm:max-w-[240px] px-2.5 py-1 rounded-md border border-blue-200 text-xs bg-white text-slate-700">
               <option value="">Tất cả chương / bài</option>
             </select>
+            <button onclick="openApiKeyModal()" id="chatApiKeyBtn" class="px-2.5 py-1 rounded-md border text-xs font-semibold transition">
+              API Key
+            </button>
             <button onclick="startNewChat()" class="px-2.5 py-1 rounded-md text-xs font-medium text-blue-700 hover:bg-blue-100">
               Làm mới
             </button>
@@ -201,9 +232,9 @@
     </section>
 
     <!-- ======================== 3. TẠO & XUẤT ĐỀ (GIÁO VIÊN) ======================== -->
-    <section id="panel-teacher" class="hidden flex-1 min-h-0 flex flex-col gap-3 lg:overflow-hidden">
+    <section id="panel-teacher" class="hidden lg:h-[calc(100vh-132px)] min-h-[540px] flex flex-col gap-3 lg:overflow-hidden">
       <div class="shrink-0 bg-white rounded-xl p-3 border border-blue-100 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-end">
-        <div class="lg:col-span-3">
+        <div class="lg:col-span-4">
           <label class="block text-xs font-semibold text-slate-600 mb-1">Tên đề kiểm tra</label>
           <input id="examTitle" type="text" value="Đề ôn tập Hóa học" class="w-full px-3 py-1.5 rounded-md border border-slate-300 text-sm" />
         </div>
@@ -211,19 +242,10 @@
           <label class="block text-xs font-semibold text-slate-600 mb-1">Lớp</label>
           <select id="teacherGrade" onchange="onTeacherGradeChange()" class="w-full px-3 py-1.5 rounded-md border border-slate-300 text-sm bg-white"></select>
         </div>
-        <div class="lg:col-span-2">
+        <div class="lg:col-span-3">
           <label class="block text-xs font-semibold text-slate-600 mb-1">Chủ đề</label>
           <select id="teacherTopic" class="w-full px-3 py-1.5 rounded-md border border-slate-300 text-sm bg-white">
             <option value="">Tất cả</option>
-          </select>
-        </div>
-        <div class="lg:col-span-2">
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Mức độ</label>
-          <select id="teacherDifficulty" class="w-full px-3 py-1.5 rounded-md border border-slate-300 text-sm bg-white">
-            <option value="">Tất cả</option>
-            <option value="Nhận biết">Nhận biết</option>
-            <option value="Thông hiểu">Thông hiểu</option>
-            <option value="Vận dụng">Vận dụng</option>
           </select>
         </div>
         <div class="lg:col-span-1">
@@ -271,10 +293,55 @@
     </div>
   </div>
 
+  <!-- Gemini API Key Configuration Modal -->
+  <div id="apiKeyModal" onclick="closeApiKeyModal()" class="fixed inset-0 bg-black/60 hidden z-50 flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-xl w-full max-w-md p-5 shadow-2xl border border-blue-100 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="text-base font-bold text-blue-950">Cấu hình Gemini API Key</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Dùng cho tính năng Hỏi – Đáp AI (RAG) và Tạo câu hỏi bằng AI.</p>
+        </div>
+        <button onclick="closeApiKeyModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold leading-none px-1">×</button>
+      </div>
+      <div class="text-xs text-slate-600 bg-blue-50 border border-blue-100 rounded-lg p-3 leading-relaxed">
+        Phần <strong>Trắc nghiệm, Ôn tập, Ôn câu sai, Tạo/Xuất đề</strong> và <strong>Xem SGK PDF</strong> vẫn hoạt động bình thường không cần key.
+        Bạn có thể lấy Gemini API Key miễn phí tại
+        <a href="https://aistudio.google.com/apikey" target="_blank" class="text-blue-700 font-semibold underline">Google AI Studio</a>.
+      </div>
+      <div class="space-y-2">
+        <label class="block text-xs font-semibold text-slate-700">Nhập Gemini API Key</label>
+        <div class="flex gap-2">
+          <input id="apiKeyModalInput" type="password" placeholder="Dán GEMINI_API_KEY của bạn vào đây..."
+            onkeydown="if(event.key==='Enter') saveApiKeyFromModal()"
+            class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          <button type="button" onclick="toggleApiKeyVisibility()" id="toggleKeyVisBtn"
+            class="px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700">
+            Hiện
+          </button>
+        </div>
+        <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer pt-1">
+          <input id="saveEnvCheckbox" type="checkbox" checked class="rounded border-slate-300 text-blue-700" />
+          <span>Lưu vào file <code>.env</code> trên máy để dùng cho các lần mở web sau</span>
+        </label>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="closeApiKeyModal()" class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+          Để sau
+        </button>
+        <button type="button" onclick="saveApiKeyFromModal()" id="saveApiKeyBtn" class="px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold">
+          Lưu &amp; Tiếp tục
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     let META = {};
     let currentGrade = 6;
     let activeTopic = '';
+    let studyMode = 'practice';
+    let isWrongReviewMode = false;
+    let currentQuizItems = [];
     let score = { correct: 0, wrong: 0, total: 0 };
     let wrongTopicsSession = {};
     let wrongBank = JSON.parse(localStorage.getItem('WRONG_QUESTIONS_V1') || '[]');
@@ -282,6 +349,91 @@
     let chatSessions = JSON.parse(localStorage.getItem('CHEM_CHAT_SESSIONS_V1') || '[]');
     let activeSessionId = null;
     let activeExamData = null;
+    let pendingAiAction = null;
+    let apiKeyPromptDismissed = false;
+
+    function getSavedApiKey() {
+      return (localStorage.getItem('GEMINI_API_KEY_LOCAL') || '').trim();
+    }
+
+    function hasAnyApiKey() {
+      return Boolean(META.has_api_key || getSavedApiKey());
+    }
+
+    function updateApiKeyStatusUI() {
+      const btn = document.getElementById('chatApiKeyBtn');
+      if (!btn) return;
+      if (hasAnyApiKey()) {
+        btn.textContent = 'API Key ✓';
+        btn.className = 'px-2.5 py-1 rounded-md border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-xs font-semibold transition';
+      } else {
+        btn.textContent = 'Nhập API Key';
+        btn.className = 'px-2.5 py-1 rounded-md border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 text-xs font-semibold transition';
+      }
+    }
+
+    function openApiKeyModal(retryFn = null) {
+      pendingAiAction = typeof retryFn === 'function' ? retryFn : null;
+      const inp = document.getElementById('apiKeyModalInput');
+      if (inp) inp.value = getSavedApiKey();
+      document.getElementById('apiKeyModal')?.classList.remove('hidden');
+      setTimeout(() => inp?.focus(), 50);
+    }
+
+    function closeApiKeyModal(markDismissed = true) {
+      if (markDismissed) apiKeyPromptDismissed = true;
+      document.getElementById('apiKeyModal')?.classList.add('hidden');
+      pendingAiAction = null;
+    }
+
+    function toggleApiKeyVisibility() {
+      const inp = document.getElementById('apiKeyModalInput');
+      const btn = document.getElementById('toggleKeyVisBtn');
+      if (!inp || !btn) return;
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = 'Ẩn';
+      } else {
+        inp.type = 'password';
+        btn.textContent = 'Hiện';
+      }
+    }
+
+    async function saveApiKeyFromModal() {
+      const inp = document.getElementById('apiKeyModalInput');
+      const btn = document.getElementById('saveApiKeyBtn');
+      const saveEnv = document.getElementById('saveEnvCheckbox')?.checked !== false;
+      const key = (inp?.value || '').trim();
+      if (!key || key.length < 15 || key === 'your_gemini_api_key_here') {
+        showToast('API Key chưa hợp lệ. Vui lòng dán đúng GEMINI_API_KEY.', true);
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.textContent = 'Đang lưu...'; }
+      try {
+        const res = await fetch('/api/config/api-key', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ api_key: key, save_to_env: saveEnv }),
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.detail || 'Lưu API Key thất bại');
+        }
+        localStorage.setItem('GEMINI_API_KEY_LOCAL', key);
+        META.has_api_key = true;
+        apiKeyPromptDismissed = false;
+        updateApiKeyStatusUI();
+        const retry = pendingAiAction;
+        document.getElementById('apiKeyModal')?.classList.add('hidden');
+        pendingAiAction = null;
+        showToast('Đã lưu Gemini API Key thành công!');
+        if (typeof retry === 'function') retry();
+      } catch (e) {
+        showToast(e.message || 'Không lưu được API Key.', true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Lưu & Tiếp tục'; }
+      }
+    }
 
     function showToast(msg, isError = false) {
       const box = document.getElementById('toastBox');
@@ -323,6 +475,7 @@
 
       renderTopicGrid(currentGrade);
       updateWrongBankUI();
+      updateApiKeyStatusUI();
       renderChatSessions();
       if (chatSessions.length) openChatSession(chatSessions[0].id);
       loadExamsList();
@@ -333,6 +486,9 @@
         document.getElementById(`panel-${m}`).classList.toggle('hidden', m !== mode);
         document.getElementById(`tab-${m}`).className = `rounded-md px-4 py-1.5 text-xs sm:text-sm font-semibold transition ${m === mode ? 'tab-active' : 'tab-idle'}`;
       });
+      if (mode === 'chat' && !hasAnyApiKey() && !apiKeyPromptDismissed) {
+        openApiKeyModal();
+      }
     }
 
     function selectGrade(g) {
@@ -375,13 +531,33 @@
     }
 
     function backToTopics() {
+      isWrongReviewMode = false;
+      document.getElementById('wrongModeBadge')?.classList.add('hidden');
       document.getElementById('topicPickerView').classList.remove('hidden');
       document.getElementById('quizPlayView').classList.add('hidden');
       document.getElementById('quizScoreBox').classList.add('hidden');
+      updateWrongBankUI();
+    }
+
+    function setStudyMode(mode) {
+      studyMode = mode === 'review' ? 'review' : 'practice';
+      const pBtn = document.getElementById('modePracticeBtn');
+      const rBtn = document.getElementById('modeReviewBtn');
+      if (pBtn && rBtn) {
+        pBtn.className = `px-2.5 py-1 rounded-md font-semibold transition ${studyMode === 'practice' ? 'bg-blue-700 text-white shadow-sm' : 'text-slate-600 hover:text-blue-800'}`;
+        rBtn.className = `px-2.5 py-1 rounded-md font-semibold transition ${studyMode === 'review' ? 'bg-blue-700 text-white shadow-sm' : 'text-slate-600 hover:text-blue-800'}`;
+      }
+      if (currentQuizItems.length && !document.getElementById('quizPlayView').classList.contains('hidden')) {
+        renderQuizList(currentQuizItems);
+      }
     }
 
     async function openTopicQuiz(topic) {
       activeTopic = topic;
+      isWrongReviewMode = false;
+      document.getElementById('wrongModeBadge')?.classList.add('hidden');
+      const reloadBtn = document.getElementById('reloadQuizBtn');
+      if (reloadBtn) reloadBtn.textContent = 'Đổi bộ câu mới';
       document.getElementById('topicPickerView').classList.add('hidden');
       document.getElementById('quizPlayView').classList.remove('hidden');
       document.getElementById('quizScoreBox').classList.remove('hidden');
@@ -390,10 +566,10 @@
         : `Lớp ${currentGrade} • Tổng hợp`;
 
       const lim = document.getElementById('quizLimit').value;
-      const diff = document.getElementById('quizDifficulty').value;
+      const qtype = document.getElementById('quizTypeFilter')?.value || '';
       const params = new URLSearchParams({ grade: currentGrade, limit: lim, shuffle: 'true' });
       if (topic) params.set('topic', topic);
-      if (diff) params.set('difficulty', diff);
+      if (qtype) params.set('question_type', qtype);
 
       const box = document.getElementById('quizContainer');
       box.innerHTML = '<div class="bg-white rounded-lg p-6 text-center text-xs text-slate-500 border">Đang tải bộ câu hỏi...</div>';
@@ -413,6 +589,8 @@
         const res = await fetch(`/api/exams/${encodeURIComponent(code)}`);
         if (!res.ok) return showToast('Không tìm thấy mã đề này.', true);
         const data = await res.json();
+        isWrongReviewMode = false;
+        document.getElementById('wrongModeBadge')?.classList.add('hidden');
         document.getElementById('topicPickerView').classList.add('hidden');
         document.getElementById('quizPlayView').classList.remove('hidden');
         document.getElementById('quizScoreBox').classList.remove('hidden');
@@ -424,20 +602,32 @@
     }
 
     async function generateAiQuiz() {
+      if (!hasAnyApiKey()) {
+        openApiKeyModal(() => generateAiQuiz());
+        return;
+      }
       const btn = document.getElementById('aiGenBtn');
-      const diff = document.getElementById('quizDifficulty').value || 'Thông hiểu';
-      const qType = document.getElementById('quizQuestionType')?.value || 'Trắc nghiệm lý thuyết';
+      const qType = document.getElementById('quizQuestionType')?.value || 'Kết hợp 3 dạng';
       btn.disabled = true;
-      btn.textContent = 'Đang tạo câu hỏi bằng RAG...';
+      btn.textContent = 'Đang tạo RAG...';
       try {
         const res = await fetch('/api/rag/generate-questions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ grade: currentGrade, topic: activeTopic, difficulty: diff, question_type: qType, num_questions: 3 }),
+          body: JSON.stringify({ grade: currentGrade, topic: activeTopic, question_type: qType, num_questions: 3, api_key: getSavedApiKey() || null }),
         });
-        if (!res.ok) throw new Error('Không sinh được câu hỏi');
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          if (String(err.detail || '').includes('NEED_API_KEY')) {
+            openApiKeyModal(() => generateAiQuiz());
+            return;
+          }
+          throw new Error('Không sinh được câu hỏi');
+        }
         const data = await res.json();
         if (data.items && data.items.length) {
+          isWrongReviewMode = false;
+          document.getElementById('wrongModeBadge')?.classList.add('hidden');
           renderQuizList(data.items);
           showToast(`Đã tạo ${data.items.length} câu hỏi mới từ SGK bằng AI RAG!`);
         } else {
@@ -447,25 +637,55 @@
         showToast('Lỗi khi tạo câu hỏi bằng AI RAG.', true);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Tạo thêm câu hỏi bằng AI (RAG)';
+        btn.textContent = 'Tạo AI (RAG)';
       }
     }
 
     function reloadActiveTopic() { openTopicQuiz(activeTopic); }
 
     function updateWrongBankUI() {
-      const btn = document.getElementById('reviewWrongBtn');
-      document.getElementById('wrongBankCount').textContent = wrongBank.length;
-      btn.classList.toggle('hidden', wrongBank.length === 0);
+      const count = wrongBank.length;
+      const inQuizPlay = !document.getElementById('quizPlayView')?.classList.contains('hidden');
+      const topBtn = document.getElementById('reviewWrongBtn');
+      if (topBtn) {
+        document.getElementById('wrongBankCount').textContent = count;
+        topBtn.classList.toggle('hidden', count === 0 || inQuizPlay);
+      }
+      const tbBtn = document.getElementById('toolbarReviewWrongBtn');
+      const tbCnt = document.getElementById('toolbarWrongCount');
+      if (tbBtn && tbCnt) {
+        tbCnt.textContent = count;
+        if (count > 0) {
+          tbBtn.className = 'px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition inline-flex items-center gap-1.5';
+          tbCnt.className = 'px-1.5 py-0.2 rounded bg-rose-600 text-white text-[11px] font-bold tabular-nums';
+        } else {
+          tbBtn.className = 'px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold transition inline-flex items-center gap-1.5';
+          tbCnt.className = 'px-1.5 py-0.2 rounded bg-slate-200 text-slate-700 text-[11px] font-bold tabular-nums';
+        }
+      }
     }
 
     function startWrongReview() {
-      if (!wrongBank.length) return;
+      if (!wrongBank.length) {
+        showToast('Chưa có câu làm sai nào. Khi bạn trả lời sai ở chế độ Làm bài, hệ thống sẽ lưu tại đây để ôn lại.');
+        return;
+      }
+      studyMode = 'practice';
+      const pBtn = document.getElementById('modePracticeBtn');
+      const rBtn = document.getElementById('modeReviewBtn');
+      if (pBtn && rBtn) {
+        pBtn.className = 'px-2.5 py-1 rounded-md font-semibold transition bg-blue-700 text-white shadow-sm';
+        rBtn.className = 'px-2.5 py-1 rounded-md font-semibold transition text-slate-600 hover:text-blue-800';
+      }
+      isWrongReviewMode = true;
+      document.getElementById('wrongModeBadge')?.classList.remove('hidden');
+      const reloadBtn = document.getElementById('reloadQuizBtn');
+      if (reloadBtn) reloadBtn.textContent = 'Về bộ câu chủ đề';
       document.getElementById('topicPickerView').classList.add('hidden');
       document.getElementById('quizPlayView').classList.remove('hidden');
       document.getElementById('quizScoreBox').classList.remove('hidden');
-      document.getElementById('activeTopicTitle').textContent = `Ôn lại câu làm sai (${wrongBank.length} câu)`;
-      renderQuizList(wrongBank);
+      document.getElementById('activeTopicTitle').textContent = `Ngân hàng câu sai (${wrongBank.length} câu)`;
+      renderQuizList([...wrongBank]);
     }
 
     function resetScore(total) {
@@ -491,30 +711,81 @@
     }
 
     function renderQuizList(items) {
+      currentQuizItems = Array.isArray(items) ? items : [];
+      updateWrongBankUI();
       const box = document.getElementById('quizContainer');
       box.innerHTML = '';
-      resetScore(items.length);
+      resetScore(currentQuizItems.length);
 
-      if (!items.length) {
+      if (!currentQuizItems.length) {
         box.innerHTML = `<div class="bg-white rounded-lg p-6 text-center text-slate-500 border border-slate-200">Không có câu hỏi phù hợp bộ lọc này.</div>`;
         return;
       }
 
-      items.forEach((q, idx) => {
+      currentQuizItems.forEach((q, idx) => {
         const card = document.createElement('div');
         card.className = 'bg-white rounded-lg p-4 sm:p-5 border border-slate-200 space-y-3';
+        const qType = q.question_type || 'Trắc nghiệm 1 phương án đúng';
         const imgHtml = q.image_url
           ? `<div class="my-2"><img src="/api/image?url=${encodeURIComponent(q.image_url)}" onclick="openImageModal(this.src)" alt="Hình minh họa" class="max-h-60 rounded-md border border-slate-200 object-contain bg-slate-50 cursor-zoom-in" loading="lazy" /></div>`
           : '';
 
-        const choicesHtml = q.choices.map(c => `
-          <button onclick="answerOnce(this, ${q.id}, '${c.letter}', '${q.correct_letter}')"
-            data-letter="${c.letter}"
-            class="choice-btn w-full text-left px-3.5 py-2.5 rounded-md border border-slate-200 bg-slate-50 text-sm flex items-start gap-2.5">
-            <span class="font-bold text-blue-800">${c.letter}.</span>
-            <span>${formatChemLatex(escapeHtml(c.text))}</span>
-          </button>
-        `).join('');
+        let questionHtml = formatChemLatex(escapeHtml(q.question));
+        let interactiveHtml = '';
+
+        if (qType === 'Trắc nghiệm đúng sai' && Array.isArray(q.tf_statements) && q.tf_statements.length) {
+          interactiveHtml = `
+            <div class="space-y-2" id="tf-group-${q.id}">
+              ${q.tf_statements.map(st => `
+                <div id="tf-row-${q.id}-${st.key}" data-key="${st.key}" data-ans="${escapeAttr(st.answer)}"
+                  class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-md border border-slate-200 bg-slate-50">
+                  <div class="text-sm text-slate-800 leading-relaxed flex-1">
+                    <span class="font-bold text-blue-800">${st.key})</span> ${formatChemLatex(escapeHtml(st.text))}
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="selectTf(${q.id}, '${st.key}', 'Đúng', this)" data-val="Đúng"
+                      class="tf-btn px-3 py-1 rounded border border-slate-300 bg-white hover:bg-blue-50 text-xs font-semibold text-slate-700">Đúng</button>
+                    <button type="button" onclick="selectTf(${q.id}, '${st.key}', 'Sai', this)" data-val="Sai"
+                      class="tf-btn px-3 py-1 rounded border border-slate-300 bg-white hover:bg-blue-50 text-xs font-semibold text-slate-700">Sai</button>
+                  </div>
+                </div>
+              `).join('')}
+              <div class="text-[11px] text-slate-500 italic">Chọn Đúng hoặc Sai cho cả 4 nhận định (a, b, c, d) để chấm điểm tự động.</div>
+            </div>`;
+        } else if (qType === 'Trả lời ngắn') {
+          const blankRegex = /_{2,}/g;
+          const dropZoneHtml = `<span id="dropzone-${q.id}" ondragover="allowDrop(event, ${q.id})" ondragleave="leaveDrop(event, ${q.id})" ondrop="dropChip(event, ${q.id})" class="drop-zone">Kéo thẻ vào đây</span>`;
+          if (blankRegex.test(questionHtml)) {
+            questionHtml = questionHtml.replace(blankRegex, dropZoneHtml);
+          } else {
+            questionHtml = `${questionHtml} <div class="mt-2">${dropZoneHtml}</div>`;
+          }
+          const chips = Array.isArray(q.drag_chips) && q.drag_chips.length ? q.drag_chips : [q.short_answer || q.correct_text || ''];
+          interactiveHtml = `
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-2" id="dragbank-${q.id}">
+              <div class="text-xs font-semibold text-slate-600">Kéo thả thẻ đáp án vào chỗ trống (hoặc bấm trực tiếp để điền):</div>
+              <div class="flex flex-wrap gap-2">
+                ${chips.map((ch, ci) => `
+                  <button type="button" id="chip-${q.id}-${ci}" draggable="true"
+                    ondragstart="dragChipStart(event, ${q.id}, '${escapeAttr(ch)}', ${ci})"
+                    onclick="submitDragAnswer(${q.id}, '${escapeAttr(ch)}', this)"
+                    class="drag-chip px-3.5 py-1.5 rounded-lg border border-blue-200 bg-white text-sm font-semibold text-blue-900 shadow-sm">
+                    ⋮⋮ ${formatChemLatex(escapeHtml(ch))}
+                  </button>
+                `).join('')}
+              </div>
+            </div>`;
+        } else {
+          const choicesHtml = (q.choices || []).map(c => `
+            <button onclick="answerOnce(this, ${q.id}, '${c.letter}', '${q.correct_letter}')"
+              data-letter="${c.letter}"
+              class="choice-btn w-full text-left px-3.5 py-2.5 rounded-md border border-slate-200 bg-slate-50 text-sm flex items-start gap-2.5">
+              <span class="font-bold text-blue-800">${c.letter}.</span>
+              <span>${formatChemLatex(escapeHtml(c.text))}</span>
+            </button>
+          `).join('');
+          interactiveHtml = `<div class="space-y-2" id="choices-${q.id}">${choicesHtml}</div>`;
+        }
 
         const pdfBtn = q.pdf_url
           ? `<button onclick="openPdfModal('${q.pdf_url}', '${escapeAttr(q.source_book)} — ${escapeAttr(q.source_page)}')"
@@ -523,14 +794,31 @@
              </button>`
           : '';
 
+        const reviewCtrlHtml = studyMode === 'review'
+          ? `<div id="reviewCtrl-${q.id}" class="flex flex-wrap items-center justify-between gap-2 pt-1">
+               <span class="text-[11px] text-blue-700 font-medium">Chế độ ôn tập (tự luyện tập thoải mái, không ghi lỗi):</span>
+               <div class="flex items-center gap-2">
+                 <button type="button" onclick="revealCardInReview(${q.id})"
+                   class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-semibold transition">
+                   Xem đáp án &amp; Giải thích
+                 </button>
+                 <button type="button" onclick="resetSingleCard(${q.id})"
+                   class="px-2.5 py-1 rounded-md bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold transition">
+                   Làm lại câu này
+                 </button>
+               </div>
+             </div>`
+          : '';
+
         card.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 border-b border-slate-100 pb-2">
-            <span class="font-semibold text-blue-800">Câu ${idx + 1} • Lớp ${q.grade} • ${escapeHtml(q.difficulty || 'Thông hiểu')}${q.generated_by_rag ? ' (AI RAG)' : ''}</span>
+            <span class="font-semibold text-blue-800">Câu ${idx + 1} • Lớp ${q.grade}${q.generated_by_rag ? ' (AI RAG)' : ''}</span>
             <span>${escapeHtml(q.topic)}</span>
           </div>
-          <div class="font-semibold text-slate-900 text-sm md:text-base leading-relaxed">${formatChemLatex(escapeHtml(q.question))}</div>
+          <div class="font-semibold text-slate-900 text-sm md:text-base leading-relaxed">${questionHtml}</div>
           ${imgHtml}
-          <div class="space-y-2" id="choices-${q.id}">${choicesHtml}</div>
+          ${interactiveHtml}
+          ${reviewCtrlHtml}
           <div id="explain-${q.id}" class="hidden rounded-md p-4 bg-slate-50 border-l-4 border-blue-700 border-y border-r border-slate-200 space-y-2.5 text-sm">
             <div id="verdict-${q.id}" class="font-bold"></div>
             <div id="explain-body-${q.id}" class="text-slate-800 leading-relaxed space-y-1"></div>
@@ -542,73 +830,195 @@
             </div>
           </div>
         `;
+        card.id = `quiz-card-${q.id}`;
         card._qData = q;
+        card._tfPicked = {};
+        card._graded = false;
         card._ragPromise = null;
-        card._ragData = null;
+        card._ragData = q._cachedRagData || null;
         box.appendChild(card);
       });
 
       prefetchQuizRag([...box.children]);
     }
 
+    function revealCardInReview(qid) {
+      const card = document.getElementById(`quiz-card-${qid}`);
+      if (card) applyReviewCardMode(card);
+    }
+
+    function resetSingleCard(qid) {
+      const card = document.getElementById(`quiz-card-${qid}`);
+      if (!card || !card._qData) return;
+      const q = card._qData;
+      const qType = q.question_type || 'Trắc nghiệm 1 phương án đúng';
+      card._graded = false;
+      card._tfPicked = {};
+
+      if (qType === 'Trắc nghiệm đúng sai' && Array.isArray(q.tf_statements)) {
+        q.tf_statements.forEach(st => {
+          const rEl = document.getElementById(`tf-row-${qid}-${st.key}`);
+          if (!rEl) return;
+          rEl.classList.remove('choice-correct', 'choice-wrong');
+          rEl.classList.add('bg-slate-50', 'border-slate-200');
+          rEl.querySelectorAll('.tf-btn').forEach(b => {
+            b.disabled = false;
+            b.className = 'tf-btn px-3 py-1 rounded border border-slate-300 bg-white hover:bg-blue-50 text-xs font-semibold text-slate-700';
+          });
+        });
+      } else if (qType === 'Trả lời ngắn') {
+        const dz = document.getElementById(`dropzone-${qid}`);
+        if (dz) {
+          dz.textContent = 'Kéo thẻ vào đây';
+          dz.classList.remove('zone-correct', 'zone-wrong', 'drag-over');
+        }
+        const bank = document.getElementById(`dragbank-${qid}`);
+        if (bank) {
+          bank.querySelectorAll('button').forEach(b => {
+            b.disabled = false;
+            b.draggable = true;
+            b.classList.remove('choice-correct', 'choice-wrong');
+          });
+        }
+      } else {
+        const container = document.getElementById(`choices-${qid}`);
+        if (container) {
+          container.querySelectorAll('button').forEach(b => {
+            b.disabled = false;
+            b.classList.remove('choice-correct', 'choice-wrong');
+          });
+        }
+      }
+      document.getElementById(`explain-${qid}`)?.classList.add('hidden');
+    }
+
+    async function applyReviewCardMode(card) {
+      const q = card._qData;
+      const qid = q.id;
+      const qType = q.question_type || 'Trắc nghiệm 1 phương án đúng';
+      card._graded = true;
+
+      let verdictText = '';
+      if (qType === 'Trắc nghiệm đúng sai' && Array.isArray(q.tf_statements)) {
+        q.tf_statements.forEach(st => {
+          const rEl = document.getElementById(`tf-row-${qid}-${st.key}`);
+          if (!rEl) return;
+          rEl.querySelectorAll('.tf-btn').forEach(b => {
+            b.disabled = true;
+            if (b.getAttribute('data-val') === st.answer) {
+              b.className = 'tf-btn px-3 py-1 rounded border text-xs font-bold bg-emerald-600 text-white border-emerald-600';
+            }
+          });
+        });
+        verdictText = `Chế độ ôn tập — Đáp án chuẩn: ${q.correct_text || ''}`;
+      } else if (qType === 'Trả lời ngắn') {
+        const ans = String(q.short_answer || q.correct_text || '').trim();
+        const dz = document.getElementById(`dropzone-${qid}`);
+        if (dz) {
+          dz.innerHTML = formatChemLatex(escapeHtml(ans));
+          dz.classList.add('zone-correct');
+        }
+        const bank = document.getElementById(`dragbank-${qid}`);
+        if (bank) {
+          bank.querySelectorAll('button').forEach(b => {
+            b.disabled = true;
+            b.draggable = false;
+            const txt = b.textContent.replace('⋮⋮', '').trim();
+            if (txt.toLowerCase() === ans.toLowerCase()) b.classList.add('choice-correct');
+          });
+        }
+        verdictText = `Chế độ ôn tập — Đáp án cần điền: ${ans}`;
+      } else {
+        const correct = String(q.correct_letter || '').trim().toUpperCase();
+        const container = document.getElementById(`choices-${qid}`);
+        if (container) {
+          container.querySelectorAll('button').forEach(b => {
+            b.disabled = true;
+            if (b.getAttribute('data-letter') === correct) b.classList.add('choice-correct');
+          });
+        }
+        verdictText = `Chế độ ôn tập — Đáp án đúng: ${correct}`;
+      }
+
+      const verdict = document.getElementById(`verdict-${qid}`);
+      const explainBox = document.getElementById(`explain-${qid}`);
+      const explainBody = document.getElementById(`explain-body-${qid}`);
+      if (verdict) {
+        verdict.textContent = verdictText;
+        verdict.className = 'font-bold text-blue-800';
+      }
+      if (explainBox) explainBox.classList.remove('hidden');
+      if (explainBody) {
+        if (card._ragData && card._ragData.answer && card._ragData.mode === 'gemini_multimodal_rag') {
+          explainBody.innerHTML = renderMarkdown(card._ragData.answer);
+        } else {
+          explainBody.innerHTML = `<p><strong>Theo ${escapeHtml(q.source_book)} (${escapeHtml(q.source_page)}):</strong> ${formatChemLatex(escapeHtml(q.explanation || ''))}</p>`;
+        }
+      }
+    }
+
     async function prefetchQuizRag(cards) {
+      if (!hasAnyApiKey()) return;
       for (const card of cards) {
         const q = card._qData;
-        if (!q || q.generated_by_rag || card._ragPromise) continue;
+        if (!q || q.generated_by_rag || card._ragData || card._ragPromise) continue;
         card._ragPromise = fetch('/api/rag/ask', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             question: q.question,
-            choices: q.choices_raw,
+            choices: q.choices_raw || (`Đáp án chuẩn cần điền: ${q.short_answer || q.correct_text || ''}`),
             image_url: q.image_url,
             grade: q.grade,
             source_book: q.source_book,
             source_page: q.source_page,
+            api_key: getSavedApiKey() || null,
           }),
         })
           .then(r => r.json())
-          .then(data => { card._ragData = data; return data; })
+          .then(data => {
+            card._ragData = data;
+            q._cachedRagData = data;
+            if (studyMode === 'review' && data && data.answer && data.mode === 'gemini_multimodal_rag') {
+              const explainBody = document.getElementById(`explain-body-${q.id}`);
+              if (explainBody) explainBody.innerHTML = renderMarkdown(data.answer);
+            }
+            return data;
+          })
           .catch(() => null);
         await card._ragPromise;
       }
     }
 
-    async function answerOnce(btn, qid, chosen, correct) {
-      const container = document.getElementById(`choices-${qid}`);
-      const buttons = container.querySelectorAll('button');
-      if ([...buttons].some(b => b.disabled)) return;
-
-      buttons.forEach(b => {
-        b.disabled = true;
-        const l = b.getAttribute('data-letter');
-        if (l === correct) b.classList.add('choice-correct');
-        else if (l === chosen && chosen !== correct) b.classList.add('choice-wrong');
-      });
-
-      const card = container.closest('.bg-white');
+    async function finalizeCardGrade(card, qid, isCorrect, verdictText, anchorEl) {
+      if (card._graded) return;
+      card._graded = true;
       const q = card._qData;
       const verdict = document.getElementById(`verdict-${qid}`);
       const explainBox = document.getElementById(`explain-${qid}`);
       const explainBody = document.getElementById(`explain-body-${qid}`);
 
-      if (chosen === correct) {
+      if (isCorrect) {
         score.correct += 1;
-        verdict.textContent = `Chính xác — Đáp án ${chosen}`;
+        verdict.textContent = verdictText;
         verdict.className = 'font-bold text-emerald-700';
         explainBox.classList.remove('border-blue-700', 'border-rose-600');
         explainBox.classList.add('border-emerald-600');
-        wrongBank = wrongBank.filter(x => x.id !== q.id);
-        fireFireworks(btn);
+        if (studyMode !== 'review') {
+          wrongBank = wrongBank.filter(x => x.id !== q.id);
+        }
+        if (anchorEl) fireFireworks(anchorEl);
       } else {
         score.wrong += 1;
-        verdict.textContent = `Sai — Đáp án đúng là ${correct}`;
+        verdict.textContent = verdictText;
         verdict.className = 'font-bold text-rose-700';
         explainBox.classList.remove('border-blue-700', 'border-emerald-600');
         explainBox.classList.add('border-rose-600');
-        if (!wrongBank.some(x => x.id === q.id)) wrongBank.unshift(q);
-        const key = `${q.topic} (${q.source_page})`;
-        wrongTopicsSession[key] = (wrongTopicsSession[key] || 0) + 1;
+        if (studyMode !== 'review') {
+          if (!wrongBank.some(x => x.id === q.id)) wrongBank.unshift(q);
+          const key = `${q.topic} (${q.source_page})`;
+          wrongTopicsSession[key] = (wrongTopicsSession[key] || 0) + 1;
+        }
       }
       localStorage.setItem('WRONG_QUESTIONS_V1', JSON.stringify(wrongBank.slice(0, 50)));
       updateWrongBankUI();
@@ -636,6 +1046,114 @@
           explainBody.innerHTML = renderMarkdown(data.answer);
         }
       }
+    }
+
+    async function answerOnce(btn, qid, chosen, correct) {
+      const container = document.getElementById(`choices-${qid}`);
+      const buttons = container.querySelectorAll('button');
+      if ([...buttons].some(b => b.disabled)) return;
+
+      buttons.forEach(b => {
+        b.disabled = true;
+        const l = b.getAttribute('data-letter');
+        if (l === correct) b.classList.add('choice-correct');
+        else if (l === chosen && chosen !== correct) b.classList.add('choice-wrong');
+      });
+
+      const card = container.closest('.bg-white');
+      const ok = chosen === correct;
+      await finalizeCardGrade(card, qid, ok, ok ? `Chính xác — Đáp án ${chosen}` : `Sai — Đáp án đúng là ${correct}`, btn);
+    }
+
+    function selectTf(qid, key, val, btn) {
+      const group = document.getElementById(`tf-group-${qid}`);
+      const card = group.closest('.bg-white');
+      if (card._graded) return;
+
+      card._tfPicked[key] = val;
+      const row = document.getElementById(`tf-row-${qid}-${key}`);
+      row.querySelectorAll('.tf-btn').forEach(b => {
+        const active = b.getAttribute('data-val') === val;
+        b.className = `tf-btn px-3 py-1 rounded border text-xs font-semibold ${active ? 'bg-blue-700 text-white border-blue-700' : 'border-slate-300 bg-white text-slate-700 hover:bg-blue-50'}`;
+      });
+
+      const totalStmts = (card._qData.tf_statements || []).length;
+      if (Object.keys(card._tfPicked).length < totalStmts) return;
+
+      let rightCount = 0;
+      (card._qData.tf_statements || []).forEach(st => {
+        const rEl = document.getElementById(`tf-row-${qid}-${st.key}`);
+        const picked = card._tfPicked[st.key];
+        const rowOk = picked === st.answer;
+        if (rowOk) rightCount += 1;
+        rEl.classList.remove('bg-slate-50', 'border-slate-200');
+        rEl.classList.add(rowOk ? 'choice-correct' : 'choice-wrong');
+        rEl.querySelectorAll('.tf-btn').forEach(b => {
+          b.disabled = true;
+          const bv = b.getAttribute('data-val');
+          if (bv === st.answer) b.className = 'tf-btn px-3 py-1 rounded border text-xs font-bold bg-emerald-600 text-white border-emerald-600';
+          else if (bv === picked && !rowOk) b.className = 'tf-btn px-3 py-1 rounded border text-xs font-bold bg-rose-600 text-white border-rose-600';
+        });
+      });
+
+      const allRight = rightCount === totalStmts;
+      const msg = allRight
+        ? `Chính xác hoàn toàn (${rightCount}/${totalStmts} ý Đúng/Sai)`
+        : `Đúng ${rightCount}/${totalStmts} ý — Đáp án chuẩn: ${card._qData.correct_text}`;
+      finalizeCardGrade(card, qid, allRight, msg, btn);
+    }
+
+    let _activeDrag = null;
+    function dragChipStart(ev, qid, val, ci) {
+      _activeDrag = { qid, val, ci };
+      ev.dataTransfer.setData('text/plain', JSON.stringify({ qid, val, ci }));
+      ev.dataTransfer.effectAllowed = 'move';
+    }
+    function allowDrop(ev, qid) {
+      ev.preventDefault();
+      document.getElementById(`dropzone-${qid}`)?.classList.add('drag-over');
+    }
+    function leaveDrop(ev, qid) {
+      document.getElementById(`dropzone-${qid}`)?.classList.remove('drag-over');
+    }
+    function dropChip(ev, qid) {
+      ev.preventDefault();
+      const dz = document.getElementById(`dropzone-${qid}`);
+      dz?.classList.remove('drag-over');
+      let payload = _activeDrag;
+      try {
+        const raw = ev.dataTransfer.getData('text/plain');
+        if (raw) payload = JSON.parse(raw);
+      } catch (e) {}
+      if (!payload || payload.qid !== qid) return;
+      const chipEl = document.getElementById(`chip-${qid}-${payload.ci}`);
+      submitDragAnswer(qid, payload.val, chipEl);
+    }
+    function submitDragAnswer(qid, chosenVal, chipEl) {
+      const bank = document.getElementById(`dragbank-${qid}`);
+      const card = bank.closest('.bg-white');
+      if (card._graded) return;
+
+      const ans = String(card._qData.short_answer || card._qData.correct_text || '').trim();
+      const ok = chosenVal.trim().toLowerCase() === ans.toLowerCase();
+      const dz = document.getElementById(`dropzone-${qid}`);
+      if (dz) {
+        dz.innerHTML = ok
+          ? formatChemLatex(escapeHtml(chosenVal))
+          : `<span class="line-through opacity-75 mr-1">${formatChemLatex(escapeHtml(chosenVal))}</span> → ${formatChemLatex(escapeHtml(ans))}`;
+        dz.classList.add(ok ? 'zone-correct' : 'zone-wrong');
+      }
+
+      bank.querySelectorAll('button').forEach(b => {
+        b.disabled = true;
+        b.draggable = false;
+        const txt = b.textContent.replace('⋮⋮', '').trim();
+        if (txt.toLowerCase() === ans.toLowerCase()) b.classList.add('choice-correct');
+        else if (b === chipEl && !ok) b.classList.add('choice-wrong');
+      });
+
+      const msg = ok ? `Chính xác — Đáp án kéo thả: ${ans}` : `Chưa đúng — Đáp án chuẩn cần điền: ${ans}`;
+      finalizeCardGrade(card, qid, ok, msg, dz || chipEl);
     }
 
     // ======================== CHATBOT + HISTORY + FOLLOW-UPS + FEEDBACK ========================
@@ -748,6 +1266,10 @@
       const question = qEl.value.trim();
       const rawImg = imgEl.value.trim();
       if (!question) return;
+      if (!hasAnyApiKey()) {
+        openApiKeyModal(() => sendChat());
+        return;
+      }
 
       document.getElementById('chatEmptyState')?.remove();
 
@@ -772,10 +1294,18 @@
             grade: g ? parseInt(g) : null,
             bai: baiFilter || null,
             history: chatHistoryList.slice(-6),
+            api_key: getSavedApiKey() || null,
           }),
         });
         const data = await res.json();
         document.getElementById(loadingId)?.remove();
+
+        if (data.missing_api_key || data.mode === 'offline_fallback') {
+          hist.lastElementChild?.remove();
+          qEl.value = question;
+          openApiKeyModal(() => sendChat());
+          return;
+        }
 
         if (data.out_of_scope) {
           hist.innerHTML += `<div class="mr-auto max-w-[90%] bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl rounded-tl-sm px-4 py-3 text-sm font-medium">${escapeHtml(data.answer.replace('NGOÀI PHẠM VI:', '').trim())}</div>`;
@@ -867,7 +1397,6 @@
         title: document.getElementById('examTitle').value.trim() || 'Đề ôn tập Hóa học',
         grade: document.getElementById('teacherGrade').value ? parseInt(document.getElementById('teacherGrade').value) : null,
         topic: document.getElementById('teacherTopic').value || null,
-        difficulty: document.getElementById('teacherDifficulty').value || null,
         num_questions: parseInt(document.getElementById('teacherCount').value) || 10,
       };
       const res = await fetch('/api/exams', {
@@ -926,8 +1455,8 @@
                 <div class="font-semibold text-slate-900">Câu ${i + 1} (Lớp ${q.grade}): ${formatChemLatex(escapeHtml(q.question))}</div>
                 <button onclick="removeQuestionFromExam(${q.id})" class="text-xs text-rose-600 hover:underline shrink-0">Bỏ câu</button>
               </div>
-              <div class="text-xs text-slate-600 whitespace-pre-line">${formatChemLatex(escapeHtml(q.choices_raw))}</div>
-              <div class="text-xs text-emerald-700 font-bold">Đáp án: ${q.correct_letter} • ${escapeHtml(q.source_book)} (${escapeHtml(q.source_page)})</div>
+              <div class="text-xs text-slate-600 whitespace-pre-line">${formatChemLatex(escapeHtml(q.choices_raw || ''))}</div>
+              <div class="text-xs text-emerald-700 font-bold">Đáp án: ${escapeHtml(q.correct_text || q.correct_letter)} • ${escapeHtml(q.source_book)} (${escapeHtml(q.source_page)})</div>
             </div>
           `).join('')}
         </div>
